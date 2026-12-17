@@ -1795,11 +1795,12 @@
         <div id="admin-pane-sync" style="display:none">
           <form id="adminSettingsForm" style="max-width:680px">
             <div style="background:var(--emerald-light);border:1px solid var(--emerald-border);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:0.86rem;color:#14532d">
-              <strong>Connected Google Sheet:</strong> <a href="https://docs.google.com/spreadsheets/d/1Eo4I_dOyZ6Jzp-COWmfQS2qY8vcE12vXPLJC7vdg9Rs/edit" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:800">Teacher_Kris_English_Database ↗</a><br>
-              Paste your deployed Google Apps Script Web App URL below to enable real-time two-way sync + automatic HTML emails to clients and <strong>krisbelle1984@gmail.com</strong>.
+              <strong>1. Live Agenda Sheet (Already Connected &amp; Active!):</strong> <a href="https://docs.google.com/spreadsheets/d/1CFHMZQQziCvPTQG-8I8BXPsm4LyIMGcmQliO2VnvD0U/edit" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:800">Teacher_Kris_Public_Schedule ↗</a> (Any date/hour you edit there updates the website calendar live!)<br>
+              <strong>2. Private CRM Database (Shared with krisbelle1984@gmail.com):</strong> <a href="https://docs.google.com/spreadsheets/d/1Eo4I_dOyZ6Jzp-COWmfQS2qY8vcE12vXPLJC7vdg9Rs/edit" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:800">Teacher_Kris_English_Database ↗</a><br>
+              <strong>3. Instant Email Dispatch:</strong> Active automatically to <strong>krisbelle1984@gmail.com</strong> + student CC. (Optional: paste your Apps Script URL below to also auto-append rows into the private CRM Sheet).
             </div>
             <div class="form-group">
-              <label for="setScriptUrl">Google Apps Script Web App URL (Live Sync &amp; Auto-Email)</label>
+              <label for="setScriptUrl">Optional: Google Apps Script Web App URL (Direct CRM Row Writer)</label>
               <input id="setScriptUrl" class="form-control" placeholder="https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec" />
             </div>
             <div class="form-row-2">
@@ -2871,44 +2872,150 @@
       });
 
       /* ============================================================
-         GOOGLE SHEETS LIVE SYNC BRIDGE (GET SCHEDULE / POST RECORDS)
+         ZERO-CONFIG LIVE GOOGLE SHEETS SCHEDULE + AUTO-EMAIL BRIDGE
          ============================================================ */
-      function pushToGoogleSheets(payload, callback) {
-        if (!appState.appsScriptUrl) {
+      const PUBLIC_SCHEDULE_SHEET_ID = '1CFHMZQQziCvPTQG-8I8BXPsm4LyIMGcmQliO2VnvD0U';
+
+      function dispatchEmailViaRelay(payload, callback) {
+        if (payload.type !== 'test_result' && payload.type !== 'booking') {
           if (callback) callback(false);
           return;
         }
-        fetch(appState.appsScriptUrl, {
+        const targetTeacher = appState.teacherEmail || 'krisbelle1984@gmail.com';
+        const formData = {
+          _template: 'table',
+          _captcha: 'false'
+        };
+
+        if (payload.type === 'test_result') {
+          formData._subject = `[Teacher Kris Test ${payload.cefrCode}] ${payload.studentName} — ${payload.scoreText}`;
+          if (payload.clientEmail) {
+            formData._cc = payload.clientEmail;
+            formData._replyto = payload.clientEmail;
+          }
+          formData.Report_Type = 'Official English Level Diagnostic Test';
+          formData.Reference_ID = payload.recordId;
+          formData.Student_Name = payload.studentName;
+          formData.Student_Email = payload.clientEmail || '-';
+          formData.WhatsApp = payload.whatsapp || '-';
+          formData.Age_Program = payload.ageGroup || '-';
+          formData.CEFR_Level = payload.cefrLabel;
+          formData.Total_Score = `${payload.scoreText} (${payload.percentage}%)`;
+          formData.Skill_Breakdown = `Grammar: ${payload.grammarScore} | Listening: ${payload.listeningScore} | Vocab & Reading: ${payload.vocabReadingScore}`;
+          formData.Question_Summary = payload.detailedSummary;
+          formData.Advisor_Plan = payload.recommendation;
+        } else if (payload.type === 'booking') {
+          formData._subject = `[Teacher Kris Agenda] ${payload.studentName} — ${payload.selectedDate} @ ${payload.selectedTime}`;
+          if (payload.clientEmail) {
+            formData._cc = payload.clientEmail;
+            formData._replyto = payload.clientEmail;
+          }
+          formData.Report_Type = 'Course / Tutoring Agenda Reservation';
+          formData.Booking_ID = payload.bookingId;
+          formData.Student_Name = payload.studentName;
+          formData.Student_Email = payload.clientEmail || '-';
+          formData.WhatsApp = payload.whatsapp || '-';
+          formData.Service_Selected = payload.serviceType;
+          formData.Age_Program = payload.programAge;
+          formData.CEFR_Level = payload.cefrLevel;
+          formData.Class_Format = payload.classFormat;
+          formData.Confirmed_Date = payload.selectedDate;
+          formData.Confirmed_Time = payload.selectedTime;
+          formData.Client_Notes = payload.notes || 'None';
+        }
+
+        fetch('https://formsubmit.co/ajax/' + encodeURIComponent(targetTeacher), {
           method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        }).then(() => {
-          if (callback) callback(true);
-        }).catch(() => {
-          if (callback) callback(false);
-        });
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(formData)
+        })
+          .then(r => r.json())
+          .then(res => { if (callback) callback(Boolean(res && (res.success === 'true' || res.success === true))); })
+          .catch(() => { if (callback) callback(false); });
+      }
+
+      function pushToGoogleSheets(payload, callback) {
+        if (appState.appsScriptUrl) {
+          fetch(appState.appsScriptUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          })
+            .then(() => { if (callback) callback(true); })
+            .catch(() => { dispatchEmailViaRelay(payload, callback); });
+          return;
+        }
+        dispatchEmailViaRelay(payload, callback);
       }
 
       function pullScheduleFromSheets(silent) {
-        if (!appState.appsScriptUrl) {
-          if (!silent) showToast('Paste your Apps Script Web App URL in Admin → Sync first.');
+        if (appState.appsScriptUrl) {
+          fetch(appState.appsScriptUrl + '?action=getSchedule')
+            .then(r => r.json())
+            .then(data => {
+              if (data && data.ok && Array.isArray(data.schedule) && data.schedule.length) {
+                appState.schedule = data.schedule;
+                saveState();
+                renderCalendar();
+                document.getElementById('syncBadgeCal').textContent = '● Live Synced with Google Sheets';
+                if (!silent) showToast('Schedule synced live from Apps Script!');
+              }
+            })
+            .catch(() => pullLiveJsonpSchedule(silent));
           return;
         }
-        fetch(appState.appsScriptUrl + '?action=getSchedule')
-          .then(r => r.json())
-          .then(data => {
-            if (data && data.ok && Array.isArray(data.schedule) && data.schedule.length) {
-              appState.schedule = data.schedule;
+        pullLiveJsonpSchedule(silent);
+      }
+
+      function pullLiveJsonpSchedule(silent) {
+        const cbName = '__tkSheetCb_' + Date.now();
+        const script = document.createElement('script');
+        const cleanup = () => {
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        };
+
+        window[cbName] = function (resp) {
+          cleanup();
+          try {
+            const rows = (resp && resp.table && resp.table.rows) ? resp.table.rows : [];
+            const parsed = [];
+            rows.forEach(r => {
+              const c = r.c || [];
+              const dateVal = c[0] && (c[0].f || c[0].v) ? String(c[0].f || c[0].v).trim() : '';
+              const timeVal = c[2] && (c[2].f || c[2].v) ? String(c[2].f || c[2].v).trim() : '';
+              if (!/^\d{4}-\d{2}-\d{2}$/.test(dateVal) || !timeVal) return;
+              parsed.push({
+                date: dateVal,
+                dayName: c[1] && c[1].v ? String(c[1].v) : '',
+                time: timeVal,
+                serviceTypes: c[3] && c[3].v ? String(c[3].v) : 'Courses & Private Tutoring',
+                status: c[4] && c[4].v ? String(c[4].v).trim() : 'Available',
+                spots: c[5] && c[5].v != null ? Number(c[5].v) : 1,
+                notes: c[6] && c[6].v ? String(c[6].v) : ''
+              });
+            });
+            if (parsed.length) {
+              appState.schedule = parsed;
               saveState();
               renderCalendar();
-              document.getElementById('syncBadgeCal').textContent = '● Live Synced with Google Sheets';
-              if (!silent) showToast('Schedule synced live from Google Sheets!');
+              const badge = document.getElementById('syncBadgeCal');
+              if (badge) badge.textContent = '● Live Synced with Google Sheets';
+              if (!silent) showToast('Calendar synced live from Google Sheets!');
             }
-          })
-          .catch(() => {
-            if (!silent) showToast('Could not reach Apps Script URL. Check permissions ("Anyone").');
-          });
+          } catch (err) {
+            if (!silent) showToast('Could not parse live Google Sheet schedule.');
+          }
+        };
+
+        script.onerror = function () {
+          cleanup();
+          if (!silent) showToast('Using saved calendar slots.');
+        };
+
+        script.src = `https://docs.google.com/spreadsheets/d/${PUBLIC_SCHEDULE_SHEET_ID}/gviz/tq?tqx=responseHandler:${cbName}&sheet=Available_Schedule&_=${Date.now()}`;
+        document.body.appendChild(script);
       }
 
       /* ============================================================
@@ -3308,9 +3415,9 @@
         showToast('CSV downloaded!');
       });
 
-      // Boot sequence (Always opens directly into Home — never blocked!)
+      // Boot sequence (Always opens directly into Home & pulls live Google Sheet schedule!)
       applyUiLanguage(appState.uiLang || 'en');
-      if (appState.appsScriptUrl) pullScheduleFromSheets(true);
+      pullScheduleFromSheets(true);
     })();
   </script>
 </body>
