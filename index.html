@@ -2349,7 +2349,7 @@
         ownerEmail: 'arciajose305@gmail.com',
         whatsappNumber: '50760397563',
         whatsappDisplay: '+507 6039-7563',
-        appsScriptUrl: '',
+        appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyvUZvOsAvRKkWYGLYqEyXyPVEIIcpBgsegkfnrKNAVbMjTsJu1FnIRInYCYmQakn2UZA/exec',
         recentQuestionIds: [],
         schedule: defaultSchedule,
         bookings: [
@@ -2378,6 +2378,7 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             const merged = Object.assign({}, defaultState, parsed);
+            if (!merged.appsScriptUrl) merged.appsScriptUrl = defaultState.appsScriptUrl;
             // Ensure Jarcia (IT Admin) and Krisperez (Lead Teacher) always exist with required roles
             const existing = Array.isArray(merged.adminUsers) ? merged.adminUsers : [];
             const customTeachers = existing.filter(u => u && u.username && !['jarcia', 'krisperez'].includes(String(u.username).toLowerCase()));
