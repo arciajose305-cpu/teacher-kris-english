@@ -1,12 +1,15 @@
 /**
  * Teacher Kris English — Google Sheets Live Sync, Email OTP Verification,
  * Dual Branded HTML Reports & Automated Follow-Up Engine for Undecided Leads
+ * (with Complete Follow-Up Reports to Teacher Kris & Owner)
  *
- * Setup:
- * 1. Open your Google Sheet -> Extensions -> Apps Script -> paste this file -> Save.
- * 2. Run `setupDailyFollowUpTrigger` once to activate automatic follow-ups for undecided clients.
- * 3. Deploy -> New deployment -> Web app (Execute as: Me, Who has access: Anyone).
- * 4. Copy the Web App URL into Admin -> 4. Google Sheets & Email Sync on the website.
+ * Setup (1 minuto):
+ * 1. Open your Google Sheet -> Extensions -> Apps Script -> paste this entire file -> Save.
+ * 2. Select `setupCompleteAutomation` in the top toolbar and click Run (accept Google permissions once).
+ *    This creates missing Follow-Up columns/tabs AND activates the daily 10:00 AM automatic follow-up trigger.
+ * 3. Click Deploy -> New deployment -> Web app (Execute as: Me, Who has access: Anyone).
+ * 4. Copy the Web App URL (https://script.google.com/macros/s/.../exec) and paste it in Admin -> Sync
+ *    (or send it to embed permanently into index.html for all visitors).
  */
 const TEACHER_EMAIL = 'krisbelle1984@gmail.com';
 const OWNER_COPY_EMAIL = 'arciajose305@gmail.com';
@@ -91,6 +94,7 @@ function doPost(e) {
     }
 
     if (payload.type === 'test_result') {
+      ensureSheetSchema_(ss);
       const sheet = ss.getSheetByName('Test_Results');
       if (sheet) {
         sheet.appendRow([
@@ -214,19 +218,33 @@ function doPost(e) {
     }
 
     if (payload.type === 'send_manual_followup') {
+      ensureSheetSchema_(ss);
       const email = String(payload.clientEmail || '').trim();
       const stage = Number(payload.stage || 1);
       const lang = String(payload.uiLang || 'es').toLowerCase() === 'en' ? 'en' : 'es';
+      const studentName = payload.studentName || 'Estudiante';
+      const cefrLabel = payload.cefrLabel || 'A2';
+      const whatsapp = payload.whatsapp || '';
       if (email && email.indexOf('@') > -1) {
-        sendFollowUpEmail_(email, payload.studentName || 'Estudiante', payload.cefrLabel || 'A2', lang, stage);
+        sendFollowUpEmail_(email, studentName, cefrLabel, lang, stage);
         updateFollowUpStageByRecord_(ss, payload.recordId, stage, now);
+        logFollowUpToSheet_(ss, now, payload.recordId || '', studentName, email, whatsapp, cefrLabel, stage, 'Manual', true);
+        sendTeacherManualFollowUpCopy_(ss, {
+          recordId: payload.recordId || '',
+          studentName: studentName,
+          clientEmail: email,
+          whatsapp: whatsapp,
+          cefrLabel: cefrLabel,
+          stage: stage,
+          sentAt: now
+        });
       }
-      return jsonResponse({ ok: true, followUpSent: true, stage: stage });
+      return jsonResponse({ ok: true, followUpSent: true, teacherNotified: true, stage: stage });
     }
 
     if (payload.type === 'run_followups_now') {
-      const count = runAutomatedFollowUps();
-      return jsonResponse({ ok: true, sentCount: count });
+      const result = runAutomatedFollowUps();
+      return jsonResponse({ ok: true, sentCount: result.sentCount, pendingCount: result.pendingCount, teacherReportSent: result.teacherReportSent });
     }
 
     if (payload.type === 'chat_log') {
@@ -344,8 +362,17 @@ function checkOtp_(email, code) {
 }
 
 /* =========================================================================
-   AUTOMATED FOLLOW-UP DRIP FOR UNDECIDED CLIENTS (DAY 2, DAY 5, DAY 10)
+   ONE-CLICK SETUP & AUTOMATED FOLLOW-UP DRIP FOR UNDECIDED CLIENTS (DAY 2, 5, 10)
+   + COMPLETE FOLLOW-UP REPORTS TO TEACHER KRIS & OWNER
    ========================================================================= */
+function setupCompleteAutomation() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  ensureSheetSchema_(ss);
+  setupDailyFollowUpTrigger();
+  Logger.log('✅ Teacher Kris English: Esquema de hojas actualizado y trigger diario de seguimiento (10:00 AM) activado.');
+  return { ok: true, message: 'Schema updated & daily 10:00 AM follow-up trigger installed.' };
+}
+
 function setupDailyFollowUpTrigger() {
   const triggers = ScriptApp.getProjectTriggers();
   triggers.forEach(t => {
@@ -362,24 +389,29 @@ function setupDailyFollowUpTrigger() {
 
 function runAutomatedFollowUps() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  ensureSheetSchema_(ss);
   const testSheet = ss.getSheetByName('Test_Results');
-  if (!testSheet) return 0;
+  if (!testSheet) return { sentCount: 0, pendingCount: 0, teacherReportSent: false };
 
   const bookedEmails = getBookedEmailsSet_(ss);
   const data = testSheet.getDataRange().getValues();
   const now = new Date();
   const tz = Session.getScriptTimeZone();
   const nowStr = Utilities.formatDate(now, tz, 'yyyy-MM-dd HH:mm');
-  let sentCount = 0;
+  const sentToday = [];
+  const pendingLeads = [];
 
   const skipStatuses = ['enrolled', 'booked', 'purchased', 'closed', 'unsubscribed'];
 
   for (let i = 1; i < data.length; i++) {
     const row = data[i];
     const createdRaw = row[0];
+    const recordId = String(row[1] || '').trim();
     const studentName = String(row[2] || '').trim();
     const clientEmail = String(row[3] || '').trim().toLowerCase();
+    const whatsapp = String(row[4] || '').trim();
     const uiLang = String(row[6] || 'ES').toLowerCase() === 'en' ? 'en' : 'es';
+    const scoreText = String(row[7] || '').trim();
     const cefrLabel = String(row[9] || 'English').trim();
     const status = String(row[14] || 'New Lead').trim().toLowerCase();
     const stage = Number(row[18] || 0);
@@ -393,7 +425,7 @@ function runAutomatedFollowUps() {
 
     const createdDate = (createdRaw instanceof Date) ? createdRaw : new Date(createdRaw);
     if (isNaN(createdDate.getTime())) continue;
-    const daysSince = Math.floor((now.getTime() - createdDate.getTime()) / (1000 * 60 * 60 * 24));
+    const daysSince = Math.max(0, Math.floor((now.getTime() - createdDate.getTime()) / (1000 * 60 * 60 * 24)));
 
     let nextStage = 0;
     if (stage === 0 && daysSince >= 2) nextStage = 1;
@@ -404,14 +436,202 @@ function runAutomatedFollowUps() {
       sendFollowUpEmail_(clientEmail, studentName || 'Student', cefrLabel, uiLang, nextStage);
       testSheet.getRange(i + 1, 19).setValue(nextStage);
       testSheet.getRange(i + 1, 20).setValue(nowStr);
-      if (status === 'new lead') {
-        testSheet.getRange(i + 1, 15).setValue('Auto Follow-Up #' + nextStage);
-      }
-      sentCount++;
+      testSheet.getRange(i + 1, 15).setValue('Auto Follow-Up #' + nextStage);
+      logFollowUpToSheet_(ss, nowStr, recordId, studentName || 'Student', clientEmail, whatsapp, cefrLabel, nextStage, 'Auto (Día ' + daysSince + ')', true);
+      sentToday.push({
+        recordId: recordId,
+        studentName: studentName || 'Student',
+        clientEmail: clientEmail,
+        whatsapp: whatsapp,
+        scoreText: scoreText,
+        cefrLabel: cefrLabel,
+        stage: nextStage,
+        daysSince: daysSince
+      });
+    } else {
+      const nextTargetDay = stage === 0 ? 2 : (stage === 1 ? 5 : (stage === 2 ? 10 : null));
+      pendingLeads.push({
+        recordId: recordId,
+        studentName: studentName || 'Student',
+        clientEmail: clientEmail,
+        whatsapp: whatsapp,
+        scoreText: scoreText,
+        cefrLabel: cefrLabel,
+        stage: stage,
+        daysSince: daysSince,
+        nextTargetDay: nextTargetDay
+      });
     }
   }
 
-  return sentCount;
+  let teacherReportSent = false;
+  if (sentToday.length > 0 || pendingLeads.length > 0) {
+    sendTeacherFollowUpDigest_(ss, sentToday, pendingLeads, nowStr);
+    teacherReportSent = true;
+  }
+
+  return { sentCount: sentToday.length, pendingCount: pendingLeads.length, teacherReportSent: teacherReportSent };
+}
+
+function sendTeacherFollowUpDigest_(ss, sentToday, pendingLeads, nowStr) {
+  const recipients = getRecipientList_(TEACHER_EMAIL, OWNER_COPY_EMAIL);
+  const sheetUrl = ss.getUrl();
+
+  const buildRowsHtml = (list, isSent) => {
+    if (!list.length) {
+      return '<tr><td colspan="6" style="padding:12px;color:#64748b;text-align:center">Sin registros en esta categoría hoy.</td></tr>';
+    }
+    return list.map(item => {
+      const waDigits = String(item.whatsapp || '').replace(/\D/g, '');
+      const waLink = waDigits
+        ? '<a href="https://wa.me/' + waDigits + '?text=' + encodeURIComponent('Hola ' + item.studentName + ', soy Teacher Kris. Te escribo para apoyarte con tu plan de inglés nivel ' + item.cefrLabel + '.') + '" style="color:#15803d;font-weight:700;text-decoration:none">WhatsApp →</a>'
+        : '<span style="color:#94a3b8">Sin WA</span>';
+      const stageBadge = isSent
+        ? '<span style="background:#dcfce7;color:#166534;padding:3px 8px;border-radius:99px;font-weight:700;font-size:12px">Enviado #' + item.stage + '</span>'
+        : '<span style="background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:99px;font-weight:700;font-size:12px">Etapa #' + item.stage + (item.nextTargetDay ? ' (Próx: Día ' + item.nextTargetDay + ')' : ' (Ciclo completo)') + '</span>';
+      return '<tr style="border-bottom:1px solid #e2e8f0">'
+        + '<td style="padding:10px 8px"><strong>' + escapeHtml_(item.studentName) + '</strong><br><span style="font-size:11px;color:#64748b">' + escapeHtml_(item.recordId) + '</span></td>'
+        + '<td style="padding:10px 8px;font-size:12px"><a href="mailto:' + escapeHtml_(item.clientEmail) + '" style="color:#0369a1">' + escapeHtml_(item.clientEmail) + '</a></td>'
+        + '<td style="padding:10px 8px;font-size:12px">' + escapeHtml_(item.cefrLabel) + (item.scoreText ? ' (' + escapeHtml_(item.scoreText) + ')' : '') + '</td>'
+        + '<td style="padding:10px 8px;font-size:12px">Día ' + item.daysSince + '</td>'
+        + '<td style="padding:10px 8px">' + stageBadge + '</td>'
+        + '<td style="padding:10px 8px;font-size:12px">' + waLink + '</td>'
+        + '</tr>';
+    }).join('');
+  };
+
+  const subject = '[Seguimiento Diario] ' + sentToday.length + ' enviado(s) hoy • ' + pendingLeads.length + ' cliente(s) sin comprar — Teacher Kris';
+  const htmlBody = `
+    <div style="margin:0;padding:24px;background:#f4f7f9;font-family:Arial,Helvetica,sans-serif;color:#142131">
+      <div style="max-width:740px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #e2e8f0">
+        <div style="background:linear-gradient(135deg,#18283b 0%,#1d5b79 58%,#1f7a5c 100%);padding:24px 28px;color:#ffffff">
+          <div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;opacity:0.85">Teacher Kris English • CRM Automático</div>
+          <h2 style="margin:6px 0 4px;font-size:21px">Reporte de Seguimiento — Clientes sin Comprar</h2>
+          <div style="font-size:13px;opacity:0.9">Generado el ${escapeHtml_(nowStr)} • ${sentToday.length} correos de seguimiento enviados hoy • ${pendingLeads.length} leads activos pendientes</div>
+        </div>
+        <div style="padding:24px">
+          <h3 style="margin:0 0 10px;font-size:15px;color:#14532d">1. Seguimientos Automáticos Enviados Hoy (${sentToday.length})</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:24px">
+            <thead>
+              <tr style="background:#f8fafc;text-align:left;border-bottom:2px solid #cbd5e1;font-size:12px;color:#475569">
+                <th style="padding:8px">Estudiante</th>
+                <th style="padding:8px">Correo</th>
+                <th style="padding:8px">Nivel</th>
+                <th style="padding:8px">Antigüedad</th>
+                <th style="padding:8px">Estado</th>
+                <th style="padding:8px">Acción</th>
+              </tr>
+            </thead>
+            <tbody>${buildRowsHtml(sentToday, true)}</tbody>
+          </table>
+
+          <h3 style="margin:0 0 10px;font-size:15px;color:#92400e">2. Otros Clientes sin Comprar / Reservar (${pendingLeads.length})</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:24px">
+            <thead>
+              <tr style="background:#f8fafc;text-align:left;border-bottom:2px solid #cbd5e1;font-size:12px;color:#475569">
+                <th style="padding:8px">Estudiante</th>
+                <th style="padding:8px">Correo</th>
+                <th style="padding:8px">Nivel</th>
+                <th style="padding:8px">Antigüedad</th>
+                <th style="padding:8px">Seguimiento</th>
+                <th style="padding:8px">Acción</th>
+              </tr>
+            </thead>
+            <tbody>${buildRowsHtml(pendingLeads, false)}</tbody>
+          </table>
+
+          <div style="text-align:center;margin-top:16px">
+            <a href="${sheetUrl}" style="display:inline-block;background:#0284c7;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;margin:4px">📊 Abrir Base de Datos Google Sheets</a>
+            <a href="${SITE_URL}" style="display:inline-block;background:#1f7a5c;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px;margin:4px">🌐 Ir a la Página Web</a>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  MailApp.sendEmail({
+    to: recipients[0],
+    cc: recipients.slice(1).join(','),
+    subject: subject,
+    htmlBody: htmlBody,
+    name: 'Teacher Kris CRM'
+  });
+}
+
+function sendTeacherManualFollowUpCopy_(ss, info) {
+  const recipients = getRecipientList_(TEACHER_EMAIL, OWNER_COPY_EMAIL);
+  const waDigits = String(info.whatsapp || '').replace(/\D/g, '');
+  const waBtn = waDigits
+    ? '<a href="https://wa.me/' + waDigits + '" style="display:inline-block;background:#15803d;color:#ffffff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:9px;margin:4px">💬 Escribir por WhatsApp</a>'
+    : '';
+  const htmlBody = `
+    <div style="margin:0;padding:22px;background:#f4f7f9;font-family:Arial,Helvetica,sans-serif;color:#142131">
+      <div style="max-width:580px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0">
+        <div style="background:linear-gradient(135deg,#18283b 0%,#1f7a5c 100%);padding:20px 24px;color:#ffffff">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;opacity:0.85">Teacher Kris CRM • Copia de Seguimiento</div>
+          <h2 style="margin:6px 0 0;font-size:19px">Seguimiento #${info.stage} enviado a ${escapeHtml_(info.studentName)}</h2>
+        </div>
+        <div style="padding:22px;font-size:14px;line-height:1.6">
+          <p style="margin:0 0 12px">Se envió el correo de seguimiento <strong>Etapa #${info.stage}</strong> al cliente que aún no ha reservado/comprado:</p>
+          <ul style="margin:0 0 16px;padding-left:18px;color:#334155">
+            <li><strong>Estudiante:</strong> ${escapeHtml_(info.studentName)} (${escapeHtml_(info.recordId || 'N/A')})</li>
+            <li><strong>Correo:</strong> ${escapeHtml_(info.clientEmail)}</li>
+            <li><strong>Nivel CEFR:</strong> ${escapeHtml_(info.cefrLabel)}</li>
+            <li><strong>Fecha de envío:</strong> ${escapeHtml_(info.sentAt)}</li>
+          </ul>
+          <div style="text-align:center">
+            ${waBtn}
+            <a href="${ss.getUrl()}" style="display:inline-block;background:#0284c7;color:#ffffff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:9px;margin:4px">📊 Ver en Google Sheets</a>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  MailApp.sendEmail({
+    to: recipients[0],
+    cc: recipients.slice(1).join(','),
+    subject: '[Seguimiento #' + info.stage + ' Enviado] ' + info.studentName + ' (' + info.cefrLabel + ')',
+    htmlBody: htmlBody,
+    replyTo: info.clientEmail || TEACHER_EMAIL,
+    name: 'Teacher Kris CRM'
+  });
+}
+
+function ensureSheetSchema_(ss) {
+  const testSheet = ss.getSheetByName('Test_Results');
+  if (testSheet) {
+    if (String(testSheet.getRange(1, 19).getValue() || '').trim() === '') {
+      testSheet.getRange(1, 19).setValue('FollowUp_Stage');
+    }
+    if (String(testSheet.getRange(1, 20).getValue() || '').trim() === '') {
+      testSheet.getRange(1, 20).setValue('Last_FollowUp_Date');
+    }
+  }
+  let logSheet = ss.getSheetByName('FollowUp_Log');
+  if (!logSheet) {
+    logSheet = ss.insertSheet('FollowUp_Log');
+    logSheet.appendRow([
+      'Timestamp', 'Record_ID', 'Student_Name', 'Client_Email', 'WhatsApp',
+      'CEFR_Level', 'FollowUp_Stage', 'Mode', 'Client_Email_Sent', 'Teacher_Notified'
+    ]);
+    logSheet.getRange(1, 1, 1, 10).setFontWeight('bold');
+  }
+}
+
+function logFollowUpToSheet_(ss, timestamp, recordId, studentName, clientEmail, whatsapp, cefrLabel, stage, mode, teacherNotified) {
+  const logSheet = ss.getSheetByName('FollowUp_Log');
+  if (!logSheet) return;
+  logSheet.appendRow([
+    timestamp,
+    recordId || '',
+    studentName || '',
+    clientEmail || '',
+    whatsapp || '',
+    cefrLabel || '',
+    'Follow-Up #' + stage,
+    mode || 'Auto',
+    'Sent',
+    teacherNotified ? ('Sent (' + TEACHER_EMAIL + ', ' + OWNER_COPY_EMAIL + ')') : 'No'
+  ]);
 }
 
 function sendFollowUpEmail_(toEmail, studentName, cefrLabel, lang, stage) {

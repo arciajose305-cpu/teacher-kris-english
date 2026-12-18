@@ -3764,12 +3764,13 @@
               recordId: rec.id,
               clientEmail: rec.email,
               studentName: rec.name,
+              whatsapp: rec.whatsapp || '',
               cefrLabel: rec.cefrLabel,
               uiLang: rec.uiLang || 'es',
               stage: nextStage
             }, function (synced) {
               showToast(synced
-                ? `Follow-up #${nextStage} sent automatically to ${rec.email}!`
+                ? `Follow-up #${nextStage} sent automatically to ${rec.email} (+ copy to Teacher Kris)!`
                 : `Marked Follow-Up #${nextStage}. Connect Apps Script in Tab 4 to auto-email ${rec.email}.`);
             });
             renderAdminDashboard();
