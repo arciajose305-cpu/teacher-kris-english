@@ -1308,6 +1308,266 @@
       .wa-launcher-wrap { right: 14px; bottom: 14px; }
       .wa-fab { width: 56px; height: 56px; }
       #addSlotForm { grid-template-columns: 1fr !important; }
+      .track-cards-grid { grid-template-columns: 1fr !important; }
+      .kids-games-grid { grid-template-columns: 1fr !important; }
+    }
+
+    /* ============================================================
+       TWO FEATURED TRACK CARDS ON HOME (KIDS vs ADULT / CORPORATE)
+       ============================================================ */
+    .track-cards-header {
+      text-align: center;
+      margin: 28px 0 16px;
+    }
+    .track-cards-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      color: var(--ink-strong);
+      margin: 0 0 6px;
+    }
+    .track-cards-header p {
+      color: var(--ink-muted);
+      margin: 0;
+      font-size: 0.96rem;
+    }
+    .track-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .track-card {
+      border: none;
+      text-align: left;
+      border-radius: 24px;
+      padding: 24px 26px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .track-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+    }
+    .track-card-kids {
+      background: linear-gradient(135deg, #ff7eb3 0%, #ffb347 48%, #38bdf8 100%);
+      color: #ffffff;
+      box-shadow: 0 16px 36px rgba(255, 126, 179, 0.28);
+      border: 3px solid #fde047;
+    }
+    .track-card-kids .track-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef08a;
+      color: #7c2d12;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      width: fit-content;
+    }
+    .track-card-kids h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin: 8px 0 6px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+    }
+    .track-card-kids p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.96);
+      font-weight: 600;
+    }
+    .track-card-kids .track-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #be185d;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      width: fit-content;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    .track-card-adult {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #0f3d5e 100%);
+      color: #f8fafc;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.24);
+      border: 2px solid #334155;
+    }
+    .track-card-adult .track-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(230, 155, 34, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(252, 211, 77, 0.45);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      width: fit-content;
+    }
+    .track-card-adult h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin: 8px 0 6px;
+      color: #ffffff;
+    }
+    .track-card-adult p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #cbd5e1;
+    }
+    .track-card-adult .track-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #e69b22, #f59e0b);
+      color: #0f172a;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      width: fit-content;
+    }
+
+    /* ============================================================
+       DYNAMIC FULL-PAGE THEMES: KIDS MODE vs ADULT/CORPORATE MODE
+       ============================================================ */
+    body.theme-kids {
+      background:
+        radial-gradient(circle at 12% 14%, rgba(253, 224, 71, 0.48) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.38) 0%, transparent 44%),
+        radial-gradient(circle at 82% 85%, rgba(244, 114, 182, 0.35) 0%, transparent 44%),
+        radial-gradient(circle at 15% 88%, rgba(74, 222, 128, 0.35) 0%, transparent 45%),
+        linear-gradient(180deg, #fffdf0 0%, #eef9ff 52%, #fdf2f8 100%);
+      background-attachment: fixed;
+    }
+    body.theme-kids .navbar {
+      background: linear-gradient(90deg, #0284c7 0%, #7c3aed 50%, #db2777 100%);
+    }
+    body.theme-adult {
+      background:
+        radial-gradient(circle at 90% 8%, rgba(30, 58, 138, 0.09) 0%, transparent 45%),
+        linear-gradient(180deg, #eef2f6 0%, #e5ebf2 100%);
+      background-attachment: fixed;
+    }
+    body.theme-adult .navbar {
+      background: linear-gradient(90deg, #0b1320 0%, #162436 100%);
+      border-bottom: 1px solid rgba(252, 211, 77, 0.25);
+    }
+
+    /* Kids Interactive Hero & Cards */
+    .kids-hero-banner {
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 48%, #ec4899 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 28px 30px;
+      border: 4px solid #fde047;
+      box-shadow: 0 18px 40px rgba(99, 102, 241, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .kids-star-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef08a;
+      color: #854d0e;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+    .kids-games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kids-game-card {
+      border-radius: 22px;
+      padding: 20px;
+      color: #ffffff;
+      cursor: pointer;
+      border: 3px solid rgba(255,255,255,0.65);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-align: left;
+    }
+    .kids-game-card:hover { transform: translateY(-4px) scale(1.01); }
+    .kids-game-card.kg1 { background: linear-gradient(135deg, #f97316, #fbbf24); }
+    .kids-game-card.kg2 { background: linear-gradient(135deg, #10b981, #06b6d4); }
+    .kids-game-card.kg3 { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+    .kids-game-card.kg4 { background: linear-gradient(135deg, #3b82f6, #2dd4bf); }
+    .kids-arena-box {
+      background: #ffffff;
+      border: 3px solid #38bdf8;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 14px 34px rgba(14, 165, 233, 0.14);
+      margin-bottom: 26px;
+    }
+    .kids-test-box {
+      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+      border: 3px solid #fbbf24;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 14px 34px rgba(245, 158, 11, 0.15);
+    }
+    .kids-emoji-stage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      background: #fef9c3;
+      border: 2px dashed #f59e0b;
+      border-radius: 18px;
+      padding: 10px 18px;
+      margin-bottom: 12px;
+    }
+
+    /* Adult / Corporate Serious Hub */
+    .adult-hero-banner {
+      background: linear-gradient(135deg, #0b1320 0%, #162436 55%, #1e3a5f 100%);
+      color: #f8fafc;
+      border-radius: 22px;
+      padding: 28px 30px;
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .adult-panel {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #0f172a;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      margin-bottom: 24px;
     }
   </style>
 </head>
@@ -1422,6 +1682,31 @@
               <button type="button" class="btn-ocean" data-go-view="section3" data-i18n="ctaCv">View Professional CV</button>
             </div>
           </div>
+        </div>
+
+        <div class="track-cards-header">
+          <h2 data-i18n="trackTitle">Choose Your Edition: Kids or Adults &amp; Corporate</h2>
+          <p data-i18n="trackSub">Each edition transforms the page theme, colors, interactive games, and English-only tests for its audience.</p>
+        </div>
+
+        <div class="track-cards-grid">
+          <button type="button" class="track-card track-card-kids" data-go-view="kids">
+            <div>
+              <span class="track-badge" data-i18n="kidsCardBadge">🎨 Ages 6–12 • Didactic &amp; Colorful</span>
+              <h3 data-i18n="kidsCardTitle">Versión Kids (Para Niños)</h3>
+              <p data-i18n="kidsCardDesc">Bright playful colors, interactive emoji &amp; audio games, star rewards, and non-repeating kid-friendly English tests.</p>
+            </div>
+            <span class="track-cta" data-i18n="kidsCardCta">Enter Kids World ★ →</span>
+          </button>
+
+          <button type="button" class="track-card track-card-adult" data-go-view="adult">
+            <div>
+              <span class="track-badge" data-i18n="adultCardBadge">💼 Executive &amp; University • Serious Track</span>
+              <h3 data-i18n="adultCardTitle">Versión Adultos &amp; Empresarial</h3>
+              <p data-i18n="adultCardDesc">Serious executive theme with CEFR A0–C1 placement, corporate email &amp; meeting drills, and 1-on-1 agenda booking.</p>
+            </div>
+            <span class="track-cta" data-i18n="adultCardCta">Enter Adult &amp; Corporate →</span>
+          </button>
         </div>
 
         <div class="home-grid-header">
@@ -2052,6 +2337,153 @@
         </div>
       </section>
 
+      <!-- ============================================================
+           VERSIÓN KIDS (PARA NIÑOS 6–12): COLORFUL & DIDACTIC
+           ============================================================ -->
+      <section class="view-panel" id="view-kids">
+        <div class="section-nav-bar">
+          <button type="button" class="btn-outline" style="padding:8px 15px;font-size:0.86rem;background:#ffffff" data-go-view="home" data-i18n="backHome">← Back to Home</button>
+          <div class="pill-switcher">
+            <button type="button" class="switch-pill active" data-go-view="kids" data-i18n="navKids">🎨 Kids World</button>
+            <button type="button" class="switch-pill" data-go-view="adult" data-i18n="navAdult">💼 Adults &amp; Corporate</button>
+            <button type="button" class="switch-pill" data-go-view="section2" data-i18n="navS2">2. Agenda &amp; Booking</button>
+          </div>
+        </div>
+
+        <div class="kids-hero-banner">
+          <div style="max-width:660px">
+            <span style="display:inline-block;background:rgba(255,255,255,0.22);padding:4px 12px;border-radius:999px;font-size:0.78rem;font-weight:800;letter-spacing:0.05em;margin-bottom:8px" data-i18n="kidsHeroTag">🌈 TEACHER KRIS • KIDS EDITION (AGES 6–12)</span>
+            <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 8px;color:#ffffff" data-i18n="kidsHeroTitle">Play, Listen &amp; Learn English with Fun Colors!</h2>
+            <p style="margin:0;color:rgba(255,255,255,0.95);font-size:0.98rem" data-i18n="kidsHeroSub">Interactive games, friendly audio (Normal &amp; 0.7× Turtle Speed), and brand-new Kids tests that never repeat!</p>
+          </div>
+          <div class="kids-star-pill" id="kidsStarCounter">⭐ 0 Stars Earned</div>
+        </div>
+
+        <div class="view-heading-center" style="margin-bottom:16px">
+          <h3 style="font-size:1.35rem;color:#7c3aed" data-i18n="kidsGamesTitle">🎮 Didactic Kids Practice Games (English Only • No Repeat)</h3>
+          <p style="color:#475569;font-size:0.92rem" data-i18n="kidsGamesSub">Pick a colorful topic below to play! Every round gives you fresh questions.</p>
+        </div>
+
+        <div class="kids-games-grid">
+          <button type="button" class="kids-game-card kg1" data-kids-game="animals_colors">
+            <div style="font-size:1.9rem;margin-bottom:6px">🦁 🎨</div>
+            <h4 style="margin:0 0 4px;font-size:1.15rem;color:#fff" data-i18n="kg1Title">Animals &amp; Colors</h4>
+            <p style="margin:0;font-size:0.88rem;color:rgba(255,255,255,0.95)" data-i18n="kg1Desc">Match cute animals, bright colors, and fun audio clues.</p>
+          </button>
+          <button type="button" class="kids-game-card kg2" data-kids-game="numbers_food">
+            <div style="font-size:1.9rem;margin-bottom:6px">🍎 🔢</div>
+            <h4 style="margin:0 0 4px;font-size:1.15rem;color:#fff" data-i18n="kg2Title">Numbers, Shapes &amp; Food</h4>
+            <p style="margin:0;font-size:0.88rem;color:rgba(255,255,255,0.95)" data-i18n="kg2Desc">Count, pick yummy snacks, and learn everyday words.</p>
+          </button>
+          <button type="button" class="kids-game-card kg3" data-kids-game="actions_family">
+            <div style="font-size:1.9rem;margin-bottom:6px">🏃 👨‍👩‍👧</div>
+            <h4 style="margin:0 0 4px;font-size:1.15rem;color:#fff" data-i18n="kg3Title">Action Verbs &amp; Family</h4>
+            <p style="margin:0;font-size:0.88rem;color:rgba(255,255,255,0.95)" data-i18n="kg3Desc">Jump, sing, read, and talk about family &amp; school!</p>
+          </button>
+          <button type="button" class="kids-game-card kg4" data-kids-game="kids_listening">
+            <div style="font-size:1.9rem;margin-bottom:6px">🎧 🐢</div>
+            <h4 style="margin:0 0 4px;font-size:1.15rem;color:#fff" data-i18n="kg4Title">Kids Story Listening</h4>
+            <p style="margin:0;font-size:0.88rem;color:rgba(255,255,255,0.95)" data-i18n="kg4Desc">Short fun stories with Normal &amp; 0.7× Turtle Slow Audio.</p>
+          </button>
+        </div>
+
+        <div class="kids-arena-box notranslate" id="kidsPracticeArena" translate="no" lang="en">
+          <div class="practice-arena-head">
+            <div>
+              <span style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#7c3aed" id="kidsGameBadge">Kids Interactive Game • English Only</span>
+              <h3 style="font-size:1.3rem;margin:2px 0 0;color:#0f172a" id="kidsGameTitle">Animals &amp; Colors</h3>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button type="button" class="btn-ocean" style="padding:8px 14px;font-size:0.83rem;border-radius:999px" id="kidsNewGameBtn">🎲 New Questions (No Repeat)</button>
+              <button type="button" class="btn-emerald" style="padding:8px 14px;font-size:0.83rem;border-radius:999px" id="kidsCheckGameBtn">Check &amp; Win Stars ⭐</button>
+            </div>
+          </div>
+          <div id="kidsGameWrap"></div>
+          <div id="kidsGameFeedback" style="display:none;margin-top:14px;padding:14px 18px;border-radius:16px;background:#fef08a;border:2px solid #f59e0b;font-weight:800;color:#78350f"></div>
+        </div>
+
+        <!-- DIDACTIC KIDS LEVEL TEST (ENGLISH-ONLY, NON-REPEATING) -->
+        <div class="kids-test-box">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+            <div>
+              <span style="display:inline-block;background:#fef08a;color:#92400e;padding:4px 12px;border-radius:999px;font-size:0.76rem;font-weight:800" data-i18n="kidsTestTag">🌟 KIDS ENGLISH DIAGNOSTIC (NO REPEAT)</span>
+              <h3 style="font-size:1.4rem;margin:6px 0 2px;color:#0f172a" data-i18n="kidsTestTitle">Didactic Kids Level Test (Pre-A1 to A2)</h3>
+              <p style="margin:0;font-size:0.9rem;color:#475569" data-i18n="kidsTestSub">8 interactive visual &amp; audio questions in English. Every attempt picks brand-new questions!</p>
+            </div>
+            <button type="button" class="btn-amber" style="border-radius:999px" id="kidsStartFreshTestBtn" data-i18n="kidsTestBtn">🚀 Start New Kids Test</button>
+          </div>
+
+          <form id="kidsTestInfoForm" class="form-row-2" style="margin-bottom:14px">
+            <div class="form-group">
+              <label for="kidsStudentName" data-i18n="kidsLblName">Child's Name *</label>
+              <input type="text" id="kidsStudentName" placeholder="e.g. Sofía Pérez" required />
+            </div>
+            <div class="form-group">
+              <label for="kidsParentEmail" data-i18n="kidsLblEmail">Parent's Email (for report) *</label>
+              <input type="email" id="kidsParentEmail" placeholder="parent@email.com" required />
+            </div>
+          </form>
+
+          <div id="kidsTestActive" class="notranslate" translate="no" lang="en" style="display:none">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800;color:#7c3aed">
+              <span id="kidsTestProgress">Question 1 of 8</span>
+              <span id="kidsTestPoolInfo" style="font-size:0.8rem;color:#0284c7">Fresh non-repeating set</span>
+            </div>
+            <div id="kidsTestQuestionCard"></div>
+            <div style="display:flex;justify-content:space-between;margin-top:16px;gap:10px">
+              <button type="button" class="btn-outline" id="kidsTestPrevBtn">← Back</button>
+              <button type="button" class="btn-emerald" id="kidsTestNextBtn">Next →</button>
+            </div>
+          </div>
+
+          <div id="kidsTestResult" style="display:none;background:#ecfdf5;border:2px solid #34d399;border-radius:18px;padding:20px;margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           VERSIÓN ADULTOS & EMPRESARIAL: SERIOUS EXECUTIVE THEME
+           ============================================================ -->
+      <section class="view-panel" id="view-adult">
+        <div class="section-nav-bar">
+          <button type="button" class="btn-outline" style="padding:8px 15px;font-size:0.86rem;background:#ffffff" data-go-view="home" data-i18n="backHome">← Back to Home</button>
+          <div class="pill-switcher">
+            <button type="button" class="switch-pill" data-go-view="kids" data-i18n="navKids">🎨 Kids World</button>
+            <button type="button" class="switch-pill active" data-go-view="adult" data-i18n="navAdult">💼 Adults &amp; Corporate</button>
+            <button type="button" class="switch-pill" data-go-view="section2" data-i18n="navS2">2. Agenda &amp; Booking</button>
+          </div>
+        </div>
+
+        <div class="adult-hero-banner">
+          <div style="max-width:660px">
+            <span style="display:inline-block;background:rgba(252,211,77,0.16);color:#fcd34d;border:1px solid rgba(252,211,77,0.4);padding:4px 12px;border-radius:999px;font-size:0.76rem;font-weight:800;letter-spacing:0.06em;margin-bottom:8px" data-i18n="adultHeroTag">💼 TEACHER KRIS • EXECUTIVE, ADULT &amp; CORPORATE EDITION</span>
+            <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 8px;color:#ffffff" data-i18n="adultHeroTitle">Professional, Business &amp; Academic English (A0–C1)</h2>
+            <p style="margin:0;color:#cbd5e1;font-size:0.96rem" data-i18n="adultHeroSub">Structured CEFR diagnostics, executive email &amp; meeting simulations, and personalized 1-on-1 or corporate training.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button type="button" class="btn-amber" id="adultLaunchTestBtn" data-i18n="adultLaunchTest">Start Corporate / Adult Test →</button>
+            <button type="button" class="btn-emerald" id="adultBookBtn" data-i18n="adultBookCta">Schedule Executive Session</button>
+          </div>
+        </div>
+
+        <div class="adult-panel notranslate" translate="no" lang="en">
+          <div class="practice-arena-head">
+            <div>
+              <span style="font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#0f172a" id="adultLabBadge">Executive Practice Lab • English Only</span>
+              <h3 style="font-size:1.28rem;margin:2px 0 0;color:#0f172a" id="adultLabTitle">Business Emails &amp; Client Communication</h3>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button type="button" class="btn-outline" style="padding:7px 12px;font-size:0.8rem" data-adult-drill="business_emails">📧 Business Emails</button>
+              <button type="button" class="btn-outline" style="padding:7px 12px;font-size:0.8rem" data-adult-drill="meetings">🤝 Meetings &amp; Negotiations</button>
+              <button type="button" class="btn-outline" style="padding:7px 12px;font-size:0.8rem" data-adult-drill="exec_listening">🎧 Executive Listening</button>
+              <button type="button" class="btn-ocean" style="padding:7px 12px;font-size:0.8rem" id="adultNewDrillBtn">🔀 New Questions</button>
+              <button type="button" class="btn-emerald" style="padding:7px 12px;font-size:0.8rem" id="adultCheckDrillBtn">Evaluate ✓</button>
+            </div>
+          </div>
+          <div id="adultDrillWrap"></div>
+          <div id="adultDrillScore" style="display:none;margin-top:14px;padding:13px 16px;border-radius:10px;background:#f1f5f9;border:1px solid #94a3b8;font-weight:700;color:#0f172a"></div>
+        </div>
+      </section>
+
     </div>
   </main>
 
@@ -2351,6 +2783,10 @@
         whatsappDisplay: '+507 6039-7563',
         appsScriptUrl: 'https://script.google.com/macros/s/AKfycbyvUZvOsAvRKkWYGLYqEyXyPVEIIcpBgsegkfnrKNAVbMjTsJu1FnIRInYCYmQakn2UZA/exec',
         recentQuestionIds: [],
+        recentKidsTestIds: [],
+        recentKidsPracticeIds: [],
+        recentAdultPracticeIds: [],
+        kidsStars: 0,
         schedule: defaultSchedule,
         bookings: [
           {
@@ -2527,19 +2963,55 @@
           cookieDesc: 'We use essential cookies to remember your language, test progress, and text-size preferences, plus optional cookies to improve your learning experience.',
           cookieAcceptAll: 'Accept All',
           cookieEssential: 'Essential Only',
+          trackTitle: 'Choose Your Edition: Kids or Adults & Corporate',
+          trackSub: 'Each edition adapts the page colors, interactive activities, and English-only tests for its audience.',
+          kidsCardBadge: '🎨 Ages 6–12 • Didactic & Colorful',
+          kidsCardTitle: 'Versión Kids (For Children)',
+          kidsCardDesc: 'Bright playful colors, interactive emoji & audio games, star rewards, and non-repeating kid-friendly English tests.',
+          kidsCardCta: 'Enter Kids World ★ →',
+          adultCardBadge: '💼 Executive & University • Serious Track',
+          adultCardTitle: 'Adults & Corporate Edition',
+          adultCardDesc: 'Serious executive theme with CEFR A0–C1 placement, corporate email & meeting drills, and 1-on-1 agenda booking.',
+          adultCardCta: 'Enter Adult & Corporate →',
+          navKids: '🎨 Kids World',
+          navAdult: '💼 Adults & Corporate',
+          kidsHeroTag: '🌈 TEACHER KRIS • KIDS EDITION (AGES 6–12)',
+          kidsHeroTitle: 'Play, Listen & Learn English with Fun Colors!',
+          kidsHeroSub: 'Interactive games, friendly audio (Normal & 0.7× Turtle Speed), and brand-new Kids tests that never repeat!',
+          kidsGamesTitle: '🎮 Didactic Kids Practice Games (English Only • No Repeat)',
+          kidsGamesSub: 'Pick a colorful topic below to play! Every round gives you fresh questions.',
+          kg1Title: 'Animals & Colors', kg1Desc: 'Match cute animals, bright colors, and fun audio clues.',
+          kg2Title: 'Numbers, Shapes & Food', kg2Desc: 'Count, pick yummy snacks, and learn everyday words.',
+          kg3Title: 'Action Verbs & Family', kg3Desc: 'Jump, sing, read, and talk about family & school!',
+          kg4Title: 'Kids Story Listening', kg4Desc: 'Short fun stories with Normal & 0.7× Turtle Slow Audio.',
+          kidsTestTag: '🌟 KIDS ENGLISH DIAGNOSTIC (NO REPEAT)',
+          kidsTestTitle: 'Didactic Kids Level Test (Pre-A1 to A2)',
+          kidsTestSub: '8 interactive visual & audio questions in English. Every attempt picks brand-new questions!',
+          kidsTestBtn: '🚀 Start New Kids Test',
+          kidsLblName: "Child's Name *",
+          kidsLblEmail: "Parent's Email (for report) *",
+          adultHeroTag: '💼 TEACHER KRIS • EXECUTIVE, ADULT & CORPORATE EDITION',
+          adultHeroTitle: 'Professional, Business & Academic English (A0–C1)',
+          adultHeroSub: 'Structured CEFR diagnostics, executive email & meeting simulations, and personalized 1-on-1 or corporate training.',
+          adultLaunchTest: 'Start Corporate / Adult Test →',
+          adultBookCta: 'Schedule Executive Session',
           advisor: {
             home: 'Welcome! Start with our free 3-minute English Level Test and receive a detailed report in your inbox.',
             section1: 'Tip from Teacher Kris: Take your time on each English question—you can replay the audio as many times as you like!',
             section2: 'Great choice! Green dates on the calendar are open for Courses and Tutoring. Click a date to see available hours.',
             section3: 'Here is Teacher Kris’s full background and age-adapted programs. Questions? Use our live WhatsApp AI chat anytime!',
-            section4: 'Explore all 6 core English skills! Try our brand-new Listening Practice or take the Level Test first.'
+            section4: 'Explore all 6 core English skills! Try our brand-new Listening Practice or take the Level Test first.',
+            kids: 'Welcome to Kids World! Play the colorful English games, earn stars, and try the non-repeating Kids Level Test!',
+            adult: 'Welcome to the Adult & Corporate Edition. Practice executive English or launch your official CEFR evaluation.'
           },
           advisorCta: {
             home: { text: 'Start Level Test →', view: 'section1' },
             section1: { text: 'Go to Class Agenda →', view: 'section2' },
             section2: { text: 'Take Level Test First', view: 'section1' },
             section3: { text: 'Book a Class →', view: 'section2' },
-            section4: { text: 'Book Tutoring →', view: 'section2' }
+            section4: { text: 'Book Tutoring →', view: 'section2' },
+            kids: { text: 'Book Kids Class →', view: 'section2' },
+            adult: { text: 'Book Executive Class →', view: 'section2' }
           }
         },
         es: {
@@ -2638,19 +3110,55 @@
           cookieDesc: 'Utilizamos cookies esenciales para guardar tu idioma, el avance del test y la accesibilidad, además de cookies opcionales para mejorar tu experiencia de aprendizaje.',
           cookieAcceptAll: 'Aceptar todas',
           cookieEssential: 'Solo esenciales',
+          trackTitle: 'Elige tu Versión: Kids (Niños) o Adultos & Empresarial',
+          trackSub: 'Cada versión adapta los colores, el fondo, las prácticas interactivas y los tests en inglés para su público.',
+          kidsCardBadge: '🎨 6–12 años • Didáctica y Colorida',
+          kidsCardTitle: 'Versión Kids (Para Niños)',
+          kidsCardDesc: 'Colores llamativos y alegres, juegos didácticos con emojis y audio, estrellas y tests en inglés que nunca se repiten.',
+          kidsCardCta: 'Entrar a Mundo Kids ★ →',
+          adultCardBadge: '💼 Ejecutiva y Universitaria • Temática Seria',
+          adultCardTitle: 'Versión Adultos & Empresarial',
+          adultCardDesc: 'Diseño serio y ejecutivo con evaluación CEFR A0–C1, práctica de correos y reuniones corporativas, y agenda 1 a 1.',
+          adultCardCta: 'Entrar a Adultos y Empresas →',
+          navKids: '🎨 Mundo Kids',
+          navAdult: '💼 Adultos y Empresas',
+          kidsHeroTag: '🌈 TEACHER KRIS • VERSIÓN KIDS (6–12 AÑOS)',
+          kidsHeroTitle: '¡Juega, Escucha y Aprende Inglés a Todo Color!',
+          kidsHeroSub: 'Juegos interactivos, audio amigable (Normal y 0.7× Tortuga) y tests para niños con preguntas nuevas sin repetir.',
+          kidsGamesTitle: '🎮 Prácticas Didácticas para Niños (En Inglés • Sin Repetir)',
+          kidsGamesSub: 'Elige un tema colorido para jugar. ¡Cada ronda trae preguntas diferentes!',
+          kg1Title: 'Animales y Colores', kg1Desc: 'Asocia animales divertidos, colores brillantes y pistas con audio.',
+          kg2Title: 'Números, Formas y Comida', kg2Desc: 'Cuenta, elige comidas y aprende vocabulario diario jugando.',
+          kg3Title: 'Verbos de Acción y Familia', kg3Desc: 'Salta, canta, lee y habla sobre la familia y la escuela.',
+          kg4Title: 'Cuentos con Audio Kids', kg4Desc: 'Historias cortas con velocidad Normal y 0.7× Tortuga Lenta.',
+          kidsTestTag: '🌟 TEST DIAGNÓSTICO KIDS (SIN REPETIR)',
+          kidsTestTitle: 'Test Didáctico de Nivel para Niños (Pre-A1 a A2)',
+          kidsTestSub: '8 preguntas interactivas visuales y con audio en inglés. ¡Cada intento elige preguntas nuevas!',
+          kidsTestBtn: '🚀 Iniciar Nuevo Test Kids',
+          kidsLblName: 'Nombre del Niño o Niña *',
+          kidsLblEmail: 'Correo del Padre/Madre (para el informe) *',
+          adultHeroTag: '💼 TEACHER KRIS • VERSIÓN ADULTOS Y EMPRESARIAL',
+          adultHeroTitle: 'Inglés Profesional, Corporativo y Académico (A0–C1)',
+          adultHeroSub: 'Evaluación CEFR estructurada, simulaciones de correos y reuniones ejecutivas, y agenda personalizada 1 a 1 o empresarial.',
+          adultLaunchTest: 'Iniciar Test Adultos / Empresas →',
+          adultBookCta: 'Agendar Sesión Ejecutiva',
           advisor: {
             home: '¡Bienvenido! Comienza con nuestro Test de Nivel gratuito de 3 minutos y recibe un diagnóstico detallado en tu correo.',
             section1: 'Consejo de Teacher Kris: Tómate tu tiempo en cada pregunta en inglés; puedes repetir los audios cuantas veces necesites.',
             section2: '¡Excelente decisión! Las fechas en verde están disponibles para cursos y tutorías. Toca una fecha para elegir tu horario.',
             section3: 'Aquí puedes conocer la hoja de vida y programas de Teacher Kris. ¿Dudas? Usa el chat verde de WhatsApp IA en cualquier momento.',
-            section4: 'Explora las 6 habilidades del inglés. Te recomiendo probar la nueva práctica de Listening o iniciar el Test de Nivel.'
+            section4: 'Explora las 6 habilidades del inglés. Te recomiendo probar la nueva práctica de Listening o iniciar el Test de Nivel.',
+            kids: '¡Bienvenido a Mundo Kids! Juega con los colores y audios en inglés, gana estrellas y prueba el Test Kids sin preguntas repetidas.',
+            adult: 'Bienvenido a la Versión Adultos y Empresarial. Practica inglés ejecutivo o inicia tu evaluación oficial CEFR.'
           },
           advisorCta: {
             home: { text: 'Hacer Test Gratis →', view: 'section1' },
             section1: { text: 'Ir a la Agenda →', view: 'section2' },
             section2: { text: 'Hacer Test Primero', view: 'section1' },
             section3: { text: 'Agendar Clase →', view: 'section2' },
-            section4: { text: 'Agendar Tutoría →', view: 'section2' }
+            section4: { text: 'Agendar Tutoría →', view: 'section2' },
+            kids: { text: 'Agendar Clase Kids →', view: 'section2' },
+            adult: { text: 'Agendar Sesión Ejecutiva →', view: 'section2' }
           }
         }
       };
@@ -2707,11 +3215,15 @@
          ============================================================ */
       function goToView(viewId) {
         currentView = viewId;
+        document.body.classList.toggle('theme-kids', viewId === 'kids');
+        document.body.classList.toggle('theme-adult', viewId === 'adult');
         document.querySelectorAll('.view-panel').forEach(v => v.classList.remove('active'));
         const target = document.getElementById('view-' + viewId);
         if (target) target.classList.add('active');
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.goView === viewId));
         document.getElementById('navLinks').classList.remove('mobile-open');
+        if (viewId === 'kids' && typeof initKidsView === 'function') initKidsView();
+        if (viewId === 'adult' && typeof initAdultView === 'function') initAdultView();
         updateAdvisorRibbon();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -4351,6 +4863,450 @@
       document.querySelectorAll('img[data-kris-photo="true"]').forEach(img => {
         img.src = KRIS_HD_DATA_URI;
       });
+
+      /* ============================================================
+         VERSIÓN KIDS (NON-REPEATING GAMES + DIDACTIC 24-Q TEST)
+         ============================================================ */
+      const KIDS_GAME_BANKS = {
+        animals_colors: {
+          title: '🦁 Animals & Bright Colors',
+          items: [
+            { id: 'ka1', emoji: '🦁 🟡', q: 'What color is the happy lion?', opts: ['Yellow', 'Blue', 'Purple'], ok: 0, exp: 'A lion is golden yellow!' },
+            { id: 'ka2', emoji: '🐸 🟢', q: 'The little frog jumps on a leaf. What color is it?', opts: ['Green', 'Red', 'Pink'], ok: 0, exp: 'Frogs are green!' },
+            { id: 'ka3', emoji: '🐘 🐘', q: 'Which animal is BIG and gray with a long trunk?', opts: ['Elephant', 'Mouse', 'Bee'], ok: 0, exp: 'The elephant is big and has a long trunk!' },
+            { id: 'ka4', emoji: '🍓 🔴', q: 'What color is a sweet strawberry?', opts: ['Red', 'Black', 'Gray'], ok: 0, exp: 'Strawberries are bright red!' },
+            { id: 'ka5', emoji: '🐬 🔵', q: 'The dolphin swims in the ___ ocean.', opts: ['blue', 'orange', 'brown'], ok: 0, exp: 'The ocean is blue!' },
+            { id: 'ka6', emoji: '🐱 🥛', q: 'Which cute pet says "Meow" and loves milk?', opts: ['Cat', 'Duck', 'Fish'], ok: 0, exp: 'A cat says "Meow"!' },
+            { id: 'ka7', emoji: '🦋 💜', q: 'Look at the pretty butterfly! It has ___ wings.', opts: ['purple', 'silver', 'dark'], ok: 0, exp: 'Purple is a bright, fun color!' },
+            { id: 'ka8', emoji: '🐶 🦴', q: 'Which friendly pet says "Woof, woof!"?', opts: ['Dog', 'Bird', 'Turtle'], ok: 0, exp: 'A dog says "Woof, woof!"' }
+          ]
+        },
+        numbers_food: {
+          title: '🍎 Numbers, Shapes & Yummy Food',
+          items: [
+            { id: 'kn1', emoji: '🍎🍎🍎', q: 'Count the apples! How many apples do you see?', opts: ['Three', 'Five', 'Two'], ok: 0, exp: '1, 2, 3 — Three red apples!' },
+            { id: 'kn2', emoji: '⭐⭐⭐⭐⭐', q: 'Count the shiny stars! How many stars are there?', opts: ['Four', 'Five', 'Six'], ok: 1, exp: '1, 2, 3, 4, 5 — Five stars!' },
+            { id: 'kn3', emoji: '🍕 🔺', q: 'A slice of pizza looks like a ___.', opts: ['triangle', 'circle', 'square'], ok: 0, exp: 'A pizza slice has 3 sides like a triangle!' },
+            { id: 'kn4', emoji: '🍌 🐒', q: 'Monkeys love to eat yellow ___.', opts: ['bananas', 'carrots', 'shoes'], ok: 0, exp: 'Monkeys love bananas!' },
+            { id: 'kn5', emoji: '⚽ ⭕', q: 'A soccer ball is round like a ___.', opts: ['circle', 'star', 'triangle'], ok: 0, exp: 'A ball is round like a circle!' },
+            { id: 'kn6', emoji: '🍦 ❄️', q: 'Ice cream is sweet and very ___!', opts: ['cold', 'hot', 'spicy'], ok: 0, exp: 'Ice cream is cold and yummy!' },
+            { id: 'kn7', emoji: '🖐️ ✋', q: 'How many fingers do you have on TWO hands?', opts: ['Eight', 'Ten', 'Twelve'], ok: 1, exp: '5 + 5 = Ten fingers!' },
+            { id: 'kn8', emoji: '🥕 🐰', q: 'Rabbits love to crunch orange ___.', opts: ['carrots', 'cakes', 'pizzas'], ok: 0, exp: 'Rabbits love orange carrots!' }
+          ]
+        },
+        actions_family: {
+          title: '🏃 Action Verbs & Happy Family',
+          items: [
+            { id: 'kv1', emoji: '🏃💨', q: 'At the park, I like to ___ very fast!', opts: ['run', 'sleep', 'cook'], ok: 0, exp: 'We run at the park!' },
+            { id: 'kv2', emoji: '📖🏫', q: 'In school, we ___ fun story books.', opts: ['read', 'swim', 'fly'], ok: 0, exp: 'We read books in school!' },
+            { id: 'kv3', emoji: '🎤🎶', q: 'When we are happy, we ___ a song!', opts: ['sing', 'cry', 'hide'], ok: 0, exp: 'We sing a happy song!' },
+            { id: 'kv4', emoji: '🏊‍♂️🌊', q: 'In the pool, children love to ___.', opts: ['swim', 'drive', 'write'], ok: 0, exp: 'In the pool, we swim!' },
+            { id: 'kv5', emoji: '👩‍👧‍👦❤️', q: 'My mother and father are my ___.', opts: ['parents', 'teachers', 'cousins'], ok: 0, exp: 'Mom and Dad are your parents!' },
+            { id: 'kv6', emoji: '😴🌙', q: 'At night in bed, it is time to ___.', opts: ['sleep', 'jump', 'dance'], ok: 0, exp: 'At night we go to sleep!' },
+            { id: 'kv7', emoji: '✏️🎨', q: 'With crayons and paper, we ___ pictures.', opts: ['draw', 'eat', 'kick'], ok: 0, exp: 'We draw colorful pictures!' },
+            { id: 'kv8', emoji: '👵👴💐', q: 'My mom’s mother is my ___.', opts: ['grandmother', 'sister', 'aunt'], ok: 0, exp: 'Your mom’s mother is your grandmother!' }
+          ]
+        },
+        kids_listening: {
+          title: '🎧 Kids Story Listening (Normal & 0.7× Turtle)',
+          items: [
+            { id: 'kl1', emoji: '🐶🎈', audio: 'Hi! My name is Max. I have a little brown puppy and a red balloon.', q: 'What color is Max’s balloon?', opts: ['Red', 'Blue', 'Yellow'], ok: 0, exp: 'Max says he has a red balloon!' },
+            { id: 'kl2', emoji: '🎒📚', audio: 'Every Monday morning, Mia puts two notebooks and a green pencil in her backpack.', q: 'What color is Mia’s pencil?', opts: ['Green', 'Orange', 'Pink'], ok: 0, exp: 'Mia puts a green pencil in her backpack!' },
+            { id: 'kl3', emoji: '🎂🎉', audio: 'Today is Leo’s birthday! He is eight years old and wants chocolate cake.', q: 'How old is Leo today?', opts: ['Six', 'Eight', 'Ten'], ok: 1, exp: 'Leo is eight years old today!' },
+            { id: 'kl4', emoji: '🦜🌴', audio: 'In the jungle, a colorful parrot sits in a tall tree and says Hello!', q: 'What does the parrot say?', opts: ['Goodbye!', 'Hello!', 'Goodnight!'], ok: 1, exp: 'The parrot says Hello!' },
+            { id: 'kl5', emoji: '🚲☀️', audio: 'On sunny Saturdays, Emma rides her blue bicycle in the park with her dad.', q: 'Who rides the bicycle with Emma?', opts: ['Her dad', 'Her cat', 'Her teacher'], ok: 0, exp: 'Emma rides with her dad!' },
+            { id: 'kl6', emoji: '🧁🍓', audio: 'Grandma baked six strawberry cupcakes for the picnic.', q: 'How many cupcakes did Grandma bake?', opts: ['Four', 'Six', 'Nine'], ok: 1, exp: 'Grandma baked six cupcakes!' }
+          ]
+        }
+      };
+
+      const KIDS_TEST_BANK = [
+        { id: 'kt1', emoji: '🐱', level: 'Pre-A1', prompt: 'Look at the cute animal! What is it?', opts: ['A cat', 'A car', 'A hat'], ok: 0 },
+        { id: 'kt2', emoji: '☀️', level: 'Pre-A1', prompt: 'The sun in the sky is bright ___.', opts: ['yellow', 'purple', 'black'], ok: 0 },
+        { id: 'kt3', emoji: '🍎🍎', level: 'Pre-A1', prompt: 'I have ___ red apples in my lunchbox.', opts: ['two', 'five', 'ten'], ok: 0 },
+        { id: 'kt4', emoji: '👋😊', level: 'Pre-A1', prompt: 'When you meet a friend in the morning, you say:', opts: ['Good morning!', 'Good night!', 'See you yesterday!'], ok: 0 },
+        { id: 'kt5', emoji: '🐶', level: 'Pre-A1', prompt: 'My dog ___ very friendly and playful.', opts: ['is', 'are', 'am'], ok: 0 },
+        { id: 'kt6', emoji: '🎧', level: 'Pre-A1', audio: 'Hello! My favorite color is blue, and I have one little sister.', prompt: 'Listen to the kid: What is their favorite color?', opts: ['Blue', 'Green', 'Red'], ok: 0 },
+        { id: 'kt7', emoji: '📚', level: 'A1 Movers', prompt: 'We ___ English with Teacher Kris on Mondays.', opts: ['study', 'studies', 'studying'], ok: 0 },
+        { id: 'kt8', emoji: '🐦', level: 'A1 Movers', prompt: 'A bird can ___ high in the sky!', opts: ['fly', 'swim', 'drive'], ok: 0 },
+        { id: 'kt9', emoji: '👟', level: 'A1 Movers', prompt: 'Where are my shoes? They are ___ the bed.', opts: ['under', 'between', 'into'], ok: 0 },
+        { id: 'kt10', emoji: '🎧', level: 'A1 Movers', audio: 'On Sunday, Sam goes to the zoo to see the tall giraffes.', prompt: 'Listen: What animal does Sam see at the zoo?', opts: ['Giraffes', 'Bears', 'Penguins'], ok: 0 },
+        { id: 'kt11', emoji: '🚲', level: 'A1 Movers', prompt: 'Look! Tom ___ riding his new bike right now.', opts: ['is', 'are', 'do'], ok: 0 },
+        { id: 'kt12', emoji: '🌧️', level: 'A1 Movers', prompt: 'It is raining outside! Please take your ___.', opts: ['umbrella', 'pencil', 'pillow'], ok: 0 },
+        { id: 'kt13', emoji: '🎂', level: 'A1 Movers', prompt: 'How ___ are you? I am nine years old.', opts: ['old', 'tall', 'many'], ok: 0 },
+        { id: 'kt14', emoji: '🐟', level: 'A1 Movers', prompt: 'Fish live in the water, so they can ___.', opts: ['swim', 'climb trees', 'cook'], ok: 0 },
+        { id: 'kt15', emoji: '🎧', level: 'A2 Flyers', audio: 'Yesterday, Clara visited her grandmother and helped her water the flowers in the garden.', prompt: 'Listen: Who did Clara visit yesterday?', opts: ['Her grandmother', 'Her cousin', 'Her teacher'], ok: 0 },
+        { id: 'kt16', emoji: '🚌', level: 'A2 Flyers', prompt: 'Last Friday, our class ___ to the science museum by bus.', opts: ['went', 'go', 'going'], ok: 0 },
+        { id: 'kt17', emoji: '🏆', level: 'A2 Flyers', prompt: 'Sofia runs ___ than her little brother.', opts: ['faster', 'fast', 'fastest'], ok: 0 },
+        { id: 'kt18', emoji: '📖', level: 'A2 Flyers', prompt: 'Have you ___ finished your English homework?', opts: ['already', 'yesterday', 'tomorrow'], ok: 0 },
+        { id: 'kt19', emoji: '🎧', level: 'A2 Flyers', audio: 'Before going to sleep, Daniel always brushes his teeth and reads one chapter of his space book.', prompt: 'Listen: What does Daniel read before sleeping?', opts: ['A space book', 'A comic', 'A menu'], ok: 0 },
+        { id: 'kt20', emoji: '🍕', level: 'A2 Flyers', prompt: 'Would you like ___ slice of pizza and orange juice?', opts: ['a', 'an', 'many'], ok: 0 },
+        { id: 'kt21', emoji: '🌈', level: 'Pre-A1', prompt: 'After the rain, we can see a colorful ___ in the sky.', opts: ['rainbow', 'shoe', 'desk'], ok: 0 },
+        { id: 'kt22', emoji: '🐘', level: 'A1 Movers', prompt: 'An elephant is ___ than a mouse.', opts: ['bigger', 'smaller', 'shorter'], ok: 0 },
+        { id: 'kt23', emoji: '⏰', level: 'A1 Movers', prompt: 'What time do you wake ___ for school?', opts: ['up', 'in', 'on'], ok: 0 },
+        { id: 'kt24', emoji: '🎨', level: 'A2 Flyers', prompt: 'We are going to ___ a big poster for the school fair tomorrow.', opts: ['make', 'made', 'making'], ok: 0 }
+      ];
+
+      let activeKidsGameKey = 'animals_colors';
+      let activeKidsGameSet = [];
+      let kidsGamePicks = {};
+      let kidsTestSet = [];
+      let kidsTestIdx = 0;
+      let kidsTestAnswers = {};
+      let kidsViewBooted = false;
+
+      function updateKidsStarPill() {
+        const el = document.getElementById('kidsStarCounter');
+        if (el) el.textContent = `⭐ ${appState.kidsStars || 0} Stars Earned`;
+      }
+
+      function loadKidsGame(key) {
+        activeKidsGameKey = key;
+        const bank = KIDS_GAME_BANKS[key] || KIDS_GAME_BANKS.animals_colors;
+        const recent = appState.recentKidsPracticeIds || [];
+        const unseen = shuffleArray(bank.items.filter(x => recent.indexOf(x.id) === -1));
+        const seen = shuffleArray(bank.items.filter(x => recent.indexOf(x.id) !== -1));
+        const chosen = unseen.concat(seen).slice(0, 4);
+
+        const updatedRecent = recent.concat(chosen.map(x => x.id));
+        appState.recentKidsPracticeIds = updatedRecent.length >= 24 ? chosen.map(x => x.id) : updatedRecent;
+        saveState();
+
+        activeKidsGameSet = chosen.map(item => {
+          const mixed = shuffleArray(item.opts.map((t, i) => ({ t, ok: i === item.ok })));
+          return {
+            id: item.id,
+            emoji: item.emoji,
+            audio: item.audio || '',
+            q: item.q,
+            opts: mixed.map(x => x.t),
+            ok: mixed.findIndex(x => x.ok),
+            exp: item.exp
+          };
+        });
+        kidsGamePicks = {};
+        document.getElementById('kidsGameTitle').textContent = bank.title;
+        document.getElementById('kidsGameFeedback').style.display = 'none';
+        renderKidsGame();
+      }
+
+      function renderKidsGame() {
+        const letters = ['A', 'B', 'C'];
+        const wrap = document.getElementById('kidsGameWrap');
+        wrap.innerHTML = activeKidsGameSet.map((item, idx) => `
+          <div class="practice-q-card" style="border-radius:18px;border:2px solid #bae6fd;background:#f8fafc" data-kgq="${item.id}">
+            <div class="kids-emoji-stage">${item.emoji}</div>
+            <div class="q-stem" style="font-size:1.05rem;margin-bottom:10px">
+              <span class="q-num" style="background:linear-gradient(135deg,#ec4899,#f59e0b)">${idx + 1}</span>
+              <span>${escapeHtml(item.q)}</span>
+            </div>
+            ${item.audio ? `
+              <div class="audio-strip" style="padding:10px 14px;margin-bottom:12px;background:linear-gradient(135deg,#0284c7,#7c3aed)">
+                <button type="button" class="btn-amber" style="padding:6px 12px;font-size:0.82rem;border-radius:999px" data-kg-audio="${idx}" data-rate="0.92">▶ Play Audio</button>
+                <button type="button" class="btn-outline" style="background:rgba(255,255,255,0.18);color:#fff;border-color:#fff;padding:6px 12px;font-size:0.8rem;border-radius:999px" data-kg-audio="${idx}" data-rate="0.70">🐢 0.7× Turtle</button>
+              </div>` : ''}
+            <ul class="choices-list">
+              ${item.opts.map((opt, oi) => `
+                <li class="choice-card ${kidsGamePicks[item.id] === oi ? 'selected' : ''}" data-kg-pick="${item.id}" data-kg-idx="${oi}">
+                  <span class="choice-letter">${letters[oi]}.</span>
+                  <span class="choice-text">${escapeHtml(opt)}</span>
+                </li>`).join('')}
+            </ul>
+            <div class="kg-exp" style="display:none;margin-top:10px;font-size:0.88rem;background:#fff;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1"></div>
+          </div>`).join('');
+
+        wrap.querySelectorAll('[data-kg-audio]').forEach(btn => {
+          btn.addEventListener('click', () => speakText(activeKidsGameSet[Number(btn.dataset.kgAudio)].audio, Number(btn.dataset.rate)));
+        });
+        wrap.querySelectorAll('[data-kg-pick]').forEach(el => {
+          el.addEventListener('click', function () {
+            kidsGamePicks[el.dataset.kgPick] = Number(el.dataset.kgIdx);
+            renderKidsGame();
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-kids-game]').forEach(btn => {
+        btn.addEventListener('click', () => loadKidsGame(btn.dataset.kidsGame));
+      });
+      document.getElementById('kidsNewGameBtn').addEventListener('click', () => loadKidsGame(activeKidsGameKey));
+      document.getElementById('kidsCheckGameBtn').addEventListener('click', function () {
+        let score = 0;
+        activeKidsGameSet.forEach(item => {
+          const card = document.querySelector(`[data-kgq="${item.id}"]`);
+          const pick = kidsGamePicks[item.id];
+          card.querySelectorAll('.choice-card').forEach((c, idx) => {
+            c.classList.remove('correct', 'wrong');
+            if (idx === item.ok) c.classList.add('correct');
+            else if (pick === idx && pick !== item.ok) c.classList.add('wrong');
+          });
+          const exp = card.querySelector('.kg-exp');
+          exp.style.display = 'block';
+          if (pick === item.ok) { score++; exp.innerHTML = `<strong style="color:#15803d">⭐ Awesome!</strong> ${escapeHtml(item.exp)}`; }
+          else { exp.innerHTML = `<strong style="color:#dc2626">💡 Almost!</strong> ${escapeHtml(item.exp)}`; }
+        });
+        appState.kidsStars = (appState.kidsStars || 0) + score;
+        saveState();
+        updateKidsStarPill();
+        const bar = document.getElementById('kidsGameFeedback');
+        bar.style.display = 'block';
+        bar.textContent = `🎉 Great job! You got ${score} / ${activeKidsGameSet.length} right and earned +${score} ⭐! Click "New Questions" for a fresh round.`;
+      });
+
+      function startFreshKidsTest() {
+        const recent = appState.recentKidsTestIds || [];
+        const unseen = shuffleArray(KIDS_TEST_BANK.filter(q => recent.indexOf(q.id) === -1));
+        const seen = shuffleArray(KIDS_TEST_BANK.filter(q => recent.indexOf(q.id) !== -1));
+        const chosen = unseen.concat(seen).slice(0, 8);
+        const nextRecent = recent.concat(chosen.map(q => q.id));
+        appState.recentKidsTestIds = nextRecent.length >= KIDS_TEST_BANK.length ? chosen.map(q => q.id) : nextRecent;
+        saveState();
+
+        kidsTestSet = chosen.map(q => {
+          const mixed = shuffleArray(q.opts.map((t, i) => ({ t, ok: i === q.ok })));
+          return Object.assign({}, q, { opts: mixed.map(x => x.t), ok: mixed.findIndex(x => x.ok) });
+        });
+        kidsTestIdx = 0;
+        kidsTestAnswers = {};
+        document.getElementById('kidsTestResult').style.display = 'none';
+        document.getElementById('kidsTestActive').style.display = 'block';
+        renderKidsTestQ();
+      }
+
+      function renderKidsTestQ() {
+        const q = kidsTestSet[kidsTestIdx];
+        const letters = ['A', 'B', 'C'];
+        document.getElementById('kidsTestProgress').textContent = `Question ${kidsTestIdx + 1} of ${kidsTestSet.length} • ${q.level}`;
+        const card = document.getElementById('kidsTestQuestionCard');
+        card.innerHTML = `
+          <div style="background:#ffffff;border:2px solid #fde047;border-radius:18px;padding:18px">
+            <div class="kids-emoji-stage">${q.emoji}</div>
+            <div style="font-size:1.08rem;font-weight:800;margin-bottom:12px;color:#0f172a">${escapeHtml(q.prompt)}</div>
+            ${q.audio ? `
+              <div class="audio-strip" style="padding:10px 14px;margin-bottom:12px;background:linear-gradient(135deg,#0284c7,#6366f1)">
+                <button type="button" class="btn-amber" style="padding:6px 12px;font-size:0.82rem;border-radius:999px" id="ktAudioNorm">▶ Listen</button>
+                <button type="button" class="btn-outline" style="background:rgba(255,255,255,0.18);color:#fff;border-color:#fff;padding:6px 12px;font-size:0.8rem;border-radius:999px" id="ktAudioSlow">🐢 0.7× Slow</button>
+              </div>` : ''}
+            <ul class="choices-list">
+              ${q.opts.map((opt, oi) => `
+                <li class="choice-card ${kidsTestAnswers[q.id] === oi ? 'selected' : ''}" data-kt-pick="${oi}">
+                  <span class="choice-letter">${letters[oi]}.</span>
+                  <span class="choice-text">${escapeHtml(opt)}</span>
+                </li>`).join('')}
+            </ul>
+          </div>`;
+        if (q.audio) {
+          document.getElementById('ktAudioNorm').addEventListener('click', () => speakText(q.audio, 0.92));
+          document.getElementById('ktAudioSlow').addEventListener('click', () => speakText(q.audio, 0.70));
+        }
+        card.querySelectorAll('[data-kt-pick]').forEach(el => {
+          el.addEventListener('click', () => {
+            kidsTestAnswers[q.id] = Number(el.dataset.ktPick);
+            renderKidsTestQ();
+          });
+        });
+        document.getElementById('kidsTestPrevBtn').disabled = kidsTestIdx === 0;
+        document.getElementById('kidsTestNextBtn').textContent = kidsTestIdx === kidsTestSet.length - 1 ? 'Finish & See Stars ⭐' : 'Next →';
+      }
+
+      document.getElementById('kidsStartFreshTestBtn').addEventListener('click', startFreshKidsTest);
+      document.getElementById('kidsTestPrevBtn').addEventListener('click', () => {
+        if (kidsTestIdx > 0) { kidsTestIdx--; renderKidsTestQ(); }
+      });
+      document.getElementById('kidsTestNextBtn').addEventListener('click', () => {
+        if (kidsTestIdx < kidsTestSet.length - 1) {
+          kidsTestIdx++;
+          renderKidsTestQ();
+          return;
+        }
+        let score = 0;
+        kidsTestSet.forEach(q => { if (kidsTestAnswers[q.id] === q.ok) score++; });
+        const pct = Math.round((score / kidsTestSet.length) * 100);
+        const cefr = pct >= 85 ? 'A2 Flyers' : (pct >= 55 ? 'A1 Movers' : 'Pre-A1 Starters');
+        appState.kidsStars = (appState.kidsStars || 0) + score;
+        const childName = document.getElementById('kidsStudentName').value.trim() || 'Kids Student';
+        const parentEmail = document.getElementById('kidsParentEmail').value.trim();
+
+        const recId = 'KID-' + Date.now().toString().slice(-4);
+        appState.testResults.unshift({
+          id: recId, name: childName, email: parentEmail || 'No email provided', whatsapp: '',
+          profile: 'Kids Edition (6–12)', uiLang: appState.uiLang, scoreText: `${score} / ${kidsTestSet.length}`,
+          percentage: pct, cefrCode: cefr, cefrLabel: cefr, grammarScore: `${score}/${kidsTestSet.length}`,
+          listeningScore: 'Included', vocabReadingScore: 'Included', followUpStatus: 'New Lead',
+          followUpNotes: 'Completed Didactic Kids Test', date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+          detailedSummary: `Kids Non-Repeating Test (${score}/${kidsTestSet.length})`
+        });
+        saveState();
+        updateKidsStarPill();
+        document.getElementById('kidsTestActive').style.display = 'none';
+        const resBox = document.getElementById('kidsTestResult');
+        resBox.style.display = 'block';
+        resBox.innerHTML = `
+          <h4 style="margin:0 0 6px;color:#065f46;font-size:1.25rem">🎉 Amazing Job, ${escapeHtml(childName)}! Level: ${cefr} (${score}/${kidsTestSet.length} — ${pct}%)</h4>
+          <p style="margin:0 0 12px;color:#334155">You earned <strong>+${score} ⭐</strong>! Click <strong>Start New Kids Test</strong> anytime for 8 completely different questions.</p>
+          <button type="button" class="btn-emerald" id="kidsBookNowBtn">Book a Fun Kids Class with Teacher Kris →</button>`;
+        document.getElementById('kidsBookNowBtn').addEventListener('click', () => goToView('section2'));
+
+        if (parentEmail) {
+          pushToGoogleSheets({
+            type: 'test_result', recordId: recId, studentName: childName, clientEmail: parentEmail,
+            whatsapp: '', ageGroup: 'Kids Edition (6–12)', uiLang: appState.uiLang,
+            scoreText: `${score} / ${kidsTestSet.length}`, percentage: pct, cefrCode: cefr, cefrLabel: cefr,
+            grammarScore: `${score}/${kidsTestSet.length}`, listeningScore: 'Included', vocabReadingScore: 'Included',
+            detailedSummary: `Kids Diagnostic (${score}/${kidsTestSet.length})`,
+            recommendation: `Recommended Kids Track: ${cefr}`,
+            teacherEmail: appState.teacherEmail, ownerEmail: appState.ownerEmail || 'arciajose305@gmail.com'
+          });
+        }
+      });
+
+      function initKidsView() {
+        updateKidsStarPill();
+        if (!kidsViewBooted) {
+          kidsViewBooted = true;
+          loadKidsGame('animals_colors');
+        }
+      }
+
+      /* ============================================================
+         VERSIÓN ADULTOS & EMPRESARIAL (EXECUTIVE DRILLS & FLOW)
+         ============================================================ */
+      const ADULT_DRILL_BANKS = {
+        business_emails: {
+          title: '📧 Business Emails & Client Communication',
+          items: [
+            { id: 'ae1', q: 'Choose the most professional opening to follow up on a proposal:', opts: ['I am writing to follow up on the proposal sent last Tuesday.', 'Did you read my email yet?', 'Hey, checking in on that thing.'], ok: 0, exp: 'Clear, polite, and specific business phrasing.' },
+            { id: 'ae2', q: 'Select the best way to attach an updated contract:', opts: ['Please find attached the revised agreement for your review.', 'Here is the file, look at it.', 'Attached is stuff you wanted.'], ok: 0, exp: '"Please find attached..." is standard corporate correspondence.' },
+            { id: 'ae3', q: 'How do you politely decline an invitation due to a schedule conflict?', opts: ['Unfortunately, I have a prior commitment at that time, though I am available Thursday.', 'I cannot make it, too busy.', 'No thanks, maybe later.'], ok: 0, exp: 'Offering an alternative time maintains strong rapport.' },
+            { id: 'ae4', q: 'Which closing is ideal for an executive email?', opts: ['Best regards,', 'Talk soon bro,', 'Later,'], ok: 0, exp: '"Best regards," is universally professional.' },
+            { id: 'ae5', q: 'How do you request confirmation politely?', opts: ['Could you please confirm receipt by 3:00 PM today?', 'Confirm this right now.', 'Tell me if you got it.'], ok: 0, exp: '"Could you please confirm..." is courteous and clear.' }
+          ]
+        },
+        meetings: {
+          title: '🤝 Meetings, Presentations & Negotiations',
+          items: [
+            { id: 'am1', q: 'How do you politely interrupt to add an urgent point in a meeting?', opts: ['May I add a brief point here before we move on?', 'Stop talking, listen to me.', 'Wait, you forgot something.'], ok: 0, exp: '"May I add a brief point..." is diplomatic and executive.' },
+            { id: 'am2', q: 'Choose the strongest transition to a financial slide:', opts: ['Turning now to our Q3 revenue figures...', 'Next slide has money numbers.', 'Look at this chart now.'], ok: 0, exp: '"Turning now to..." signals a polished presentation transition.' },
+            { id: 'am3', q: 'How do you propose a compromise during a negotiation?', opts: ['If we adjust the delivery timeline, could we agree on the annual rate?', 'Take our price or leave it.', 'We want everything our way.'], ok: 0, exp: 'Conditional proposals ("If we..., could we...") invite collaboration.' },
+            { id: 'am4', q: 'Which phrase summarizes action items at the end of a call?', opts: ['To recap our next steps, Maria will send the brief by Friday.', 'Okay, bye everyone.', 'Do whatever we talked about.'], ok: 0, exp: 'Recapping owners and deadlines ensures accountability.' },
+            { id: 'am5', q: 'How do you clarify an unclear requirement?', opts: ['Just to ensure we are aligned, are we targeting a June launch?', 'What do you mean by that?', 'That makes no sense.'], ok: 0, exp: '"Just to ensure we are aligned..." sounds constructive.' }
+          ]
+        },
+        exec_listening: {
+          title: '🎧 Executive Listening & Briefings',
+          items: [
+            { id: 'al1', audio: 'Good afternoon, team. Our client presentation has been moved to Conference Room B at 2:15 PM, and IT has already tested the projector.', q: 'Where will the client presentation take place?', opts: ['Conference Room B', 'Conference Room A', 'Main Lobby'], ok: 0, exp: 'The speaker confirms Conference Room B at 2:15 PM.' },
+            { id: 'al2', audio: 'Before approving the vendor contract, Legal asked us to verify the renewal clause in Section 4.', q: 'Which section did Legal ask to verify?', opts: ['Section 4', 'Section 2', 'Section 8'], ok: 0, exp: 'Legal asked to verify the renewal clause in Section 4.' },
+            { id: 'al3', audio: 'Our quarterly training budget increased by twenty percent to support bilingual leadership workshops.', q: 'By how much did the training budget increase?', opts: ['20%', '10%', '35%'], ok: 0, exp: 'The budget increased by twenty percent (20%).' },
+            { id: 'al4', audio: 'Please submit your travel expense receipts through the finance portal no later than Wednesday at noon.', q: 'What is the deadline for travel receipts?', opts: ['Wednesday at noon', 'Friday at 5:00 PM', 'Monday morning'], ok: 0, exp: 'The deadline is Wednesday at noon.' }
+          ]
+        }
+      };
+
+      let activeAdultDrillKey = 'business_emails';
+      let activeAdultDrillSet = [];
+      let adultDrillPicks = {};
+      let adultViewBooted = false;
+
+      function loadAdultDrill(key) {
+        activeAdultDrillKey = key;
+        const bank = ADULT_DRILL_BANKS[key] || ADULT_DRILL_BANKS.business_emails;
+        const recent = appState.recentAdultPracticeIds || [];
+        const unseen = shuffleArray(bank.items.filter(x => recent.indexOf(x.id) === -1));
+        const seen = shuffleArray(bank.items.filter(x => recent.indexOf(x.id) !== -1));
+        const chosen = unseen.concat(seen).slice(0, 3);
+
+        const nextRecent = recent.concat(chosen.map(x => x.id));
+        appState.recentAdultPracticeIds = nextRecent.length >= 14 ? chosen.map(x => x.id) : nextRecent;
+        saveState();
+
+        activeAdultDrillSet = chosen.map(item => {
+          const mixed = shuffleArray(item.opts.map((t, i) => ({ t, ok: i === item.ok })));
+          return {
+            id: item.id, audio: item.audio || '', q: item.q,
+            opts: mixed.map(x => x.t), ok: mixed.findIndex(x => x.ok), exp: item.exp
+          };
+        });
+        adultDrillPicks = {};
+        document.getElementById('adultLabTitle').textContent = bank.title;
+        document.getElementById('adultDrillScore').style.display = 'none';
+        renderAdultDrill();
+      }
+
+      function renderAdultDrill() {
+        const letters = ['A', 'B', 'C'];
+        const wrap = document.getElementById('adultDrillWrap');
+        wrap.innerHTML = activeAdultDrillSet.map((item, idx) => `
+          <div class="practice-q-card" data-adq="${item.id}">
+            <div class="q-stem" style="font-size:0.98rem;margin-bottom:10px">
+              <span class="q-num">${idx + 1}</span>
+              <span>${escapeHtml(item.q)}</span>
+            </div>
+            ${item.audio ? `
+              <div class="audio-strip" style="padding:10px 14px;margin-bottom:12px">
+                <button type="button" class="btn-amber" style="padding:6px 12px;font-size:0.8rem" data-ad-audio="${idx}" data-rate="0.94">▶ Play Briefing</button>
+                <button type="button" class="btn-outline" style="background:rgba(255,255,255,0.14);color:#fff;border-color:rgba(255,255,255,0.35);padding:6px 12px;font-size:0.78rem" data-ad-audio="${idx}" data-rate="0.72">0.7× Clear</button>
+              </div>` : ''}
+            <ul class="choices-list">
+              ${item.opts.map((opt, oi) => `
+                <li class="choice-card ${adultDrillPicks[item.id] === oi ? 'selected' : ''}" data-ad-pick="${item.id}" data-ad-idx="${oi}">
+                  <span class="choice-letter">${letters[oi]}.</span>
+                  <span class="choice-text">${escapeHtml(opt)}</span>
+                </li>`).join('')}
+            </ul>
+            <div class="ad-exp" style="display:none;margin-top:10px;font-size:0.84rem;background:#fff;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e1"></div>
+          </div>`).join('');
+
+        wrap.querySelectorAll('[data-ad-audio]').forEach(btn => {
+          btn.addEventListener('click', () => speakText(activeAdultDrillSet[Number(btn.dataset.adAudio)].audio, Number(btn.dataset.rate)));
+        });
+        wrap.querySelectorAll('[data-ad-pick]').forEach(el => {
+          el.addEventListener('click', () => {
+            adultDrillPicks[el.dataset.adPick] = Number(el.dataset.adIdx);
+            renderAdultDrill();
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-adult-drill]').forEach(btn => {
+        btn.addEventListener('click', () => loadAdultDrill(btn.dataset.adultDrill));
+      });
+      document.getElementById('adultNewDrillBtn').addEventListener('click', () => loadAdultDrill(activeAdultDrillKey));
+      document.getElementById('adultCheckDrillBtn').addEventListener('click', function () {
+        let score = 0;
+        activeAdultDrillSet.forEach(item => {
+          const card = document.querySelector(`[data-adq="${item.id}"]`);
+          const pick = adultDrillPicks[item.id];
+          card.querySelectorAll('.choice-card').forEach((c, idx) => {
+            c.classList.remove('correct', 'wrong');
+            if (idx === item.ok) c.classList.add('correct');
+            else if (pick === idx && pick !== item.ok) c.classList.add('wrong');
+          });
+          const exp = card.querySelector('.ad-exp');
+          exp.style.display = 'block';
+          if (pick === item.ok) { score++; exp.innerHTML = `<strong style="color:#15803d">✓ Executive Standard:</strong> ${escapeHtml(item.exp)}`; }
+          else { exp.innerHTML = `<strong style="color:#dc2626">Recommendation:</strong> ${escapeHtml(item.exp)}`; }
+        });
+        const bar = document.getElementById('adultDrillScore');
+        bar.style.display = 'block';
+        bar.textContent = `Executive Score: ${score} / ${activeAdultDrillSet.length}. Click "New Questions" for another set or start your full CEFR Placement Test.`;
+      });
+
+      document.getElementById('adultLaunchTestBtn').addEventListener('click', () => {
+        const ageSel = document.getElementById('testAgeGroup');
+        if (ageSel) ageSel.value = 'Corporate / Business Team';
+        goToView('section1');
+      });
+      document.getElementById('adultBookBtn').addEventListener('click', () => {
+        goToView('section2');
+      });
+
+      function initAdultView() {
+        if (!adultViewBooted) {
+          adultViewBooted = true;
+          loadAdultDrill('business_emails');
+        }
+      }
 
       // Boot sequence (Always opens directly into Home — never blocked!)
       applyUiLanguage(appState.uiLang || 'en');
