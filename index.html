@@ -2769,20 +2769,29 @@
                 <h4 style="margin:0;color:var(--navy)">2. Asignar Tarea (Reading, Grammar, PDF/Word, Google Docs o Interactiva)</h4>
                 <p style="margin:2px 0 0;font-size:0.8rem;color:var(--ink-body)">Genera prácticas interactivas nuevas para cada estudiante o adjunta archivos PDF, Word o enlaces de Google Docs.</p>
               </div>
-              <button type="button" class="btn-amber" style="padding:8px 14px;font-size:0.82rem" id="generateHwBtn">✨ Generar Tarea Interactiva (Sin Repetir)</button>
+              <button type="button" class="btn-amber" style="padding:8px 14px;font-size:0.82rem" id="generateHwBtn">✨ Generar Tarea / Estudio</button>
             </div>
             <form id="assignHomeworkForm" style="display:grid;gap:10px">
-              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
                 <div><label style="font-size:0.78rem;font-weight:800">Estudiante *</label><select id="hwStudentSelect" class="form-control" required></select></div>
                 <div><label style="font-size:0.78rem;font-weight:800">Tipo / Habilidad *</label>
                   <select id="hwSkillSelect" class="form-control">
-                    <option value="Reading">Reading</option>
-                    <option value="Grammar">Grammar</option>
-                    <option value="Vocabulary">Vocabulary</option>
-                    <option value="Listening">Listening</option>
-                    <option value="Use of English">Use of English</option>
-                    <option value="Writing">Writing</option>
-                    <option value="Kids Activity">Kids Activity</option>
+                    <option value="Reading">Reading (Mixta)</option>
+                    <option value="Grammar">Grammar (Mixta)</option>
+                    <option value="Vocabulary">Vocabulary (Mixta)</option>
+                    <option value="Listening">Listening (Audio + Mixta)</option>
+                    <option value="Use of English">Use of English (Mixta)</option>
+                    <option value="Writing">Writing (Escrito)</option>
+                    <option value="Kids Activity">Kids Activity (Mixta)</option>
+                    <option value="Study / Solo Lectura">📖 Solo Lectura / Estudio (Abecedario, Vocabulario)</option>
+                  </select>
+                </div>
+                <div><label style="font-size:0.78rem;font-weight:800">Cantidad de Preguntas</label>
+                  <select id="hwCountSelect" class="form-control">
+                    <option value="5">5 preguntas</option>
+                    <option value="6">6 preguntas</option>
+                    <option value="8" selected>8 preguntas</option>
+                    <option value="10">10 preguntas</option>
                   </select>
                 </div>
                 <div><label style="font-size:0.78rem;font-weight:800">Nivel</label>
@@ -4875,152 +4884,146 @@
       });
 
       /* ============================================================
-         STUDENTS & NON-REPEATING HOMEWORK GENERATOR (IT & LEAD TEACHER ONLY)
+         STUDENTS & NON-REPEATING HOMEWORK GENERATOR (5–10 MIXED QUESTIONS + STUDY/ALPHABET)
          ============================================================ */
-      const HOMEWORK_GENERATOR_BANK = {
+      const STUDY_LESSONS_BANK = [
+        {
+          id: 'st_abc',
+          title: 'Study Sheet: The English Alphabet (A–Z) with Pronunciation',
+          desc: 'Solo lectura y estudio: Toca cada letra para escuchar su pronunciación en inglés y estudiar la palabra de ejemplo.',
+          studyType: 'alphabet',
+          fullAudio: 'A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z.',
+          cards: [
+            { main: 'A', sub: '/ei/ • Apple 🍎' }, { main: 'B', sub: '/biː/ • Ball ⚽' }, { main: 'C', sub: '/siː/ • Cat 🐱' },
+            { main: 'D', sub: '/diː/ • Dog 🐶' }, { main: 'E', sub: '/iː/ • Elephant 🐘' }, { main: 'F', sub: '/ef/ • Fish 🐟' },
+            { main: 'G', sub: '/dʒiː/ • Giraffe 🦒' }, { main: 'H', sub: '/eitʃ/ • House 🏠' }, { main: 'I', sub: '/ai/ • Ice cream 🍦' },
+            { main: 'J', sub: '/dʒei/ • Juice 🧃' }, { main: 'K', sub: '/kei/ • Kite 🪁' }, { main: 'L', sub: '/el/ • Lion 🦁' },
+            { main: 'M', sub: '/em/ • Moon 🌙' }, { main: 'N', sub: '/en/ • Notebook 📓' }, { main: 'O', sub: '/ou/ • Orange 🍊' },
+            { main: 'P', sub: '/piː/ • Pencil ✏️' }, { main: 'Q', sub: '/kjuː/ • Queen 👑' }, { main: 'R', sub: '/ɑːr/ • Rainbow 🌈' },
+            { main: 'S', sub: '/es/ • Sun ☀️' }, { main: 'T', sub: '/tiː/ • Tree 🌳' }, { main: 'U', sub: '/juː/ • Umbrella ☂️' },
+            { main: 'V', sub: '/viː/ • Violin 🎻' }, { main: 'W', sub: '/ˈdʌbəl.juː/ • Water 💧' }, { main: 'X', sub: '/eks/ • Xylophone 🎶' },
+            { main: 'Y', sub: '/wai/ • Yellow 🟡' }, { main: 'Z', sub: '/ziː/ • Zebra 🦓' }
+          ]
+        },
+        {
+          id: 'st_days',
+          title: 'Study Sheet: Days of the Week & Seasons',
+          desc: 'Solo lectura y estudio: Repasa los días de la semana y las estaciones del año con audio.',
+          studyType: 'cards',
+          fullAudio: 'Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. Spring, Summer, Autumn, Winter.',
+          cards: [
+            { main: 'Monday', sub: 'Lunes' }, { main: 'Tuesday', sub: 'Martes' }, { main: 'Wednesday', sub: 'Miércoles' },
+            { main: 'Thursday', sub: 'Jueves' }, { main: 'Friday', sub: 'Viernes' }, { main: 'Saturday', sub: 'Sábado' },
+            { main: 'Sunday', sub: 'Domingo' }, { main: 'Spring 🌸', sub: 'Primavera' }, { main: 'Summer ☀️', sub: 'Verano' },
+            { main: 'Autumn 🍂', sub: 'Otoño' }, { main: 'Winter ❄️', sub: 'Invierno' }
+          ]
+        },
+        {
+          id: 'st_story1',
+          title: 'Reading Only: A Day in the City (Estudio de Lectura)',
+          desc: 'Solo lectura: Lee el texto completo y escúchalo en velocidad normal o lenta para mejorar tu fluidez.',
+          studyType: 'passage',
+          fullAudio: 'Every morning, Daniel wakes up at seven o clock, eats a healthy breakfast, and walks to the English academy. In class, he practices speaking, reads short stories, and learns five new words every day. Consistency makes learning English fun and easy!',
+          passage: 'Every morning, Daniel wakes up at 7:00 AM, eats a healthy breakfast, and walks to the English academy. In class, he practices speaking, reads short stories, and learns five new words every day. Consistency makes learning English fun and easy!'
+        }
+      ];
+
+      // Rich mixed-format question pools (choice, truefalse, listening, written)
+      const MIXED_HW_POOL = {
         Reading: [
-          {
-            id: 'hw_r1',
-            title: 'Reading: Morning Routine in Panama',
-            desc: 'Read the short passage carefully and answer the comprehension questions below.',
-            items: [
-              { q: 'Passage: "Every morning, Elena wakes up at 6:00 AM, drinks fresh coffee, and walks 15 minutes to the metro station." — How does Elena get to the metro?', opts: ['She walks', 'She drives', 'She takes a taxi'], ok: 0 },
-              { q: 'What time does Elena wake up?', opts: ['6:00 AM', '7:00 AM', '5:30 AM'], ok: 0 }
-            ]
-          },
-          {
-            id: 'hw_r2',
-            title: 'Reading: Remote Team Update',
-            desc: 'Read the workplace memo and identify the key action items.',
-            items: [
-              { q: 'Memo: "Please upload your quarterly report before Thursday at 4:00 PM so the director can review it on Friday morning." — When is the deadline?', opts: ['Thursday at 4:00 PM', 'Friday morning', 'Monday noon'], ok: 0 },
-              { q: 'Who will review the report on Friday?', opts: ['The director', 'The reception desk', 'The IT intern'], ok: 0 }
-            ]
-          },
-          {
-            id: 'hw_r3',
-            title: 'Reading: Healthy Weekend Habits',
-            desc: 'Read the article excerpt and choose the best answers.',
-            items: [
-              { q: 'Article: "Doctors recommend sleeping at least seven hours and drinking water throughout the day." — How many hours of sleep are recommended?', opts: ['At least 7 hours', 'Only 4 hours', '12 hours'], ok: 0 },
-              { q: 'What else do doctors recommend?', opts: ['Drinking water all day', 'Skipping breakfast', 'Watching TV late'], ok: 0 }
-            ]
-          }
+          { id: 'hr1', format: 'choice', q: 'Passage: "Elena wakes up at 6:00 AM and walks 15 minutes to the metro." — How does Elena go to the metro?', opts: ['She walks', 'She drives', 'She takes a bus'], ok: 0 },
+          { id: 'hr2', format: 'truefalse', q: 'Passage: "The library closes at 6:00 PM on weekdays, and at 4:00 PM on Saturdays." — True or False: The library closes at 6:00 PM on Saturdays.', opts: ['True', 'False'], ok: 1 },
+          { id: 'hr3', format: 'written', q: 'Passage: "Please send the quarterly report before Thursday." — Write the missing day: The report is due before ___.', accept: ['thursday'] },
+          { id: 'hr4', format: 'listening', audio: 'Read & Listen: Our English club meets online every Tuesday evening at seven PM.', q: 'Which day does the English club meet?', opts: ['Tuesday', 'Friday', 'Sunday'], ok: 0 },
+          { id: 'hr5', format: 'truefalse', q: 'Memo: "Employees do not need to bring laptops; printed workbooks will be provided." — True or False: Laptops are required.', opts: ['True', 'False'], ok: 1 },
+          { id: 'hr6', format: 'choice', q: 'Notice: "Quiet Zone — Please silence phones." — What should visitors do inside?', opts: ['Keep phones silent', 'Make loud calls', 'Play music'], ok: 0 },
+          { id: 'hr7', format: 'written', q: 'Email: "Hi Sam, can we move our meeting from 2:00 PM to 3:30 PM?" — Write the new meeting time (example: 3:30 PM):', accept: ['3:30 pm', '3:30', '3:30pm'] },
+          { id: 'hr8', format: 'choice', q: 'Article: "Daily 15-minute reading habits build strong vocabulary over time." — What builds strong vocabulary?', opts: ['Short daily reading', 'Reading once a year', 'Skipping books'], ok: 0 },
+          { id: 'hr9', format: 'truefalse', q: 'Notice: "Free coffee is served in the lobby from 7:00 AM to 9:00 AM." — True or False: Coffee is free at 8:00 AM.', opts: ['True', 'False'], ok: 0 },
+          { id: 'hr10', format: 'listening', audio: 'Attention passengers: The train to Central Station now arrives at Platform 5.', q: 'Which platform does the train arrive at?', opts: ['Platform 5', 'Platform 2', 'Platform 9'], ok: 0 },
+          { id: 'hr11', format: 'written', q: 'Passage: "Maria speaks Spanish, English, and French." — How many languages does Maria speak? (Write the number or word):', accept: ['3', 'three'] },
+          { id: 'hr12', format: 'choice', q: 'Sign: "Fresh fruit and salads are available all afternoon." — What can you buy in the afternoon?', opts: ['Fruit and salads', 'Winter coats', 'Laptops'], ok: 0 }
         ],
         Grammar: [
-          {
-            id: 'hw_g1',
-            title: 'Grammar: Present Simple vs. Present Continuous',
-            desc: 'Choose the correct verb form for each sentence.',
-            items: [
-              { q: 'Look! The students ___ their English project right now.', opts: ['are presenting', 'present', 'presented'], ok: 0 },
-              { q: 'My teacher always ___ clear examples in class.', opts: ['gives', 'give', 'giving'], ok: 0 }
-            ]
-          },
-          {
-            id: 'hw_g2',
-            title: 'Grammar: Past Simple Irregular Verbs',
-            desc: 'Complete each past-tense sentence accurately.',
-            items: [
-              { q: 'Yesterday, we ___ to the museum and learned a lot.', opts: ['went', 'go', 'goed'], ok: 0 },
-              { q: 'She ___ a great presentation to the client last week.', opts: ['wrote', 'write', 'writed'], ok: 0 }
-            ]
-          },
-          {
-            id: 'hw_g3',
-            title: 'Grammar: Conditionals & Modals',
-            desc: 'Select the grammatically accurate option.',
-            items: [
-              { q: 'If we ___ early, we will catch the first train.', opts: ['leave', 'will leave', 'left'], ok: 0 },
-              { q: 'You ___ bring your passport to the airport.', opts: ['must', 'mustn\'t', 'shouldn\'t to'], ok: 0 }
-            ]
-          }
+          { id: 'hg1', format: 'choice', q: 'Look! The students ___ their English project right now.', opts: ['are presenting', 'present', 'presented'], ok: 0 },
+          { id: 'hg2', format: 'written', q: 'Complete with the correct form of "to be" (am / is / are): My sister ___ a doctor.', accept: ['is'] },
+          { id: 'hg3', format: 'truefalse', q: 'True or False: The sentence "He go to school every day" is grammatically correct.', opts: ['True', 'False'], ok: 1 },
+          { id: 'hg4', format: 'listening', audio: 'Listen carefully: Yesterday we went to the science museum and saw dinosaur fossils.', q: 'Which past verb did you hear?', opts: ['went', 'goed', 'going'], ok: 0 },
+          { id: 'hg5', format: 'choice', q: 'If it ___ tomorrow, we will hold the class online.', opts: ['rains', 'will rain', 'rained'], ok: 0 },
+          { id: 'hg6', format: 'written', q: 'Write the Past Simple of "go": Last weekend I ___ to the beach.', accept: ['went'] },
+          { id: 'hg7', format: 'truefalse', q: 'True or False: We use "many" with plural countable nouns like "books" and "apples".', opts: ['True', 'False'], ok: 0 },
+          { id: 'hg8', format: 'choice', q: 'Have you ever ___ to London?', opts: ['been', 'be', 'was'], ok: 0 },
+          { id: 'hg9', format: 'written', q: 'Complete the Present Simple question (do / does): ___ you speak English?', accept: ['do'] },
+          { id: 'hg10', format: 'listening', audio: 'Listen: She has lived in Panama City since twenty nineteen.', q: 'Which tense is used in the audio?', opts: ['Present Perfect (has lived)', 'Future Simple', 'Past Continuous'], ok: 0 },
+          { id: 'hg11', format: 'truefalse', q: 'True or False: "Children" is the correct plural form of "child".', opts: ['True', 'False'], ok: 0 },
+          { id: 'hg12', format: 'choice', q: 'This lesson is much ___ than yesterday’s lesson.', opts: ['easier', 'easy', 'easiest'], ok: 0 }
         ],
         Vocabulary: [
-          {
-            id: 'hw_v1',
-            title: 'Vocabulary: Travel & Airport Essentials',
-            desc: 'Pick the natural English word for each travel situation.',
-            items: [
-              { q: 'Please show your boarding ___ at Gate 12.', opts: ['pass', 'ticketed', 'license'], ok: 0 },
-              { q: 'Our hotel room was very ___ and quiet.', opts: ['comfortable', 'crowded', 'noisy'], ok: 0 }
-            ]
-          },
-          {
-            id: 'hw_v2',
-            title: 'Vocabulary: Office & Meetings',
-            desc: 'Choose the most accurate workplace collocation.',
-            items: [
-              { q: 'Let us ___ a meeting for Tuesday morning.', opts: ['schedule', 'do', 'make up'], ok: 0 },
-              { q: 'Could you ___ me a favor and print this?', opts: ['do', 'make', 'say'], ok: 0 }
-            ]
-          }
+          { id: 'hv1', format: 'choice', q: 'Please show your boarding ___ at Gate 12.', opts: ['pass', 'license', 'menu'], ok: 0 },
+          { id: 'hv2', format: 'written', q: 'Write the opposite of "hot": Ice cream is very ___.', accept: ['cold'] },
+          { id: 'hv3', format: 'truefalse', q: 'True or False: "Complimentary breakfast" means the breakfast is free.', opts: ['True', 'False'], ok: 0 },
+          { id: 'hv4', format: 'listening', audio: 'Could you please do me a favor and send the PDF file before noon?', q: 'Which natural verb goes with "a favor"?', opts: ['do', 'make', 'say'], ok: 0 },
+          { id: 'hv5', format: 'choice', q: 'Let us ___ a meeting for Tuesday morning.', opts: ['schedule', 'do', 'make up'], ok: 0 },
+          { id: 'hv6', format: 'written', q: 'Write the English word for "lunes" (Monday–Sunday):', accept: ['monday'] },
+          { id: 'hv7', format: 'truefalse', q: 'True or False: "Postpone" means to delay an event to a later date.', opts: ['True', 'False'], ok: 0 },
+          { id: 'hv8', format: 'choice', q: 'The hotel room was very ___ because it faced a quiet garden.', opts: ['peaceful', 'noisy', 'crowded'], ok: 0 },
+          { id: 'hv9', format: 'written', q: 'Complete the collocation: Keep an ___ on your luggage (eye / hand).', accept: ['eye'] },
+          { id: 'hv10', format: 'listening', audio: 'Before traveling abroad, always check that your passport is valid.', q: 'What word describes an unexpired passport?', opts: ['valid', 'expired', 'closed'], ok: 0 },
+          { id: 'hv11', format: 'truefalse', q: 'True or False: "Versatile" means adaptable to many different uses.', opts: ['True', 'False'], ok: 0 },
+          { id: 'hv12', format: 'choice', q: 'Could you ___ the main points before we finish?', opts: ['summarize', 'hesitate', 'forget'], ok: 0 }
         ],
         Listening: [
-          {
-            id: 'hw_l1',
-            title: 'Listening: Café Order & Times',
-            desc: 'Press Play Audio (Normal or 0.7× Slow) and answer the questions.',
-            items: [
-              { audio: 'Hi! I would like a medium iced coffee and two blueberry muffins, please.', q: 'What drink did the customer order?', opts: ['Medium iced coffee', 'Hot green tea', 'Orange juice'], ok: 0 },
-              { audio: 'The English workshop starts at six fifteen in Room 3.', q: 'What time does the workshop start?', opts: ['6:15', '6:50', '5:15'], ok: 0 }
-            ]
-          },
-          {
-            id: 'hw_l2',
-            title: 'Listening: Appointment Reschedule',
-            desc: 'Listen to the voice message and confirm the details.',
-            items: [
-              { audio: 'Hello Carlos, your tutoring session has been moved from Wednesday to Friday at four PM.', q: 'Which day is the new tutoring session?', opts: ['Friday at 4:00 PM', 'Wednesday at 4:00 PM', 'Monday at 9:00 AM'], ok: 0 },
-              { audio: 'Please bring your notebook and headphones to the class.', q: 'What should Carlos bring?', opts: ['Notebook and headphones', 'Only a dictionary', 'A laptop charger'], ok: 0 }
-            ]
-          }
+          { id: 'hl1', format: 'listening', audio: 'Hi! I would like a medium iced coffee and two blueberry muffins, please.', q: 'What drink did the customer order?', opts: ['Medium iced coffee', 'Hot green tea', 'Orange juice'], ok: 0 },
+          { id: 'hl2', format: 'listening', audio: 'The English workshop starts at six fifteen in Room 3.', q: 'True or False: The workshop starts at 6:15.', opts: ['True', 'False'], ok: 0 },
+          { id: 'hl3', format: 'listening', audio: 'Hello Carlos, your tutoring session has been moved from Wednesday to Friday at four PM.', q: 'Write the new day of the tutoring session:', accept: ['friday'], written: true },
+          { id: 'hl4', format: 'listening', audio: 'Attention passengers! Flight 204 to Madrid now boards at Gate 14.', q: 'Which gate is Flight 204 using?', opts: ['Gate 14', 'Gate 4', 'Gate 24'], ok: 0 },
+          { id: 'hl5', format: 'listening', audio: 'On Sundays, the city museum stays open until seven in the evening.', q: 'True or False: On Sundays the museum closes at 5:00 PM.', opts: ['True', 'False'], ok: 1 },
+          { id: 'hl6', format: 'listening', audio: 'Please bring your notebook and headphones to Friday class.', q: 'What two items should you bring?', opts: ['Notebook and headphones', 'Laptop and printer', 'Only a pen'], ok: 0 },
+          { id: 'hl7', format: 'listening', audio: 'Good morning! My name is Lucas and I am from Costa Rica.', q: 'Write the speaker’s name:', accept: ['lucas'], written: true },
+          { id: 'hl8', format: 'listening', audio: 'We are offering a fifteen percent discount until Friday.', q: 'How much is the discount?', opts: ['15%', '50%', '25%'], ok: 0 },
+          { id: 'hl9', format: 'listening', audio: 'The elevator is under maintenance today, so please use the stairs on your left.', q: 'True or False: The stairs are on the right.', opts: ['True', 'False'], ok: 1 },
+          { id: 'hl10', format: 'listening', audio: 'Before we finalize the budget, please check the travel expenses.', q: 'Which expenses need a check?', opts: ['Travel expenses', 'Office snacks', 'Rent'], ok: 0 }
         ],
         'Use of English': [
-          {
-            id: 'hw_u1',
-            title: 'Use of English: Phrasal Verbs & Connectors',
-            desc: 'Choose the correct connector or phrasal verb.',
-            items: [
-              { q: 'I am looking forward ___ seeing your progress!', opts: ['to', 'for', 'at'], ok: 0 },
-              { q: '___ the heavy rain, everyone arrived on time.', opts: ['Despite', 'Although', 'However'], ok: 0 }
-            ]
-          }
+          { id: 'hu1', format: 'choice', q: 'I am really looking forward ___ meeting your team next Tuesday.', opts: ['to', 'for', 'at'], ok: 0 },
+          { id: 'hu2', format: 'written', q: 'Complete the phrasal verb: We ran ___ of paper before the meeting (out / over).', accept: ['out'] },
+          { id: 'hu3', format: 'truefalse', q: 'True or False: "Turn down" an offer means to reject or decline it.', opts: ['True', 'False'], ok: 0 },
+          { id: 'hu4', format: 'listening', audio: 'Despite the heavy rain, everyone arrived on time for the seminar.', q: 'Which connector did you hear before "the heavy rain"?', opts: ['Despite', 'Although', 'However'], ok: 0 },
+          { id: 'hu5', format: 'choice', q: 'Could you put me ___ to customer support, please?', opts: ['through', 'away', 'off'], ok: 0 },
+          { id: 'hu6', format: 'written', q: 'Complete: It is high time we ___ our slides (updated / update).', accept: ['updated'] },
+          { id: 'hu7', format: 'truefalse', q: 'True or False: "In spite of" can be followed by a noun or "-ing" verb.', opts: ['True', 'False'], ok: 0 },
+          { id: 'hu8', format: 'choice', q: 'She apologized ___ arriving ten minutes late.', opts: ['for', 'to', 'at'], ok: 0 },
+          { id: 'hu9', format: 'written', q: 'Complete: Let’s take ___ of this opportunity (advantage / care).', accept: ['advantage'] },
+          { id: 'hu10', format: 'choice', q: 'By the time we arrived, the concert ___ already started.', opts: ['had', 'has', 'was'], ok: 0 }
         ],
         Writing: [
-          {
-            id: 'hw_w1',
-            title: 'Writing: Professional Email Structure',
-            desc: 'Select the best formal email phrases.',
-            items: [
-              { q: 'Which greeting is best for a formal email?', opts: ['Dear Ms. Lopez,', 'Hey girl,', 'Yo,'], ok: 0 },
-              { q: 'Which closing is polite and professional?', opts: ['Kind regards,', 'Bye forever,', 'See ya,'], ok: 0 }
-            ]
-          }
+          { id: 'hw1', format: 'choice', q: 'Which greeting is best for a formal business email?', opts: ['Dear Ms. Lopez,', 'Hey girl,', 'Yo,'], ok: 0 },
+          { id: 'hw2', format: 'written', q: 'Write a polite formal closing for an email (example: Kind regards,):', accept: ['kind regards', 'kind regards,', 'best regards', 'best regards,', 'sincerely', 'sincerely,'] },
+          { id: 'hw3', format: 'truefalse', q: 'True or False: "See ya later" is appropriate for an executive client proposal.', opts: ['True', 'False'], ok: 1 },
+          { id: 'hw4', format: 'listening', audio: 'I am writing to confirm our meeting on Thursday at ten AM.', q: 'What is the clear purpose of the email?', opts: ['Confirming a meeting', 'Canceling a trip', 'Asking for a refund'], ok: 0 },
+          { id: 'hw5', format: 'choice', q: 'Which connector best introduces a contrasting idea?', opts: ['Nevertheless,', 'Furthermore,', 'Also,'], ok: 0 },
+          { id: 'hw6', format: 'written', q: 'Write a polite way to ask for a file: "___ you please send the report?" (Could / Give):', accept: ['could'] },
+          { id: 'hw7', format: 'truefalse', q: 'True or False: Avoiding redundancy makes business writing clearer.', opts: ['True', 'False'], ok: 0 },
+          { id: 'hw8', format: 'choice', q: 'Which sentence is concise and natural?', opts: ['We will collaborate at 3:00 PM.', 'We will collaborate together at 3 PM in the afternoon.', 'Together we collaborate at 3 PM afternoon.'], ok: 0 },
+          { id: 'hw9', format: 'written', q: 'Write one polite word to thank a client: "Thank you for your ___ (time / late)."', accept: ['time'] },
+          { id: 'hw10', format: 'choice', q: 'How do you attach a file professionally?', opts: ['Please find attached the updated document.', 'Look at the thing I put here.', 'Here is stuff.'], ok: 0 }
         ],
         'Kids Activity': [
-          {
-            id: 'hw_k1',
-            title: 'Kids Activity: Fun Animals & Colors 🎨',
-            desc: 'Answer these colorful English questions!',
-            items: [
-              { q: '🦁 What color is the happy lion?', opts: ['Yellow', 'Blue', 'Purple'], ok: 0 },
-              { q: '🍎🍎🍎 How many red apples are there?', opts: ['Three', 'Five', 'One'], ok: 0 }
-            ]
-          },
-          {
-            id: 'hw_k2',
-            title: 'Kids Activity: Action Verbs & School 🎒',
-            desc: 'Pick the right action word for each picture clue!',
-            items: [
-              { q: '📖 At school, we ___ fun story books.', opts: ['read', 'swim', 'sleep'], ok: 0 },
-              { q: '🐦 A bird can ___ high in the sky!', opts: ['fly', 'drive', 'cook'], ok: 0 }
-            ]
-          }
+          { id: 'hk1', format: 'choice', q: '🦁 What color is the happy lion?', opts: ['Yellow', 'Blue', 'Purple'], ok: 0 },
+          { id: 'hk2', format: 'written', q: '🍎🍎🍎 Count the apples and write the English word (one / two / three):', accept: ['three', '3'] },
+          { id: 'hk3', format: 'truefalse', q: '🐸 True or False: A frog is green and can jump!', opts: ['True', 'False'], ok: 0 },
+          { id: 'hk4', format: 'listening', audio: 'Hi! My name is Max and I have a red balloon.', q: 'What color is Max’s balloon?', opts: ['Red', 'Blue', 'Green'], ok: 0 },
+          { id: 'hk5', format: 'choice', q: '🐦 A bird can ___ high in the sky!', opts: ['fly', 'swim', 'drive'], ok: 0 },
+          { id: 'hk6', format: 'written', q: '🐶 Write the English animal name that says "Woof, woof!":', accept: ['dog', 'a dog'] },
+          { id: 'hk7', format: 'truefalse', q: '☀️ True or False: The sun in the sky is purple.', opts: ['True', 'False'], ok: 1 },
+          { id: 'hk8', format: 'listening', audio: 'On sunny Saturdays, Emma rides her blue bicycle.', q: 'What color is Emma’s bicycle?', opts: ['Blue', 'Yellow', 'Orange'], ok: 0 },
+          { id: 'hk9', format: 'choice', q: '📖 At school, we ___ fun story books.', opts: ['read', 'sleep', 'cook'], ok: 0 },
+          { id: 'hk10', format: 'written', q: '✋🖐️ How many fingers do you have on TWO hands? (Write the number or word):', accept: ['10', 'ten'] }
         ]
       };
 
       let pendingGeneratedItems = [];
+      let pendingStudyLesson = null;
 
       function renderStudentsAndHomeworks() {
         const students = (appState.adminUsers || []).filter(u => u.role === 'student');
@@ -5061,7 +5064,7 @@
               <td><span class="role-badge lead">${escapeHtml(hw.skill)}</span><div style="font-size:0.74rem;margin-top:3px">${escapeHtml(hw.level)}</div></td>
               <td>
                 <strong>${escapeHtml(hw.title)}</strong>
-                <div style="font-size:0.75rem;color:var(--ink-muted)">${hw.fileName ? '📎 ' + escapeHtml(hw.fileName) + ' ' : ''}${hw.docsUrl ? '🔗 Google Docs ' : ''}${hw.interactiveItems && hw.interactiveItems.length ? '✨ ' + hw.interactiveItems.length + ' preguntas' : ''}</div>
+                <div style="font-size:0.75rem;color:var(--ink-muted)">${hw.fileName ? '📎 ' + escapeHtml(hw.fileName) + ' ' : ''}${hw.docsUrl ? '🔗 Google Docs ' : ''}${hw.studyLesson ? '📖 Solo Lectura / Estudio ' : ''}${hw.interactiveItems && hw.interactiveItems.length ? '✨ ' + hw.interactiveItems.length + ' preguntas mixtas' : ''}</div>
               </td>
               <td>
                 <span style="padding:3px 9px;border-radius:999px;font-size:0.74rem;font-weight:800;background:${hw.status === 'Completed' ? 'var(--emerald-light);color:var(--emerald-hover)' : 'var(--amber-light);color:var(--amber-deep)'}">${hw.status === 'Completed' ? 'Completada ✓' : 'Pendiente'}</span>
@@ -5112,31 +5115,79 @@
         if (!hasAdminPerm('students')) return;
         const studentUser = document.getElementById('hwStudentSelect').value || '_global';
         const skill = document.getElementById('hwSkillSelect').value || 'Reading';
-        const pool = HOMEWORK_GENERATOR_BANK[skill] || HOMEWORK_GENERATOR_BANK.Reading;
+        const count = Math.min(10, Math.max(5, Number(document.getElementById('hwCountSelect').value || 8)));
         const usedMap = appState.usedHomeworkIdsByStudent || {};
         const used = usedMap[studentUser] || [];
-        const unseen = shuffleArray(pool.filter(x => used.indexOf(x.id) === -1));
-        const picked = unseen.length ? unseen[0] : shuffleArray(pool)[0];
+        const prev = document.getElementById('hwGeneratedPreview');
 
-        const nextUsed = used.concat([picked.id]);
-        usedMap[studentUser] = nextUsed.length >= pool.length ? [picked.id] : nextUsed;
+        if (skill === 'Study / Solo Lectura') {
+          const unseenStudy = shuffleArray(STUDY_LESSONS_BANK.filter(x => used.indexOf(x.id) === -1));
+          const lesson = unseenStudy.length ? unseenStudy[0] : shuffleArray(STUDY_LESSONS_BANK)[0];
+          const nextUsed = used.concat([lesson.id]);
+          usedMap[studentUser] = nextUsed.length >= STUDY_LESSONS_BANK.length ? [lesson.id] : nextUsed;
+          appState.usedHomeworkIdsByStudent = usedMap;
+          saveState();
+
+          pendingGeneratedItems = [];
+          pendingStudyLesson = lesson;
+          document.getElementById('hwTitleInput').value = lesson.title;
+          document.getElementById('hwDescInput').value = lesson.desc;
+          prev.style.display = 'block';
+          prev.innerHTML = `📖 <strong>Material de Solo Lectura / Estudio listo:</strong> ${escapeHtml(lesson.title)} (con audio interactivo para el estudiante).`;
+          return;
+        }
+
+        pendingStudyLesson = null;
+        const pool = MIXED_HW_POOL[skill] || MIXED_HW_POOL.Reading;
+        const unseen = shuffleArray(pool.filter(x => used.indexOf(x.id) === -1));
+        const seen = shuffleArray(pool.filter(x => used.indexOf(x.id) !== -1));
+        const chosen = unseen.concat(seen).slice(0, count);
+
+        const nextUsed = used.concat(chosen.map(x => x.id));
+        usedMap[studentUser] = nextUsed.length >= pool.length ? chosen.map(x => x.id) : nextUsed;
         appState.usedHomeworkIdsByStudent = usedMap;
         saveState();
 
-        document.getElementById('hwTitleInput').value = picked.title;
-        document.getElementById('hwDescInput').value = picked.desc;
-        pendingGeneratedItems = picked.items.map(it => {
+        document.getElementById('hwTitleInput').value = `${skill} Practice (${chosen.length} Mixed Questions)`;
+        document.getElementById('hwDescInput').value = `Complete the ${chosen.length} English exercises below (listening, written, true/false, and best choice).`;
+
+        pendingGeneratedItems = chosen.map(it => {
+          const isWritten = it.format === 'written' || it.written;
+          if (isWritten) {
+            return {
+              format: 'written',
+              audio: it.audio || '',
+              q: it.q,
+              accept: it.accept || []
+            };
+          }
+          if (it.format === 'truefalse') {
+            return {
+              format: 'truefalse',
+              audio: it.audio || '',
+              q: it.q,
+              opts: ['True', 'False'],
+              ok: it.ok
+            };
+          }
           const mixed = shuffleArray(it.opts.map((t, i) => ({ t, ok: i === it.ok })));
           return {
+            format: it.format || 'choice',
             audio: it.audio || '',
             q: it.q,
             opts: mixed.map(x => x.t),
             ok: mixed.findIndex(x => x.ok)
           };
         });
-        const prev = document.getElementById('hwGeneratedPreview');
+
+        const counts = {
+          choice: pendingGeneratedItems.filter(x => x.format === 'choice').length,
+          truefalse: pendingGeneratedItems.filter(x => x.format === 'truefalse').length,
+          listening: pendingGeneratedItems.filter(x => x.audio).length,
+          written: pendingGeneratedItems.filter(x => x.format === 'written').length
+        };
         prev.style.display = 'block';
-        prev.innerHTML = `✨ <strong>Tarea interactiva generada (${pendingGeneratedItems.length} preguntas):</strong> ${pendingGeneratedItems.map((q, i) => `${i + 1}) ${escapeHtml(q.q)}`).join(' • ')}`;
+        prev.innerHTML = `✨ <strong>Tarea generada (${pendingGeneratedItems.length} preguntas):</strong> Opción múltiple (${counts.choice}), Cierto/Falso (${counts.truefalse}), Escuchado (${counts.listening}), Escrito (${counts.written}).`;
       });
 
       document.getElementById('assignHomeworkForm').addEventListener('submit', function (e) {
@@ -5170,6 +5221,7 @@
             fileName: fileName || '',
             fileDataUrl: fileDataUrl || '',
             interactiveItems: pendingGeneratedItems.slice(),
+            studyLesson: pendingStudyLesson,
             assignedBy: activeAdminUser ? activeAdminUser.username : 'Admin',
             createdAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
             status: 'Pending',
@@ -5177,6 +5229,7 @@
             studentPicks: {}
           });
           pendingGeneratedItems = [];
+          pendingStudyLesson = null;
           document.getElementById('hwGeneratedPreview').style.display = 'none';
           saveState();
           renderAdminDashboard();
@@ -5208,42 +5261,77 @@
           return;
         }
         const letters = ['A', 'B', 'C'];
-        list.innerHTML = myHws.map(hw => `
-          <div style="background:#ffffff;border:1.5px solid ${hw.status === 'Completed' ? 'var(--emerald-border)' : 'var(--ocean-border)'};border-radius:16px;padding:18px 20px;box-shadow:0 6px 18px rgba(15,23,42,0.05)" data-st-hw="${hw.id}">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <span class="role-badge lead">${escapeHtml(hw.skill)}</span>
-                <span style="font-size:0.78rem;font-weight:700;color:var(--ocean)">${escapeHtml(hw.level)}</span>
-                <span style="font-size:0.75rem;color:var(--ink-muted)">• ${escapeHtml(hw.createdAt)}</span>
+        list.innerHTML = myHws.map(hw => {
+          const study = hw.studyLesson;
+          let studyHtml = '';
+          if (study) {
+            studyHtml = `
+              <div class="notranslate" translate="no" lang="en" style="background:#fffbeb;border:2px solid #fde047;border-radius:14px;padding:14px;margin-bottom:12px">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+                  <strong style="color:#92400e">📖 Material de Estudio (Solo Lectura)</strong>
+                  ${study.fullAudio ? `
+                    <div style="display:flex;gap:6px">
+                      <button type="button" class="btn-amber" style="padding:5px 10px;font-size:0.78rem" data-st-audio="${escapeHtml(study.fullAudio)}" data-st-rate="0.9">▶ Escuchar Todo</button>
+                      <button type="button" class="btn-outline" style="padding:5px 10px;font-size:0.78rem" data-st-audio="${escapeHtml(study.fullAudio)}" data-st-rate="0.7">🐢 0.7× Lento</button>
+                    </div>` : ''}
+                </div>
+                ${study.passage ? `<p style="margin:0;font-size:0.95rem;line-height:1.7;color:#1e293b;background:#fff;padding:12px;border-radius:10px;border:1px solid #fde68a">${escapeHtml(study.passage)}</p>` : ''}
+                ${study.cards ? `
+                  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:8px">
+                    ${study.cards.map(c => `
+                      <button type="button" data-st-audio="${escapeHtml(c.main)}" data-st-rate="0.85" style="text-align:center;background:#ffffff;border:1.5px solid #fcd34d;border-radius:12px;padding:9px 6px;cursor:pointer">
+                        <div style="font-size:1.25rem;font-weight:800;color:#0f172a">${escapeHtml(c.main)}</div>
+                        <div style="font-size:0.75rem;color:#475569;margin-top:2px">${escapeHtml(c.sub)}</div>
+                      </button>`).join('')}
+                  </div>` : ''}
+              </div>`;
+          }
+
+          return `
+            <div style="background:#ffffff;border:1.5px solid ${hw.status === 'Completed' ? 'var(--emerald-border)' : 'var(--ocean-border)'};border-radius:16px;padding:18px 20px;box-shadow:0 6px 18px rgba(15,23,42,0.05)" data-st-hw="${hw.id}">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span class="role-badge lead">${escapeHtml(hw.skill)}</span>
+                  <span style="font-size:0.78rem;font-weight:700;color:var(--ocean)">${escapeHtml(hw.level)}</span>
+                  <span style="font-size:0.75rem;color:var(--ink-muted)">• ${escapeHtml(hw.createdAt)}</span>
+                </div>
+                <span style="padding:4px 10px;border-radius:999px;font-size:0.76rem;font-weight:800;background:${hw.status === 'Completed' ? 'var(--emerald-light);color:var(--emerald-hover)' : 'var(--amber-light);color:var(--amber-deep)'}">${hw.status === 'Completed' ? 'Completada ✓ ' + escapeHtml(hw.studentScore || '') : 'Pendiente'}</span>
               </div>
-              <span style="padding:4px 10px;border-radius:999px;font-size:0.76rem;font-weight:800;background:${hw.status === 'Completed' ? 'var(--emerald-light);color:var(--emerald-hover)' : 'var(--amber-light);color:var(--amber-deep)'}">${hw.status === 'Completed' ? 'Completada ✓ ' + escapeHtml(hw.studentScore || '') : 'Pendiente'}</span>
-            </div>
-            <h4 style="margin:0 0 6px;font-size:1.1rem;color:var(--navy)">${escapeHtml(hw.title)}</h4>
-            <p style="margin:0 0 12px;font-size:0.9rem;color:var(--ink-body)">${escapeHtml(hw.instructions)}</p>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-              ${hw.fileDataUrl ? `<a href="${hw.fileDataUrl}" download="${escapeHtml(hw.fileName || 'tarea')}" class="btn-ocean" style="padding:7px 14px;font-size:0.82rem">📄 Descargar ${escapeHtml(hw.fileName || 'Archivo')}</a>` : ''}
-              ${hw.docsUrl ? `<a href="${escapeHtml(hw.docsUrl)}" target="_blank" rel="noopener" class="btn-amber" style="padding:7px 14px;font-size:0.82rem">🔗 Abrir Google Docs / Drive ↗</a>` : ''}
-            </div>
-            ${hw.interactiveItems && hw.interactiveItems.length ? `
-              <div class="notranslate" translate="no" lang="en" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:12px">
-                ${hw.interactiveItems.map((q, qi) => `
-                  <div style="margin-bottom:12px">
-                    <div style="font-weight:700;font-size:0.92rem;margin-bottom:6px">${qi + 1}. ${escapeHtml(q.q)}</div>
-                    ${q.audio ? `<div style="margin-bottom:8px"><button type="button" class="btn-amber" style="padding:5px 10px;font-size:0.78rem" data-st-audio="${escapeHtml(q.audio)}">▶ Play Audio</button></div>` : ''}
-                    <div style="display:grid;gap:6px">
-                      ${q.opts.map((opt, oi) => `
-                        <label style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:0.86rem">
-                          <input type="radio" name="st_${hw.id}_${qi}" value="${oi}" ${(hw.studentPicks && hw.studentPicks[qi] === oi) ? 'checked' : ''} />
-                          <span><strong>${letters[oi]}.</strong> ${escapeHtml(opt)}</span>
-                        </label>`).join('')}
-                    </div>
-                  </div>`).join('')}
-              </div>` : ''}
-            <button type="button" class="btn-emerald" style="padding:8px 16px;font-size:0.84rem" data-submit-hw="${hw.id}">✓ Enviar / Marcar Completada</button>
-          </div>`).join('');
+              <h4 style="margin:0 0 6px;font-size:1.1rem;color:var(--navy)">${escapeHtml(hw.title)}</h4>
+              <p style="margin:0 0 12px;font-size:0.9rem;color:var(--ink-body)">${escapeHtml(hw.instructions)}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+                ${hw.fileDataUrl ? `<a href="${hw.fileDataUrl}" download="${escapeHtml(hw.fileName || 'tarea')}" class="btn-ocean" style="padding:7px 14px;font-size:0.82rem">📄 Descargar ${escapeHtml(hw.fileName || 'Archivo')}</a>` : ''}
+                ${hw.docsUrl ? `<a href="${escapeHtml(hw.docsUrl)}" target="_blank" rel="noopener" class="btn-amber" style="padding:7px 14px;font-size:0.82rem">🔗 Abrir Google Docs / Drive ↗</a>` : ''}
+              </div>
+              ${studyHtml}
+              ${hw.interactiveItems && hw.interactiveItems.length ? `
+                <div class="notranslate" translate="no" lang="en" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:12px">
+                  ${hw.interactiveItems.map((q, qi) => `
+                    <div style="margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e2e8f0">
+                      <div style="font-weight:700;font-size:0.92rem;margin-bottom:6px">${qi + 1}. ${escapeHtml(q.q)}</div>
+                      ${q.audio ? `
+                        <div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap">
+                          <button type="button" class="btn-amber" style="padding:5px 10px;font-size:0.78rem" data-st-audio="${escapeHtml(q.audio)}" data-st-rate="0.92">▶ Play Audio</button>
+                          <button type="button" class="btn-outline" style="padding:5px 10px;font-size:0.78rem" data-st-audio="${escapeHtml(q.audio)}" data-st-rate="0.7">🐢 0.7× Slow</button>
+                        </div>` : ''}
+                      ${q.format === 'written' ? `
+                        <input type="text" class="form-control" name="st_txt_${hw.id}_${qi}" placeholder="Write your answer in English..." value="${escapeHtml((hw.studentPicks && hw.studentPicks[qi]) || '')}" />
+                      ` : `
+                        <div style="display:grid;gap:6px">
+                          ${(q.opts || []).map((opt, oi) => `
+                            <label style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:0.86rem">
+                              <input type="radio" name="st_${hw.id}_${qi}" value="${oi}" ${(hw.studentPicks && hw.studentPicks[qi] === oi) ? 'checked' : ''} />
+                              <span>${q.format === 'truefalse' ? '' : `<strong>${letters[oi]}.</strong> `}${escapeHtml(opt)}</span>
+                            </label>`).join('')}
+                        </div>`}
+                    </div>`).join('')}
+                </div>` : ''}
+              <button type="button" class="btn-emerald" style="padding:8px 16px;font-size:0.84rem" data-submit-hw="${hw.id}">${study ? '✓ Marcar como Estudiado / Leído' : '✓ Enviar / Marcar Completada'}</button>
+            </div>`;
+        }).join('');
 
         list.querySelectorAll('[data-st-audio]').forEach(btn => {
-          btn.addEventListener('click', () => speakText(btn.dataset.stAudio, 0.9));
+          btn.addEventListener('click', () => speakText(btn.dataset.stAudio, Number(btn.dataset.stRate || 0.9)));
         });
         list.querySelectorAll('[data-submit-hw]').forEach(btn => {
           btn.addEventListener('click', function () {
@@ -5254,16 +5342,26 @@
               let okCount = 0;
               hw.studentPicks = {};
               hw.interactiveItems.forEach((q, qi) => {
-                const checked = list.querySelector(`input[name="st_${hw.id}_${qi}"]:checked`);
-                if (checked) {
-                  const val = Number(checked.value);
+                if (q.format === 'written') {
+                  const inp = list.querySelector(`input[name="st_txt_${hw.id}_${qi}"]`);
+                  const val = inp ? inp.value.trim() : '';
                   hw.studentPicks[qi] = val;
-                  if (val === q.ok) okCount++;
+                  const norm = val.toLowerCase();
+                  if (val && Array.isArray(q.accept) && q.accept.some(a => norm === String(a).toLowerCase())) {
+                    okCount++;
+                  }
+                } else {
+                  const checked = list.querySelector(`input[name="st_${hw.id}_${qi}"]:checked`);
+                  if (checked) {
+                    const val = Number(checked.value);
+                    hw.studentPicks[qi] = val;
+                    if (val === q.ok) okCount++;
+                  }
                 }
               });
               hw.studentScore = `${okCount} / ${hw.interactiveItems.length}`;
             } else {
-              hw.studentScore = 'Entregada';
+              hw.studentScore = hw.studyLesson ? 'Estudiado ✓' : 'Entregada';
             }
             hw.status = 'Completed';
             saveState();
