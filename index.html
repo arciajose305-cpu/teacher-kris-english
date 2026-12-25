@@ -1694,7 +1694,7 @@
             <div>
               <span class="track-badge" data-i18n="kidsCardBadge">🎨 Ages 6–12 • Didactic &amp; Colorful</span>
               <h3 data-i18n="kidsCardTitle">Versión Kids (Para Niños)</h3>
-              <p data-i18n="kidsCardDesc">Bright playful colors, interactive emoji &amp; audio games, star rewards, and non-repeating kid-friendly English tests.</p>
+              <p data-i18n="kidsCardDesc">Bright playful colors, interactive emoji &amp; audio games, star rewards, and kid-friendly English tests.</p>
             </div>
             <span class="track-cta" data-i18n="kidsCardCta">Enter Kids World ★ →</span>
           </button>
@@ -2360,7 +2360,7 @@
         </div>
 
         <div class="view-heading-center" style="margin-bottom:16px">
-          <h3 style="font-size:1.35rem;color:#7c3aed" data-i18n="kidsGamesTitle">🎮 Didactic Kids Practice Games (English Only • No Repeat)</h3>
+          <h3 style="font-size:1.35rem;color:#7c3aed" data-i18n="kidsGamesTitle">🎮 Didactic Kids Practice Games (English Only)</h3>
           <p style="color:#475569;font-size:0.92rem" data-i18n="kidsGamesSub">Pick a colorful topic below to play! Every round gives you fresh questions.</p>
         </div>
 
@@ -2394,7 +2394,7 @@
               <h3 style="font-size:1.3rem;margin:2px 0 0;color:#0f172a" id="kidsGameTitle">Animals &amp; Colors</h3>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px">
-              <button type="button" class="btn-ocean" style="padding:8px 14px;font-size:0.83rem;border-radius:999px" id="kidsNewGameBtn">🎲 New Questions (No Repeat)</button>
+              <button type="button" class="btn-ocean" style="padding:8px 14px;font-size:0.83rem;border-radius:999px" id="kidsNewGameBtn">🎲 New Questions</button>
               <button type="button" class="btn-emerald" style="padding:8px 14px;font-size:0.83rem;border-radius:999px" id="kidsCheckGameBtn">Check &amp; Win Stars ⭐</button>
             </div>
           </div>
@@ -2402,13 +2402,13 @@
           <div id="kidsGameFeedback" style="display:none;margin-top:14px;padding:14px 18px;border-radius:16px;background:#fef08a;border:2px solid #f59e0b;font-weight:800;color:#78350f"></div>
         </div>
 
-        <!-- DIDACTIC KIDS LEVEL TEST (ENGLISH-ONLY, NON-REPEATING) -->
+        <!-- DIDACTIC KIDS LEVEL TEST (ENGLISH-ONLY) -->
         <div class="kids-test-box">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
             <div>
-              <span style="display:inline-block;background:#fef08a;color:#92400e;padding:4px 12px;border-radius:999px;font-size:0.76rem;font-weight:800" data-i18n="kidsTestTag">🌟 KIDS ENGLISH DIAGNOSTIC (NO REPEAT)</span>
+              <span style="display:inline-block;background:#fef08a;color:#92400e;padding:4px 12px;border-radius:999px;font-size:0.76rem;font-weight:800" data-i18n="kidsTestTag">🌟 KIDS ENGLISH DIAGNOSTIC</span>
               <h3 style="font-size:1.4rem;margin:6px 0 2px;color:#0f172a" data-i18n="kidsTestTitle">Didactic Kids Level Test (Pre-A1 to A2)</h3>
-              <p style="margin:0;font-size:0.9rem;color:#475569" data-i18n="kidsTestSub">8 interactive visual &amp; audio questions in English. Every attempt picks brand-new questions!</p>
+              <p style="margin:0;font-size:0.9rem;color:#475569" data-i18n="kidsTestSub">8 interactive visual &amp; audio questions in English with instant email report &amp; follow-up.</p>
             </div>
             <button type="button" class="btn-amber" style="border-radius:999px" id="kidsStartFreshTestBtn" data-i18n="kidsTestBtn">🚀 Start New Kids Test</button>
           </div>
@@ -2422,12 +2422,16 @@
               <label for="kidsParentEmail" data-i18n="kidsLblEmail">Parent's Email (for report) *</label>
               <input type="email" id="kidsParentEmail" placeholder="parent@email.com" required />
             </div>
+            <div class="form-group" style="grid-column:1/-1">
+              <label for="kidsParentWhatsapp" data-i18n="lblPhone">WhatsApp / Phone Number *</label>
+              <input type="tel" id="kidsParentWhatsapp" placeholder="+507 6000-0000" />
+            </div>
           </form>
 
           <div id="kidsTestActive" class="notranslate" translate="no" lang="en" style="display:none">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800;color:#7c3aed">
               <span id="kidsTestProgress">Question 1 of 8</span>
-              <span id="kidsTestPoolInfo" style="font-size:0.8rem;color:#0284c7">Fresh non-repeating set</span>
+              <span id="kidsTestPoolInfo" style="font-size:0.8rem;color:#0284c7">Kids Interactive Test</span>
             </div>
             <div id="kidsTestQuestionCard"></div>
             <div style="display:flex;justify-content:space-between;margin-top:16px;gap:10px">
@@ -2967,7 +2971,7 @@
           trackSub: 'Each edition adapts the page colors, interactive activities, and English-only tests for its audience.',
           kidsCardBadge: '🎨 Ages 6–12 • Didactic & Colorful',
           kidsCardTitle: 'Versión Kids (For Children)',
-          kidsCardDesc: 'Bright playful colors, interactive emoji & audio games, star rewards, and non-repeating kid-friendly English tests.',
+          kidsCardDesc: 'Bright playful colors, interactive emoji & audio games, star rewards, and kid-friendly English tests.',
           kidsCardCta: 'Enter Kids World ★ →',
           adultCardBadge: '💼 Executive & University • Serious Track',
           adultCardTitle: 'Adults & Corporate Edition',
@@ -2977,16 +2981,16 @@
           navAdult: '💼 Adults & Corporate',
           kidsHeroTag: '🌈 TEACHER KRIS • KIDS EDITION (AGES 6–12)',
           kidsHeroTitle: 'Play, Listen & Learn English with Fun Colors!',
-          kidsHeroSub: 'Interactive games, friendly audio (Normal & 0.7× Turtle Speed), and brand-new Kids tests that never repeat!',
-          kidsGamesTitle: '🎮 Didactic Kids Practice Games (English Only • No Repeat)',
+          kidsHeroSub: 'Interactive games, friendly audio (Normal & 0.7× Turtle Speed), and fun Kids diagnostic tests!',
+          kidsGamesTitle: '🎮 Didactic Kids Practice Games (English Only)',
           kidsGamesSub: 'Pick a colorful topic below to play! Every round gives you fresh questions.',
           kg1Title: 'Animals & Colors', kg1Desc: 'Match cute animals, bright colors, and fun audio clues.',
           kg2Title: 'Numbers, Shapes & Food', kg2Desc: 'Count, pick yummy snacks, and learn everyday words.',
           kg3Title: 'Action Verbs & Family', kg3Desc: 'Jump, sing, read, and talk about family & school!',
           kg4Title: 'Kids Story Listening', kg4Desc: 'Short fun stories with Normal & 0.7× Turtle Slow Audio.',
-          kidsTestTag: '🌟 KIDS ENGLISH DIAGNOSTIC (NO REPEAT)',
+          kidsTestTag: '🌟 KIDS ENGLISH DIAGNOSTIC',
           kidsTestTitle: 'Didactic Kids Level Test (Pre-A1 to A2)',
-          kidsTestSub: '8 interactive visual & audio questions in English. Every attempt picks brand-new questions!',
+          kidsTestSub: '8 interactive visual & audio questions in English with instant email report & follow-up.',
           kidsTestBtn: '🚀 Start New Kids Test',
           kidsLblName: "Child's Name *",
           kidsLblEmail: "Parent's Email (for report) *",
@@ -3001,7 +3005,7 @@
             section2: 'Great choice! Green dates on the calendar are open for Courses and Tutoring. Click a date to see available hours.',
             section3: 'Here is Teacher Kris’s full background and age-adapted programs. Questions? Use our live WhatsApp AI chat anytime!',
             section4: 'Explore all 6 core English skills! Try our brand-new Listening Practice or take the Level Test first.',
-            kids: 'Welcome to Kids World! Play the colorful English games, earn stars, and try the non-repeating Kids Level Test!',
+            kids: 'Welcome to Kids World! Play the colorful English games, earn stars, and try the Didactic Kids Level Test!',
             adult: 'Welcome to the Adult & Corporate Edition. Practice executive English or launch your official CEFR evaluation.'
           },
           advisorCta: {
@@ -3114,7 +3118,7 @@
           trackSub: 'Cada versión adapta los colores, el fondo, las prácticas interactivas y los tests en inglés para su público.',
           kidsCardBadge: '🎨 6–12 años • Didáctica y Colorida',
           kidsCardTitle: 'Versión Kids (Para Niños)',
-          kidsCardDesc: 'Colores llamativos y alegres, juegos didácticos con emojis y audio, estrellas y tests en inglés que nunca se repiten.',
+          kidsCardDesc: 'Colores llamativos y alegres, juegos didácticos con emojis y audio, estrellas y tests en inglés para niños.',
           kidsCardCta: 'Entrar a Mundo Kids ★ →',
           adultCardBadge: '💼 Ejecutiva y Universitaria • Temática Seria',
           adultCardTitle: 'Versión Adultos & Empresarial',
@@ -3124,16 +3128,16 @@
           navAdult: '💼 Adultos y Empresas',
           kidsHeroTag: '🌈 TEACHER KRIS • VERSIÓN KIDS (6–12 AÑOS)',
           kidsHeroTitle: '¡Juega, Escucha y Aprende Inglés a Todo Color!',
-          kidsHeroSub: 'Juegos interactivos, audio amigable (Normal y 0.7× Tortuga) y tests para niños con preguntas nuevas sin repetir.',
-          kidsGamesTitle: '🎮 Prácticas Didácticas para Niños (En Inglés • Sin Repetir)',
+          kidsHeroSub: 'Juegos interactivos, audio amigable (Normal y 0.7× Tortuga) y tests diagnósticos divertidos para niños.',
+          kidsGamesTitle: '🎮 Prácticas Didácticas para Niños (En Inglés)',
           kidsGamesSub: 'Elige un tema colorido para jugar. ¡Cada ronda trae preguntas diferentes!',
           kg1Title: 'Animales y Colores', kg1Desc: 'Asocia animales divertidos, colores brillantes y pistas con audio.',
           kg2Title: 'Números, Formas y Comida', kg2Desc: 'Cuenta, elige comidas y aprende vocabulario diario jugando.',
           kg3Title: 'Verbos de Acción y Familia', kg3Desc: 'Salta, canta, lee y habla sobre la familia y la escuela.',
           kg4Title: 'Cuentos con Audio Kids', kg4Desc: 'Historias cortas con velocidad Normal y 0.7× Tortuga Lenta.',
-          kidsTestTag: '🌟 TEST DIAGNÓSTICO KIDS (SIN REPETIR)',
+          kidsTestTag: '🌟 TEST DIAGNÓSTICO KIDS',
           kidsTestTitle: 'Test Didáctico de Nivel para Niños (Pre-A1 a A2)',
-          kidsTestSub: '8 preguntas interactivas visuales y con audio en inglés. ¡Cada intento elige preguntas nuevas!',
+          kidsTestSub: '8 preguntas interactivas visuales y con audio en inglés, con envío automático de resultados y seguimiento por correo.',
           kidsTestBtn: '🚀 Iniciar Nuevo Test Kids',
           kidsLblName: 'Nombre del Niño o Niña *',
           kidsLblEmail: 'Correo del Padre/Madre (para el informe) *',
@@ -3148,7 +3152,7 @@
             section2: '¡Excelente decisión! Las fechas en verde están disponibles para cursos y tutorías. Toca una fecha para elegir tu horario.',
             section3: 'Aquí puedes conocer la hoja de vida y programas de Teacher Kris. ¿Dudas? Usa el chat verde de WhatsApp IA en cualquier momento.',
             section4: 'Explora las 6 habilidades del inglés. Te recomiendo probar la nueva práctica de Listening o iniciar el Test de Nivel.',
-            kids: '¡Bienvenido a Mundo Kids! Juega con los colores y audios en inglés, gana estrellas y prueba el Test Kids sin preguntas repetidas.',
+            kids: '¡Bienvenido a Mundo Kids! Juega con los colores y audios en inglés, gana estrellas y prueba el Test Didáctico Kids.',
             adult: 'Bienvenido a la Versión Adultos y Empresarial. Practica inglés ejecutivo o inicia tu evaluación oficial CEFR.'
           },
           advisorCta: {
@@ -3327,7 +3331,9 @@
         const lSet = pickFreshBySkill('listening', 2);
         const vSet = pickFreshBySkill('vocab', 4);
         const combined = gSet.concat(lSet, vSet).sort((a, b) => a.tier - b.tier);
-        appState.recentQuestionIds = combined.map(q => q.id);
+        const prev = Array.isArray(appState.recentQuestionIds) ? appState.recentQuestionIds : [];
+        const next = prev.concat(combined.map(q => q.id));
+        appState.recentQuestionIds = next.length >= PLACEMENT_QUESTION_BANK.length ? combined.map(q => q.id) : next;
         saveState();
         return combined;
       }
@@ -5120,44 +5126,112 @@
           return;
         }
         let score = 0;
-        kidsTestSet.forEach(q => { if (kidsTestAnswers[q.id] === q.ok) score++; });
+        const summaryParts = [];
+        const qaEmailRows = [];
+        kidsTestSet.forEach((q, idx) => {
+          const picked = kidsTestAnswers[q.id];
+          const ok = picked === q.ok;
+          if (ok) score++;
+          summaryParts.push(`K${idx + 1}:${ok ? 'OK' : 'ERR'}`);
+          qaEmailRows.push({
+            num: idx + 1,
+            level: q.level,
+            prompt: q.prompt,
+            chosenText: picked !== undefined ? q.opts[picked] : '(No answer)',
+            correctText: q.opts[q.ok],
+            isCorrect: ok
+          });
+        });
+
         const pct = Math.round((score / kidsTestSet.length) * 100);
-        const cefr = pct >= 85 ? 'A2 Flyers' : (pct >= 55 ? 'A1 Movers' : 'Pre-A1 Starters');
+        const cefrCode = pct >= 85 ? 'A2' : (pct >= 55 ? 'A1' : 'A0');
+        const cefrLabel = pct >= 85 ? 'A2 Flyers (Kids)' : (pct >= 55 ? 'A1 Movers (Kids)' : 'Pre-A1 Starters (Kids)');
         appState.kidsStars = (appState.kidsStars || 0) + score;
+
         const childName = document.getElementById('kidsStudentName').value.trim() || 'Kids Student';
         const parentEmail = document.getElementById('kidsParentEmail').value.trim();
+        const parentWa = document.getElementById('kidsParentWhatsapp') ? document.getElementById('kidsParentWhatsapp').value.trim() : '';
+        const recEs = `¡Excelente trabajo con ${childName}! Recomendamos el programa Kids ${cefrLabel} con juegos didácticos, fonética y tutoría 1 a 1 con Teacher Kris.`;
+        const recEn = `Great job, ${childName}! We recommend our Kids ${cefrLabel} program with didactic games, phonics, and 1-on-1 guidance with Teacher Kris.`;
+        const recommendation = appState.uiLang === 'es' ? recEs : recEn;
 
-        const recId = 'KID-' + Date.now().toString().slice(-4);
-        appState.testResults.unshift({
-          id: recId, name: childName, email: parentEmail || 'No email provided', whatsapp: '',
-          profile: 'Kids Edition (6–12)', uiLang: appState.uiLang, scoreText: `${score} / ${kidsTestSet.length}`,
-          percentage: pct, cefrCode: cefr, cefrLabel: cefr, grammarScore: `${score}/${kidsTestSet.length}`,
-          listeningScore: 'Included', vocabReadingScore: 'Included', followUpStatus: 'New Lead',
-          followUpNotes: 'Completed Didactic Kids Test', date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-          detailedSummary: `Kids Non-Repeating Test (${score}/${kidsTestSet.length})`
-        });
+        const recId = 'KID-' + Date.now().toString().slice(-5);
+        const record = {
+          id: recId,
+          name: childName,
+          email: parentEmail || 'No email provided',
+          whatsapp: parentWa,
+          profile: 'Kids Edition (6–12)',
+          uiLang: appState.uiLang,
+          scoreText: `${score} / ${kidsTestSet.length}`,
+          percentage: pct,
+          cefrCode: cefrCode,
+          cefrLabel: cefrLabel,
+          grammarScore: `${score} / ${kidsTestSet.length}`,
+          listeningScore: 'Included',
+          vocabReadingScore: 'Included',
+          detailedSummary: summaryParts.join(' | '),
+          recommendation: recommendation,
+          followUpStatus: 'New Lead',
+          followUpNotes: recommendation,
+          date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+        };
+
+        const kidsClientHtml = buildThemedClientEmail(record, qaEmailRows);
+        const kidsTeacherHtml = buildThemedTeacherEmail(record, qaEmailRows);
+
+        appState.testResults.unshift(record);
         saveState();
         updateKidsStarPill();
+
         document.getElementById('kidsTestActive').style.display = 'none';
         const resBox = document.getElementById('kidsTestResult');
         resBox.style.display = 'block';
+        const emailNote = parentEmail
+          ? (appState.uiLang === 'es'
+              ? `Enviando informe completo a <strong>${escapeHtml(parentEmail)}</strong> y copia con seguimiento automático a <strong>${escapeHtml(appState.teacherEmail)}</strong>...`
+              : `Sending full report to <strong>${escapeHtml(parentEmail)}</strong> and follow-up copy to <strong>${escapeHtml(appState.teacherEmail)}</strong>...`)
+          : (appState.uiLang === 'es'
+              ? `Resultado guardado y enviado a <strong>${escapeHtml(appState.teacherEmail)}</strong>. (Escribe el correo arriba si deseas recibir copia).`
+              : `Result saved and sent to <strong>${escapeHtml(appState.teacherEmail)}</strong>. (Enter a parent email above to receive a copy).`);
+
         resBox.innerHTML = `
-          <h4 style="margin:0 0 6px;color:#065f46;font-size:1.25rem">🎉 Amazing Job, ${escapeHtml(childName)}! Level: ${cefr} (${score}/${kidsTestSet.length} — ${pct}%)</h4>
-          <p style="margin:0 0 12px;color:#334155">You earned <strong>+${score} ⭐</strong>! Click <strong>Start New Kids Test</strong> anytime for 8 completely different questions.</p>
+          <h4 style="margin:0 0 6px;color:#065f46;font-size:1.25rem">🎉 Amazing Job, ${escapeHtml(childName)}! Level: ${cefrLabel} (${score}/${kidsTestSet.length} — ${pct}%)</h4>
+          <p style="margin:0 0 8px;color:#334155">You earned <strong>+${score} ⭐</strong>! ${escapeHtml(recommendation)}</p>
+          <p id="kidsEmailDispatchNote" style="margin:0 0 12px;font-size:0.88rem;color:#0369a1">${emailNote}</p>
           <button type="button" class="btn-emerald" id="kidsBookNowBtn">Book a Fun Kids Class with Teacher Kris →</button>`;
         document.getElementById('kidsBookNowBtn').addEventListener('click', () => goToView('section2'));
 
-        if (parentEmail) {
-          pushToGoogleSheets({
-            type: 'test_result', recordId: recId, studentName: childName, clientEmail: parentEmail,
-            whatsapp: '', ageGroup: 'Kids Edition (6–12)', uiLang: appState.uiLang,
-            scoreText: `${score} / ${kidsTestSet.length}`, percentage: pct, cefrCode: cefr, cefrLabel: cefr,
-            grammarScore: `${score}/${kidsTestSet.length}`, listeningScore: 'Included', vocabReadingScore: 'Included',
-            detailedSummary: `Kids Diagnostic (${score}/${kidsTestSet.length})`,
-            recommendation: `Recommended Kids Track: ${cefr}`,
-            teacherEmail: appState.teacherEmail, ownerEmail: appState.ownerEmail || 'arciajose305@gmail.com'
-          });
-        }
+        pushToGoogleSheets({
+          type: 'test_result',
+          recordId: recId,
+          studentName: childName,
+          clientEmail: parentEmail,
+          whatsapp: parentWa,
+          ageGroup: 'Kids Edition (6–12)',
+          uiLang: appState.uiLang,
+          scoreText: record.scoreText,
+          percentage: pct,
+          cefrCode: cefrCode,
+          cefrLabel: cefrLabel,
+          grammarScore: record.grammarScore,
+          listeningScore: record.listeningScore,
+          vocabReadingScore: record.vocabReadingScore,
+          detailedSummary: record.detailedSummary,
+          recommendation: recommendation,
+          teacherEmail: appState.teacherEmail,
+          ownerEmail: appState.ownerEmail || 'arciajose305@gmail.com',
+          clientHtmlEmail: parentEmail ? kidsClientHtml : '',
+          teacherHtmlEmail: kidsTeacherHtml
+        }, function (synced) {
+          const noteEl = document.getElementById('kidsEmailDispatchNote');
+          if (!noteEl) return;
+          if (synced) {
+            noteEl.innerHTML = parentEmail
+              ? `✅ Informe completo enviado a <strong>${escapeHtml(parentEmail)}</strong> y a <strong>${escapeHtml(appState.teacherEmail)}</strong> (seguimiento activado en Google Sheets).`
+              : `✅ Resultado y seguimiento enviados a <strong>${escapeHtml(appState.teacherEmail)}</strong> y guardados en Google Sheets.`;
+          }
+        });
       });
 
       function initKidsView() {
@@ -5179,7 +5253,8 @@
             { id: 'ae2', q: 'Select the best way to attach an updated contract:', opts: ['Please find attached the revised agreement for your review.', 'Here is the file, look at it.', 'Attached is stuff you wanted.'], ok: 0, exp: '"Please find attached..." is standard corporate correspondence.' },
             { id: 'ae3', q: 'How do you politely decline an invitation due to a schedule conflict?', opts: ['Unfortunately, I have a prior commitment at that time, though I am available Thursday.', 'I cannot make it, too busy.', 'No thanks, maybe later.'], ok: 0, exp: 'Offering an alternative time maintains strong rapport.' },
             { id: 'ae4', q: 'Which closing is ideal for an executive email?', opts: ['Best regards,', 'Talk soon bro,', 'Later,'], ok: 0, exp: '"Best regards," is universally professional.' },
-            { id: 'ae5', q: 'How do you request confirmation politely?', opts: ['Could you please confirm receipt by 3:00 PM today?', 'Confirm this right now.', 'Tell me if you got it.'], ok: 0, exp: '"Could you please confirm..." is courteous and clear.' }
+            { id: 'ae5', q: 'How do you request confirmation politely?', opts: ['Could you please confirm receipt by 3:00 PM today?', 'Confirm this right now.', 'Tell me if you got it.'], ok: 0, exp: '"Could you please confirm..." is courteous and clear.' },
+            { id: 'ae6', q: 'Which subject line is clearest for a quarterly budget review?', opts: ['Q3 Budget Review — Meeting Agenda & Slides', 'Important thing', 'Read this please'], ok: 0, exp: 'Specific subject lines help executives prioritize immediately.' }
           ]
         },
         meetings: {
@@ -5189,7 +5264,8 @@
             { id: 'am2', q: 'Choose the strongest transition to a financial slide:', opts: ['Turning now to our Q3 revenue figures...', 'Next slide has money numbers.', 'Look at this chart now.'], ok: 0, exp: '"Turning now to..." signals a polished presentation transition.' },
             { id: 'am3', q: 'How do you propose a compromise during a negotiation?', opts: ['If we adjust the delivery timeline, could we agree on the annual rate?', 'Take our price or leave it.', 'We want everything our way.'], ok: 0, exp: 'Conditional proposals ("If we..., could we...") invite collaboration.' },
             { id: 'am4', q: 'Which phrase summarizes action items at the end of a call?', opts: ['To recap our next steps, Maria will send the brief by Friday.', 'Okay, bye everyone.', 'Do whatever we talked about.'], ok: 0, exp: 'Recapping owners and deadlines ensures accountability.' },
-            { id: 'am5', q: 'How do you clarify an unclear requirement?', opts: ['Just to ensure we are aligned, are we targeting a June launch?', 'What do you mean by that?', 'That makes no sense.'], ok: 0, exp: '"Just to ensure we are aligned..." sounds constructive.' }
+            { id: 'am5', q: 'How do you clarify an unclear requirement?', opts: ['Just to ensure we are aligned, are we targeting a June launch?', 'What do you mean by that?', 'That makes no sense.'], ok: 0, exp: '"Just to ensure we are aligned..." sounds constructive.' },
+            { id: 'am6', q: 'How do you politely ask for a moment to review the numbers?', opts: ['Let me review the updated figures and get back to you this afternoon.', 'I don\'t know, wait.', 'Ask someone else.'], ok: 0, exp: 'Giving a clear timeframe projects reliability.' }
           ]
         },
         exec_listening: {
@@ -5198,7 +5274,9 @@
             { id: 'al1', audio: 'Good afternoon, team. Our client presentation has been moved to Conference Room B at 2:15 PM, and IT has already tested the projector.', q: 'Where will the client presentation take place?', opts: ['Conference Room B', 'Conference Room A', 'Main Lobby'], ok: 0, exp: 'The speaker confirms Conference Room B at 2:15 PM.' },
             { id: 'al2', audio: 'Before approving the vendor contract, Legal asked us to verify the renewal clause in Section 4.', q: 'Which section did Legal ask to verify?', opts: ['Section 4', 'Section 2', 'Section 8'], ok: 0, exp: 'Legal asked to verify the renewal clause in Section 4.' },
             { id: 'al3', audio: 'Our quarterly training budget increased by twenty percent to support bilingual leadership workshops.', q: 'By how much did the training budget increase?', opts: ['20%', '10%', '35%'], ok: 0, exp: 'The budget increased by twenty percent (20%).' },
-            { id: 'al4', audio: 'Please submit your travel expense receipts through the finance portal no later than Wednesday at noon.', q: 'What is the deadline for travel receipts?', opts: ['Wednesday at noon', 'Friday at 5:00 PM', 'Monday morning'], ok: 0, exp: 'The deadline is Wednesday at noon.' }
+            { id: 'al4', audio: 'Please submit your travel expense receipts through the finance portal no later than Wednesday at noon.', q: 'What is the deadline for travel receipts?', opts: ['Wednesday at noon', 'Friday at 5:00 PM', 'Monday morning'], ok: 0, exp: 'The deadline is Wednesday at noon.' },
+            { id: 'al5', audio: 'The regional director will join our call from Madrid at 9:30 AM Panama time.', q: 'Where is the regional director calling from?', opts: ['Madrid', 'London', 'Bogotá'], ok: 0, exp: 'The director is calling from Madrid.' },
+            { id: 'al6', audio: 'Please send the signed NDA to compliance before Friday afternoon so we can onboard the new partner.', q: 'Which document must be sent to compliance?', opts: ['The signed NDA', 'The travel invoice', 'The seating chart'], ok: 0, exp: 'The signed NDA must be sent before Friday afternoon.' }
           ]
         }
       };
@@ -5217,7 +5295,7 @@
         const chosen = unseen.concat(seen).slice(0, 3);
 
         const nextRecent = recent.concat(chosen.map(x => x.id));
-        appState.recentAdultPracticeIds = nextRecent.length >= 14 ? chosen.map(x => x.id) : nextRecent;
+        appState.recentAdultPracticeIds = nextRecent.length >= 18 ? chosen.map(x => x.id) : nextRecent;
         saveState();
 
         activeAdultDrillSet = chosen.map(item => {
