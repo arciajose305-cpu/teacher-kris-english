@@ -2585,10 +2585,10 @@
   <div class="modal-backdrop" id="adminLoginModal">
     <div class="modal-box" role="dialog" aria-modal="true">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <h3 style="font-size:1.2rem">🔒 Acceso Administrativo</h3>
+        <h3 style="font-size:1.2rem">🔒 Acceso Portal (Admin / Teacher / Estudiante)</h3>
         <button type="button" data-close-modal="adminLoginModal" style="background:var(--surface-tint);border:none;width:32px;height:32px;border-radius:50%;font-weight:800">×</button>
       </div>
-      <p style="margin-bottom:16px;font-size:0.88rem;color:var(--ink-body)">Ingresa tu usuario y contraseña asignados para acceder al panel según tus permisos.</p>
+      <p style="margin-bottom:16px;font-size:0.88rem;color:var(--ink-body)">Ingresa tu usuario y contraseña asignados para acceder a tu panel o a tus tareas de estudiante.</p>
       <form id="adminLoginForm">
         <div class="form-group">
           <label for="adminUserInput">Usuario</label>
@@ -2632,6 +2632,8 @@
           <button type="button" class="admin-tab-btn" data-atab="chats" data-perm="chats">3. Live Multi-Chat Inbox</button>
           <button type="button" class="admin-tab-btn" data-atab="sync" data-perm="sync">4. Google Sheets &amp; Email Sync</button>
           <button type="button" class="admin-tab-btn" data-atab="users" data-perm="users">5. Usuarios y Permisos (IT)</button>
+          <button type="button" class="admin-tab-btn" data-atab="students" data-perm="students">6. Estudiantes y Tareas</button>
+          <button type="button" class="admin-tab-btn" data-atab="student_portal" data-perm="student_portal">🎓 Mis Tareas</button>
         </div>
 
         <!-- TAB 1: TEST RESULTS & FOLLOW-UP CRM -->
@@ -2739,6 +2741,101 @@
             </table>
           </div>
         </div>
+
+        <!-- TAB 6: STUDENT ACCOUNTS & HOMEWORK MANAGER (IT ADMIN & LEAD TEACHER ONLY) -->
+        <div id="admin-pane-students" style="display:none">
+          <div style="background:var(--surface-soft);border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;margin-bottom:18px">
+            <h4 style="margin-bottom:6px;color:var(--navy)">1. Crear Usuario de Estudiante</h4>
+            <p style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:12px">Acceso exclusivo para <strong>Administrador IT</strong> y <strong>Teacher Principal</strong>. El estudiante solo podrá ver y entregar sus propias tareas.</p>
+            <form id="createStudentForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end">
+              <div><label style="font-size:0.78rem;font-weight:800">Usuario Estudiante *</label><input id="newStudentUser" class="form-control" placeholder="Ej. sofia2026" required /></div>
+              <div><label style="font-size:0.78rem;font-weight:800">Contraseña *</label><input id="newStudentPass" type="password" class="form-control" placeholder="Contraseña" required /></div>
+              <div><label style="font-size:0.78rem;font-weight:800">Nombre Completo</label><input id="newStudentLabel" class="form-control" placeholder="Ej. Sofía Pérez" /></div>
+              <div><label style="font-size:0.78rem;font-weight:800">Nivel / Programa</label>
+                <select id="newStudentLevel" class="form-control">
+                  <option value="Kids (6–12)">Kids (6–12)</option>
+                  <option value="A0–A1 Starter/Elem">A0–A1 Starter/Elem</option>
+                  <option value="A2–B1 Intermediate">A2–B1 Intermediate</option>
+                  <option value="B2–C1 Advanced/Corp">B2–C1 Advanced/Corp</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-emerald" style="padding:10px 14px;width:100%">+ Crear Estudiante</button>
+            </form>
+          </div>
+
+          <div style="background:var(--ocean-light);border:1.5px solid var(--ocean-border);border-radius:14px;padding:16px 18px;margin-bottom:18px">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+              <div>
+                <h4 style="margin:0;color:var(--navy)">2. Asignar Tarea (Reading, Grammar, PDF/Word, Google Docs o Interactiva)</h4>
+                <p style="margin:2px 0 0;font-size:0.8rem;color:var(--ink-body)">Genera prácticas interactivas nuevas para cada estudiante o adjunta archivos PDF, Word o enlaces de Google Docs.</p>
+              </div>
+              <button type="button" class="btn-amber" style="padding:8px 14px;font-size:0.82rem" id="generateHwBtn">✨ Generar Tarea Interactiva (Sin Repetir)</button>
+            </div>
+            <form id="assignHomeworkForm" style="display:grid;gap:10px">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+                <div><label style="font-size:0.78rem;font-weight:800">Estudiante *</label><select id="hwStudentSelect" class="form-control" required></select></div>
+                <div><label style="font-size:0.78rem;font-weight:800">Tipo / Habilidad *</label>
+                  <select id="hwSkillSelect" class="form-control">
+                    <option value="Reading">Reading</option>
+                    <option value="Grammar">Grammar</option>
+                    <option value="Vocabulary">Vocabulary</option>
+                    <option value="Listening">Listening</option>
+                    <option value="Use of English">Use of English</option>
+                    <option value="Writing">Writing</option>
+                    <option value="Kids Activity">Kids Activity</option>
+                  </select>
+                </div>
+                <div><label style="font-size:0.78rem;font-weight:800">Nivel</label>
+                  <select id="hwLevelSelect" class="form-control">
+                    <option value="Kids (6–12)">Kids (6–12)</option>
+                    <option value="A0–A1">A0–A1</option>
+                    <option value="A2–B1">A2–B1</option>
+                    <option value="B2–C1">B2–C1</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+                <div><label style="font-size:0.78rem;font-weight:800">Título de la Tarea *</label><input id="hwTitleInput" class="form-control" placeholder="Ej. Reading Comprehension: Daily Routines" required /></div>
+                <div><label style="font-size:0.78rem;font-weight:800">Enlace Google Docs / Drive (Opcional)</label><input id="hwDocsUrlInput" type="url" class="form-control" placeholder="https://docs.google.com/document/d/..." /></div>
+              </div>
+              <div>
+                <label style="font-size:0.78rem;font-weight:800">Instrucciones / Contenido de la Tarea *</label>
+                <textarea id="hwDescInput" class="form-control" rows="2" placeholder="Describe la tarea o usa el botón ✨ Generar Tarea Interactiva..." required></textarea>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+                <div style="flex:1;min-width:220px">
+                  <label style="font-size:0.78rem;font-weight:800;display:block;margin-bottom:4px">Subir Archivo PDF o Word (.pdf, .doc, .docx) — Opcional</label>
+                  <input id="hwFileInput" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="form-control" style="padding:6px" />
+                </div>
+                <button type="submit" class="btn-emerald" style="padding:11px 20px">+ Asignar Tarea</button>
+              </div>
+              <div id="hwGeneratedPreview" style="display:none;background:#ffffff;border:1px solid var(--emerald-border);border-radius:10px;padding:10px 12px;font-size:0.82rem;color:#14532d"></div>
+            </form>
+          </div>
+
+          <h4 style="margin-bottom:8px;font-size:0.95rem">3. Estudiantes Creados y Tareas Asignadas</h4>
+          <div style="overflow-x:auto;margin-bottom:14px">
+            <table class="admin-table">
+              <thead><tr><th>Estudiante</th><th>Habilidad y Nivel</th><th>Tarea / Adjuntos</th><th>Estado</th><th>Acción</th></tr></thead>
+              <tbody id="adminHomeworksBody"></tbody>
+            </table>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="admin-table">
+              <thead><tr><th>Usuario Estudiante</th><th>Nombre</th><th>Nivel</th><th>Acción</th></tr></thead>
+              <tbody id="adminStudentsListBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 7: STUDENT PORTAL (VISIBLE ONLY TO LOGGED-IN STUDENTS) -->
+        <div id="admin-pane-student_portal" style="display:none">
+          <div style="background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;border-radius:16px;padding:18px 22px;margin-bottom:16px">
+            <h3 style="margin:0 0 4px;color:#fff;font-size:1.25rem" id="studentPortalHeading">🎓 Mis Tareas Asignadas</h3>
+            <p style="margin:0;font-size:0.88rem;color:rgba(255,255,255,0.92)">Completa tus actividades interactivas, descarga archivos de estudio o abre tus enlaces de Google Docs.</p>
+          </div>
+          <div id="studentPortalList" style="display:grid;gap:14px"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -2773,14 +2870,16 @@
       ];
 
       const DEFAULT_ADMIN_USERS = [
-        { username: 'Jarcia', pass: 'Yirvilrey10', role: 'it_admin', label: 'Jarcia — Administrador IT', perms: ['tests', 'bookings', 'chats', 'sync', 'users'], system: true },
-        { username: 'Krisperez', pass: 'Automovil16', role: 'lead_teacher', label: 'Krisperez — Teacher', perms: ['tests', 'bookings', 'chats'], system: true }
+        { username: 'Jarcia', pass: 'Yirvilrey10', role: 'it_admin', label: 'Jarcia — Administrador IT', perms: ['tests', 'bookings', 'chats', 'sync', 'users', 'students'], system: true },
+        { username: 'Krisperez', pass: 'Automovil16', role: 'lead_teacher', label: 'Krisperez — Teacher Principal', perms: ['tests', 'bookings', 'chats', 'students'], system: true }
       ];
 
       const defaultState = {
         uiLang: 'en',
         langChosen: false,
         adminUsers: DEFAULT_ADMIN_USERS,
+        studentHomeworks: [],
+        usedHomeworkIdsByStudent: {},
         teacherEmail: 'krisbelle1984@gmail.com',
         ownerEmail: 'arciajose305@gmail.com',
         whatsappNumber: '50760397563',
@@ -4492,7 +4591,7 @@
       function switchAdminTab(tabId) {
         if (!hasAdminPerm(tabId)) return;
         document.querySelectorAll('[data-atab]').forEach(b => b.classList.toggle('active', b.dataset.atab === tabId));
-        ['tests', 'bookings', 'chats', 'sync', 'users'].forEach(id => {
+        ['tests', 'bookings', 'chats', 'sync', 'users', 'students', 'student_portal'].forEach(id => {
           const pane = document.getElementById('admin-pane-' + id);
           if (pane) pane.style.display = (id === tabId && hasAdminPerm(id)) ? 'block' : 'none';
         });
@@ -4501,15 +4600,20 @@
       function applyAdminRoleUI() {
         if (!activeAdminUser) return;
         const isIT = activeAdminUser.role === 'it_admin';
-        document.getElementById('adminPanelTitle').textContent = isIT
-          ? 'Teacher Kris — Panel Administrador IT (Acceso Total)'
-          : 'Teacher Kris — Panel Teacher';
-        document.getElementById('adminUserSubtitle').textContent = `Usuario: ${activeAdminUser.username} (${activeAdminUser.label}) • WhatsApp: ${appState.whatsappDisplay}`;
+        const isStudent = activeAdminUser.role === 'student';
+        document.getElementById('adminPanelTitle').textContent = isStudent
+          ? 'Teacher Kris — Portal de Tareas del Estudiante'
+          : (isIT ? 'Teacher Kris — Panel Administrador IT (Acceso Total)' : 'Teacher Kris — Panel Teacher Principal');
+        document.getElementById('adminUserSubtitle').textContent = isStudent
+          ? `Estudiante: ${activeAdminUser.label || activeAdminUser.username}`
+          : `Usuario: ${activeAdminUser.username} (${activeAdminUser.label}) • WhatsApp: ${appState.whatsappDisplay}`;
 
         // Hide Google Sheet link & Auto Follow-Up batch button for non-IT roles
         document.getElementById('adminSheetLinkBtn').style.display = isIT ? 'inline-flex' : 'none';
         const runFuBtn = document.getElementById('runAutoFollowupsBtn');
         if (runFuBtn) runFuBtn.style.display = isIT ? 'inline-flex' : 'none';
+        const statsGrid = document.getElementById('adminStatsGrid');
+        if (statsGrid) statsGrid.style.display = isStudent ? 'none' : 'grid';
 
         // Show/hide stat tiles & tabs strictly by permission
         document.querySelectorAll('[data-stat-perm]').forEach(tile => {
@@ -4707,11 +4811,11 @@
 
         // 5. Users & Permissions Table (IT Admin only)
         if (hasAdminPerm('users')) {
-          const permNames = { tests: 'Tests y Resultados', bookings: 'Agenda', chats: 'Multi-Chat', sync: 'Google Sheets & Sync', users: 'Usuarios IT' };
+          const permNames = { tests: 'Tests y Resultados', bookings: 'Agenda', chats: 'Multi-Chat', sync: 'Google Sheets & Sync', users: 'Usuarios IT', students: 'Estudiantes y Tareas', student_portal: 'Solo Mis Tareas' };
           const uBody = document.getElementById('adminUsersBody');
           uBody.innerHTML = (appState.adminUsers || []).map(u => {
             const roleClass = u.role === 'it_admin' ? 'it' : (u.role === 'lead_teacher' ? 'lead' : 'teacher');
-            const roleLabel = u.role === 'it_admin' ? 'Administrador IT' : (u.role === 'lead_teacher' ? 'Teacher Principal' : 'Teacher');
+            const roleLabel = u.role === 'it_admin' ? 'Administrador IT' : (u.role === 'lead_teacher' ? 'Teacher Principal' : (u.role === 'student' ? 'Estudiante' : 'Teacher'));
             const permsText = (u.perms || []).map(p => permNames[p] || p).join(' • ');
             return `
               <tr>
@@ -4731,6 +4835,16 @@
               showToast(`Usuario ${target} eliminado.`);
             });
           });
+        }
+
+        // 6. Students & Homework Manager (IT Admin & Lead Teacher only)
+        if (hasAdminPerm('students') && typeof renderStudentsAndHomeworks === 'function') {
+          renderStudentsAndHomeworks();
+        }
+
+        // 7. Student-Only Homework Portal
+        if (hasAdminPerm('student_portal') && typeof renderStudentPortal === 'function') {
+          renderStudentPortal();
         }
       }
 
@@ -4759,6 +4873,405 @@
         e.target.reset();
         showToast(`Teacher "${username}" creado con acceso a Resultados y Multi-Chat.`);
       });
+
+      /* ============================================================
+         STUDENTS & NON-REPEATING HOMEWORK GENERATOR (IT & LEAD TEACHER ONLY)
+         ============================================================ */
+      const HOMEWORK_GENERATOR_BANK = {
+        Reading: [
+          {
+            id: 'hw_r1',
+            title: 'Reading: Morning Routine in Panama',
+            desc: 'Read the short passage carefully and answer the comprehension questions below.',
+            items: [
+              { q: 'Passage: "Every morning, Elena wakes up at 6:00 AM, drinks fresh coffee, and walks 15 minutes to the metro station." — How does Elena get to the metro?', opts: ['She walks', 'She drives', 'She takes a taxi'], ok: 0 },
+              { q: 'What time does Elena wake up?', opts: ['6:00 AM', '7:00 AM', '5:30 AM'], ok: 0 }
+            ]
+          },
+          {
+            id: 'hw_r2',
+            title: 'Reading: Remote Team Update',
+            desc: 'Read the workplace memo and identify the key action items.',
+            items: [
+              { q: 'Memo: "Please upload your quarterly report before Thursday at 4:00 PM so the director can review it on Friday morning." — When is the deadline?', opts: ['Thursday at 4:00 PM', 'Friday morning', 'Monday noon'], ok: 0 },
+              { q: 'Who will review the report on Friday?', opts: ['The director', 'The reception desk', 'The IT intern'], ok: 0 }
+            ]
+          },
+          {
+            id: 'hw_r3',
+            title: 'Reading: Healthy Weekend Habits',
+            desc: 'Read the article excerpt and choose the best answers.',
+            items: [
+              { q: 'Article: "Doctors recommend sleeping at least seven hours and drinking water throughout the day." — How many hours of sleep are recommended?', opts: ['At least 7 hours', 'Only 4 hours', '12 hours'], ok: 0 },
+              { q: 'What else do doctors recommend?', opts: ['Drinking water all day', 'Skipping breakfast', 'Watching TV late'], ok: 0 }
+            ]
+          }
+        ],
+        Grammar: [
+          {
+            id: 'hw_g1',
+            title: 'Grammar: Present Simple vs. Present Continuous',
+            desc: 'Choose the correct verb form for each sentence.',
+            items: [
+              { q: 'Look! The students ___ their English project right now.', opts: ['are presenting', 'present', 'presented'], ok: 0 },
+              { q: 'My teacher always ___ clear examples in class.', opts: ['gives', 'give', 'giving'], ok: 0 }
+            ]
+          },
+          {
+            id: 'hw_g2',
+            title: 'Grammar: Past Simple Irregular Verbs',
+            desc: 'Complete each past-tense sentence accurately.',
+            items: [
+              { q: 'Yesterday, we ___ to the museum and learned a lot.', opts: ['went', 'go', 'goed'], ok: 0 },
+              { q: 'She ___ a great presentation to the client last week.', opts: ['wrote', 'write', 'writed'], ok: 0 }
+            ]
+          },
+          {
+            id: 'hw_g3',
+            title: 'Grammar: Conditionals & Modals',
+            desc: 'Select the grammatically accurate option.',
+            items: [
+              { q: 'If we ___ early, we will catch the first train.', opts: ['leave', 'will leave', 'left'], ok: 0 },
+              { q: 'You ___ bring your passport to the airport.', opts: ['must', 'mustn\'t', 'shouldn\'t to'], ok: 0 }
+            ]
+          }
+        ],
+        Vocabulary: [
+          {
+            id: 'hw_v1',
+            title: 'Vocabulary: Travel & Airport Essentials',
+            desc: 'Pick the natural English word for each travel situation.',
+            items: [
+              { q: 'Please show your boarding ___ at Gate 12.', opts: ['pass', 'ticketed', 'license'], ok: 0 },
+              { q: 'Our hotel room was very ___ and quiet.', opts: ['comfortable', 'crowded', 'noisy'], ok: 0 }
+            ]
+          },
+          {
+            id: 'hw_v2',
+            title: 'Vocabulary: Office & Meetings',
+            desc: 'Choose the most accurate workplace collocation.',
+            items: [
+              { q: 'Let us ___ a meeting for Tuesday morning.', opts: ['schedule', 'do', 'make up'], ok: 0 },
+              { q: 'Could you ___ me a favor and print this?', opts: ['do', 'make', 'say'], ok: 0 }
+            ]
+          }
+        ],
+        Listening: [
+          {
+            id: 'hw_l1',
+            title: 'Listening: Café Order & Times',
+            desc: 'Press Play Audio (Normal or 0.7× Slow) and answer the questions.',
+            items: [
+              { audio: 'Hi! I would like a medium iced coffee and two blueberry muffins, please.', q: 'What drink did the customer order?', opts: ['Medium iced coffee', 'Hot green tea', 'Orange juice'], ok: 0 },
+              { audio: 'The English workshop starts at six fifteen in Room 3.', q: 'What time does the workshop start?', opts: ['6:15', '6:50', '5:15'], ok: 0 }
+            ]
+          },
+          {
+            id: 'hw_l2',
+            title: 'Listening: Appointment Reschedule',
+            desc: 'Listen to the voice message and confirm the details.',
+            items: [
+              { audio: 'Hello Carlos, your tutoring session has been moved from Wednesday to Friday at four PM.', q: 'Which day is the new tutoring session?', opts: ['Friday at 4:00 PM', 'Wednesday at 4:00 PM', 'Monday at 9:00 AM'], ok: 0 },
+              { audio: 'Please bring your notebook and headphones to the class.', q: 'What should Carlos bring?', opts: ['Notebook and headphones', 'Only a dictionary', 'A laptop charger'], ok: 0 }
+            ]
+          }
+        ],
+        'Use of English': [
+          {
+            id: 'hw_u1',
+            title: 'Use of English: Phrasal Verbs & Connectors',
+            desc: 'Choose the correct connector or phrasal verb.',
+            items: [
+              { q: 'I am looking forward ___ seeing your progress!', opts: ['to', 'for', 'at'], ok: 0 },
+              { q: '___ the heavy rain, everyone arrived on time.', opts: ['Despite', 'Although', 'However'], ok: 0 }
+            ]
+          }
+        ],
+        Writing: [
+          {
+            id: 'hw_w1',
+            title: 'Writing: Professional Email Structure',
+            desc: 'Select the best formal email phrases.',
+            items: [
+              { q: 'Which greeting is best for a formal email?', opts: ['Dear Ms. Lopez,', 'Hey girl,', 'Yo,'], ok: 0 },
+              { q: 'Which closing is polite and professional?', opts: ['Kind regards,', 'Bye forever,', 'See ya,'], ok: 0 }
+            ]
+          }
+        ],
+        'Kids Activity': [
+          {
+            id: 'hw_k1',
+            title: 'Kids Activity: Fun Animals & Colors 🎨',
+            desc: 'Answer these colorful English questions!',
+            items: [
+              { q: '🦁 What color is the happy lion?', opts: ['Yellow', 'Blue', 'Purple'], ok: 0 },
+              { q: '🍎🍎🍎 How many red apples are there?', opts: ['Three', 'Five', 'One'], ok: 0 }
+            ]
+          },
+          {
+            id: 'hw_k2',
+            title: 'Kids Activity: Action Verbs & School 🎒',
+            desc: 'Pick the right action word for each picture clue!',
+            items: [
+              { q: '📖 At school, we ___ fun story books.', opts: ['read', 'swim', 'sleep'], ok: 0 },
+              { q: '🐦 A bird can ___ high in the sky!', opts: ['fly', 'drive', 'cook'], ok: 0 }
+            ]
+          }
+        ]
+      };
+
+      let pendingGeneratedItems = [];
+
+      function renderStudentsAndHomeworks() {
+        const students = (appState.adminUsers || []).filter(u => u.role === 'student');
+        const sel = document.getElementById('hwStudentSelect');
+        if (sel) {
+          sel.innerHTML = students.length
+            ? students.map(s => `<option value="${escapeHtml(s.username)}">${escapeHtml(s.label || s.username)} (${escapeHtml(s.level || 'General')})</option>`).join('')
+            : '<option value="">-- Crea un estudiante primero --</option>';
+        }
+
+        const sBody = document.getElementById('adminStudentsListBody');
+        if (sBody) {
+          sBody.innerHTML = students.length ? students.map(s => `
+            <tr>
+              <td><strong>${escapeHtml(s.username)}</strong></td>
+              <td>${escapeHtml(s.label || s.username)}</td>
+              <td>${escapeHtml(s.level || 'General')}</td>
+              <td><button type="button" class="btn-outline" style="padding:4px 9px;font-size:0.74rem;color:var(--crimson)" data-del-student="${escapeHtml(s.username)}">Eliminar</button></td>
+            </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--ink-muted)">Aún no hay estudiantes creados.</td></tr>';
+
+          sBody.querySelectorAll('[data-del-student]').forEach(btn => {
+            btn.addEventListener('click', function () {
+              const target = btn.dataset.delStudent;
+              appState.adminUsers = (appState.adminUsers || []).filter(u => u.username !== target);
+              saveState();
+              renderAdminDashboard();
+              showToast(`Estudiante ${target} eliminado.`);
+            });
+          });
+        }
+
+        const hwBody = document.getElementById('adminHomeworksBody');
+        const hws = appState.studentHomeworks || [];
+        if (hwBody) {
+          hwBody.innerHTML = hws.length ? hws.map(hw => `
+            <tr>
+              <td><strong>${escapeHtml(hw.studentName || hw.studentUsername)}</strong><div style="font-size:0.74rem;color:var(--ink-muted)">@${escapeHtml(hw.studentUsername)}</div></td>
+              <td><span class="role-badge lead">${escapeHtml(hw.skill)}</span><div style="font-size:0.74rem;margin-top:3px">${escapeHtml(hw.level)}</div></td>
+              <td>
+                <strong>${escapeHtml(hw.title)}</strong>
+                <div style="font-size:0.75rem;color:var(--ink-muted)">${hw.fileName ? '📎 ' + escapeHtml(hw.fileName) + ' ' : ''}${hw.docsUrl ? '🔗 Google Docs ' : ''}${hw.interactiveItems && hw.interactiveItems.length ? '✨ ' + hw.interactiveItems.length + ' preguntas' : ''}</div>
+              </td>
+              <td>
+                <span style="padding:3px 9px;border-radius:999px;font-size:0.74rem;font-weight:800;background:${hw.status === 'Completed' ? 'var(--emerald-light);color:var(--emerald-hover)' : 'var(--amber-light);color:var(--amber-deep)'}">${hw.status === 'Completed' ? 'Completada ✓' : 'Pendiente'}</span>
+                ${hw.studentScore ? `<div style="font-size:0.74rem;margin-top:3px;font-weight:700">${escapeHtml(hw.studentScore)}</div>` : ''}
+              </td>
+              <td><button type="button" class="btn-outline" style="padding:4px 9px;font-size:0.74rem;color:var(--crimson)" data-del-hw="${escapeHtml(hw.id)}">✕</button></td>
+            </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--ink-muted)">No hay tareas asignadas todavía.</td></tr>';
+
+          hwBody.querySelectorAll('[data-del-hw]').forEach(btn => {
+            btn.addEventListener('click', function () {
+              appState.studentHomeworks = (appState.studentHomeworks || []).filter(h => h.id !== btn.dataset.delHw);
+              saveState();
+              renderAdminDashboard();
+              showToast('Tarea eliminada.');
+            });
+          });
+        }
+      }
+
+      document.getElementById('createStudentForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!hasAdminPerm('students')) return;
+        const username = document.getElementById('newStudentUser').value.trim();
+        const pass = document.getElementById('newStudentPass').value;
+        const label = document.getElementById('newStudentLabel').value.trim() || username;
+        const level = document.getElementById('newStudentLevel').value;
+        if (!username || !pass) return;
+        if ((appState.adminUsers || []).some(u => String(u.username).toLowerCase() === username.toLowerCase())) {
+          showToast('Ese usuario ya existe.');
+          return;
+        }
+        appState.adminUsers.push({
+          username: username,
+          pass: pass,
+          role: 'student',
+          label: label,
+          level: level,
+          perms: ['student_portal'],
+          system: false
+        });
+        saveState();
+        renderAdminDashboard();
+        e.target.reset();
+        showToast(`Estudiante "${username}" creado (solo con acceso a sus tareas).`);
+      });
+
+      document.getElementById('generateHwBtn').addEventListener('click', function () {
+        if (!hasAdminPerm('students')) return;
+        const studentUser = document.getElementById('hwStudentSelect').value || '_global';
+        const skill = document.getElementById('hwSkillSelect').value || 'Reading';
+        const pool = HOMEWORK_GENERATOR_BANK[skill] || HOMEWORK_GENERATOR_BANK.Reading;
+        const usedMap = appState.usedHomeworkIdsByStudent || {};
+        const used = usedMap[studentUser] || [];
+        const unseen = shuffleArray(pool.filter(x => used.indexOf(x.id) === -1));
+        const picked = unseen.length ? unseen[0] : shuffleArray(pool)[0];
+
+        const nextUsed = used.concat([picked.id]);
+        usedMap[studentUser] = nextUsed.length >= pool.length ? [picked.id] : nextUsed;
+        appState.usedHomeworkIdsByStudent = usedMap;
+        saveState();
+
+        document.getElementById('hwTitleInput').value = picked.title;
+        document.getElementById('hwDescInput').value = picked.desc;
+        pendingGeneratedItems = picked.items.map(it => {
+          const mixed = shuffleArray(it.opts.map((t, i) => ({ t, ok: i === it.ok })));
+          return {
+            audio: it.audio || '',
+            q: it.q,
+            opts: mixed.map(x => x.t),
+            ok: mixed.findIndex(x => x.ok)
+          };
+        });
+        const prev = document.getElementById('hwGeneratedPreview');
+        prev.style.display = 'block';
+        prev.innerHTML = `✨ <strong>Tarea interactiva generada (${pendingGeneratedItems.length} preguntas):</strong> ${pendingGeneratedItems.map((q, i) => `${i + 1}) ${escapeHtml(q.q)}`).join(' • ')}`;
+      });
+
+      document.getElementById('assignHomeworkForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!hasAdminPerm('students')) return;
+        const studentUsername = document.getElementById('hwStudentSelect').value;
+        if (!studentUsername) {
+          showToast('Crea un estudiante primero antes de asignar la tarea.');
+          return;
+        }
+        const studentObj = (appState.adminUsers || []).find(u => u.username === studentUsername);
+        const skill = document.getElementById('hwSkillSelect').value;
+        const level = document.getElementById('hwLevelSelect').value;
+        const title = document.getElementById('hwTitleInput').value.trim();
+        const desc = document.getElementById('hwDescInput').value.trim();
+        const docsUrl = document.getElementById('hwDocsUrlInput').value.trim();
+        const fileInp = document.getElementById('hwFileInput');
+        const file = fileInp && fileInp.files && fileInp.files[0];
+
+        const finalizeSave = (fileName, fileDataUrl) => {
+          appState.studentHomeworks = appState.studentHomeworks || [];
+          appState.studentHomeworks.unshift({
+            id: 'HW-' + Date.now().toString().slice(-6),
+            studentUsername: studentUsername,
+            studentName: studentObj ? studentObj.label : studentUsername,
+            skill: skill,
+            level: level,
+            title: title,
+            instructions: desc,
+            docsUrl: docsUrl,
+            fileName: fileName || '',
+            fileDataUrl: fileDataUrl || '',
+            interactiveItems: pendingGeneratedItems.slice(),
+            assignedBy: activeAdminUser ? activeAdminUser.username : 'Admin',
+            createdAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+            status: 'Pending',
+            studentScore: '',
+            studentPicks: {}
+          });
+          pendingGeneratedItems = [];
+          document.getElementById('hwGeneratedPreview').style.display = 'none';
+          saveState();
+          renderAdminDashboard();
+          e.target.reset();
+          showToast(`Tarea asignada a ${studentUsername}!`);
+        };
+
+        if (file) {
+          if (file.size > 1.8 * 1024 * 1024) {
+            showToast('El archivo es muy pesado (máx 1.8 MB). Usa Google Docs/Drive si es mayor.');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = () => finalizeSave(file.name, reader.result);
+          reader.readAsDataURL(file);
+        } else {
+          finalizeSave('', '');
+        }
+      });
+
+      function renderStudentPortal() {
+        if (!activeAdminUser || activeAdminUser.role !== 'student') return;
+        const heading = document.getElementById('studentPortalHeading');
+        if (heading) heading.textContent = `🎓 Mis Tareas Asignadas — ${activeAdminUser.label || activeAdminUser.username}`;
+        const list = document.getElementById('studentPortalList');
+        const myHws = (appState.studentHomeworks || []).filter(h => String(h.studentUsername).toLowerCase() === String(activeAdminUser.username).toLowerCase());
+        if (!myHws.length) {
+          list.innerHTML = '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;padding:24px;text-align:center;color:var(--ink-muted)">Aún no tienes tareas asignadas. Cuando Teacher Kris o IT te asignen una tarea, aparecerá aquí.</div>';
+          return;
+        }
+        const letters = ['A', 'B', 'C'];
+        list.innerHTML = myHws.map(hw => `
+          <div style="background:#ffffff;border:1.5px solid ${hw.status === 'Completed' ? 'var(--emerald-border)' : 'var(--ocean-border)'};border-radius:16px;padding:18px 20px;box-shadow:0 6px 18px rgba(15,23,42,0.05)" data-st-hw="${hw.id}">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="role-badge lead">${escapeHtml(hw.skill)}</span>
+                <span style="font-size:0.78rem;font-weight:700;color:var(--ocean)">${escapeHtml(hw.level)}</span>
+                <span style="font-size:0.75rem;color:var(--ink-muted)">• ${escapeHtml(hw.createdAt)}</span>
+              </div>
+              <span style="padding:4px 10px;border-radius:999px;font-size:0.76rem;font-weight:800;background:${hw.status === 'Completed' ? 'var(--emerald-light);color:var(--emerald-hover)' : 'var(--amber-light);color:var(--amber-deep)'}">${hw.status === 'Completed' ? 'Completada ✓ ' + escapeHtml(hw.studentScore || '') : 'Pendiente'}</span>
+            </div>
+            <h4 style="margin:0 0 6px;font-size:1.1rem;color:var(--navy)">${escapeHtml(hw.title)}</h4>
+            <p style="margin:0 0 12px;font-size:0.9rem;color:var(--ink-body)">${escapeHtml(hw.instructions)}</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+              ${hw.fileDataUrl ? `<a href="${hw.fileDataUrl}" download="${escapeHtml(hw.fileName || 'tarea')}" class="btn-ocean" style="padding:7px 14px;font-size:0.82rem">📄 Descargar ${escapeHtml(hw.fileName || 'Archivo')}</a>` : ''}
+              ${hw.docsUrl ? `<a href="${escapeHtml(hw.docsUrl)}" target="_blank" rel="noopener" class="btn-amber" style="padding:7px 14px;font-size:0.82rem">🔗 Abrir Google Docs / Drive ↗</a>` : ''}
+            </div>
+            ${hw.interactiveItems && hw.interactiveItems.length ? `
+              <div class="notranslate" translate="no" lang="en" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:12px">
+                ${hw.interactiveItems.map((q, qi) => `
+                  <div style="margin-bottom:12px">
+                    <div style="font-weight:700;font-size:0.92rem;margin-bottom:6px">${qi + 1}. ${escapeHtml(q.q)}</div>
+                    ${q.audio ? `<div style="margin-bottom:8px"><button type="button" class="btn-amber" style="padding:5px 10px;font-size:0.78rem" data-st-audio="${escapeHtml(q.audio)}">▶ Play Audio</button></div>` : ''}
+                    <div style="display:grid;gap:6px">
+                      ${q.opts.map((opt, oi) => `
+                        <label style="display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;font-size:0.86rem">
+                          <input type="radio" name="st_${hw.id}_${qi}" value="${oi}" ${(hw.studentPicks && hw.studentPicks[qi] === oi) ? 'checked' : ''} />
+                          <span><strong>${letters[oi]}.</strong> ${escapeHtml(opt)}</span>
+                        </label>`).join('')}
+                    </div>
+                  </div>`).join('')}
+              </div>` : ''}
+            <button type="button" class="btn-emerald" style="padding:8px 16px;font-size:0.84rem" data-submit-hw="${hw.id}">✓ Enviar / Marcar Completada</button>
+          </div>`).join('');
+
+        list.querySelectorAll('[data-st-audio]').forEach(btn => {
+          btn.addEventListener('click', () => speakText(btn.dataset.stAudio, 0.9));
+        });
+        list.querySelectorAll('[data-submit-hw]').forEach(btn => {
+          btn.addEventListener('click', function () {
+            const hwId = btn.dataset.submitHw;
+            const hw = (appState.studentHomeworks || []).find(h => h.id === hwId);
+            if (!hw) return;
+            if (hw.interactiveItems && hw.interactiveItems.length) {
+              let okCount = 0;
+              hw.studentPicks = {};
+              hw.interactiveItems.forEach((q, qi) => {
+                const checked = list.querySelector(`input[name="st_${hw.id}_${qi}"]:checked`);
+                if (checked) {
+                  const val = Number(checked.value);
+                  hw.studentPicks[qi] = val;
+                  if (val === q.ok) okCount++;
+                }
+              });
+              hw.studentScore = `${okCount} / ${hw.interactiveItems.length}`;
+            } else {
+              hw.studentScore = 'Entregada';
+            }
+            hw.status = 'Completed';
+            saveState();
+            renderStudentPortal();
+            showToast('¡Tarea enviada y marcada como completada!');
+          });
+        });
+      }
 
       document.getElementById('addSlotForm').addEventListener('submit', function (e) {
         e.preventDefault();
