@@ -2747,10 +2747,11 @@
           <div style="background:var(--surface-soft);border:1px solid var(--line-soft);border-radius:14px;padding:16px 18px;margin-bottom:18px">
             <h4 style="margin-bottom:6px;color:var(--navy)">1. Crear Usuario de Estudiante</h4>
             <p style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:12px">Acceso exclusivo para <strong>Administrador IT</strong> y <strong>Teacher Principal</strong>. El estudiante solo podrá ver y entregar sus propias tareas.</p>
-            <form id="createStudentForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end">
+            <form id="createStudentForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;align-items:end">
               <div><label style="font-size:0.78rem;font-weight:800">Usuario Estudiante *</label><input id="newStudentUser" class="form-control" placeholder="Ej. sofia2026" required /></div>
               <div><label style="font-size:0.78rem;font-weight:800">Contraseña *</label><input id="newStudentPass" type="password" class="form-control" placeholder="Contraseña" required /></div>
               <div><label style="font-size:0.78rem;font-weight:800">Nombre Completo</label><input id="newStudentLabel" class="form-control" placeholder="Ej. Sofía Pérez" /></div>
+              <div><label style="font-size:0.78rem;font-weight:800">Correo (para tareas y seguimiento)</label><input id="newStudentEmail" type="email" class="form-control" placeholder="estudiante@correo.com" /></div>
               <div><label style="font-size:0.78rem;font-weight:800">Nivel / Programa</label>
                 <select id="newStudentLevel" class="form-control">
                   <option value="Kids (6–12)">Kids (6–12)</option>
@@ -5039,7 +5040,7 @@
           sBody.innerHTML = students.length ? students.map(s => `
             <tr>
               <td><strong>${escapeHtml(s.username)}</strong></td>
-              <td>${escapeHtml(s.label || s.username)}</td>
+              <td>${escapeHtml(s.label || s.username)}<div style="font-size:0.74rem;color:var(--ocean)">${escapeHtml(s.email || 'Sin correo')}</div></td>
               <td>${escapeHtml(s.level || 'General')}</td>
               <td><button type="button" class="btn-outline" style="padding:4px 9px;font-size:0.74rem;color:var(--crimson)" data-del-student="${escapeHtml(s.username)}">Eliminar</button></td>
             </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--ink-muted)">Aún no hay estudiantes creados.</td></tr>';
@@ -5049,6 +5050,7 @@
               const target = btn.dataset.delStudent;
               appState.adminUsers = (appState.adminUsers || []).filter(u => u.username !== target);
               saveState();
+              pushToGoogleSheets({ type: 'delete_student', username: target });
               renderAdminDashboard();
               showToast(`Estudiante ${target} eliminado.`);
             });
@@ -5070,13 +5072,38 @@
                 <span style="padding:3px 9px;border-radius:999px;font-size:0.74rem;font-weight:800;background:${hw.status === 'Completed' ? 'var(--emerald-light);color:var(--emerald-hover)' : 'var(--amber-light);color:var(--amber-deep)'}">${hw.status === 'Completed' ? 'Completada ✓' : 'Pendiente'}</span>
                 ${hw.studentScore ? `<div style="font-size:0.74rem;margin-top:3px;font-weight:700">${escapeHtml(hw.studentScore)}</div>` : ''}
               </td>
-              <td><button type="button" class="btn-outline" style="padding:4px 9px;font-size:0.74rem;color:var(--crimson)" data-del-hw="${escapeHtml(hw.id)}">✕</button></td>
+              <td style="white-space:nowrap">
+                <button type="button" class="btn-ocean" style="padding:4px 8px;font-size:0.73rem;margin-right:4px" data-fu-hw="${escapeHtml(hw.id)}" title="Enviar seguimiento por correo al estudiante, profesor y administrador">📧 Seguimiento</button>
+                <button type="button" class="btn-outline" style="padding:4px 9px;font-size:0.74rem;color:var(--crimson)" data-del-hw="${escapeHtml(hw.id)}">✕</button>
+              </td>
             </tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:var(--ink-muted)">No hay tareas asignadas todavía.</td></tr>';
+
+          hwBody.querySelectorAll('[data-fu-hw]').forEach(btn => {
+            btn.addEventListener('click', function () {
+              const hw = (appState.studentHomeworks || []).find(h => h.id === btn.dataset.fuHw);
+              if (!hw) return;
+              const stu = (appState.adminUsers || []).find(u => u.username === hw.studentUsername);
+              pushToGoogleSheets({
+                type: 'send_homework_followup',
+                id: hw.id,
+                studentUsername: hw.studentUsername,
+                studentName: hw.studentName || hw.studentUsername,
+                studentEmail: hw.studentEmail || (stu ? stu.email : ''),
+                skill: hw.skill,
+                level: hw.level,
+                title: hw.title
+              }, function (ok) {
+                showToast(ok ? 'Seguimiento enviado al estudiante, profesor y administrador.' : 'Error al conectar con Google Sheets.');
+              });
+            });
+          });
 
           hwBody.querySelectorAll('[data-del-hw]').forEach(btn => {
             btn.addEventListener('click', function () {
-              appState.studentHomeworks = (appState.studentHomeworks || []).filter(h => h.id !== btn.dataset.delHw);
+              const hwId = btn.dataset.delHw;
+              appState.studentHomeworks = (appState.studentHomeworks || []).filter(h => h.id !== hwId);
               saveState();
+              pushToGoogleSheets({ type: 'delete_homework', id: hwId });
               renderAdminDashboard();
               showToast('Tarea eliminada.');
             });
@@ -5090,6 +5117,7 @@
         const username = document.getElementById('newStudentUser').value.trim();
         const pass = document.getElementById('newStudentPass').value;
         const label = document.getElementById('newStudentLabel').value.trim() || username;
+        const studentEmail = document.getElementById('newStudentEmail') ? document.getElementById('newStudentEmail').value.trim() : '';
         const level = document.getElementById('newStudentLevel').value;
         if (!username || !pass) return;
         if ((appState.adminUsers || []).some(u => String(u.username).toLowerCase() === username.toLowerCase())) {
@@ -5101,14 +5129,24 @@
           pass: pass,
           role: 'student',
           label: label,
+          email: studentEmail,
           level: level,
           perms: ['student_portal'],
           system: false
         });
         saveState();
+        pushToGoogleSheets({
+          type: 'create_student',
+          username: username,
+          pass: pass,
+          label: label,
+          studentEmail: studentEmail,
+          level: level,
+          createdBy: activeAdminUser ? activeAdminUser.username : 'Admin'
+        });
         renderAdminDashboard();
         e.target.reset();
-        showToast(`Estudiante "${username}" creado (solo con acceso a sus tareas).`);
+        showToast(`Estudiante "${username}" creado y sincronizado con Google Sheets.`);
       });
 
       document.getElementById('generateHwBtn').addEventListener('click', function () {
@@ -5209,10 +5247,11 @@
 
         const finalizeSave = (fileName, fileDataUrl) => {
           appState.studentHomeworks = appState.studentHomeworks || [];
-          appState.studentHomeworks.unshift({
+          const hwObj = {
             id: 'HW-' + Date.now().toString().slice(-6),
             studentUsername: studentUsername,
             studentName: studentObj ? studentObj.label : studentUsername,
+            studentEmail: studentObj ? (studentObj.email || '') : '',
             skill: skill,
             level: level,
             title: title,
@@ -5227,14 +5266,31 @@
             status: 'Pending',
             studentScore: '',
             studentPicks: {}
-          });
+          };
+          appState.studentHomeworks.unshift(hwObj);
           pendingGeneratedItems = [];
           pendingStudyLesson = null;
           document.getElementById('hwGeneratedPreview').style.display = 'none';
           saveState();
+          pushToGoogleSheets({
+            type: 'assign_homework',
+            id: hwObj.id,
+            studentUsername: hwObj.studentUsername,
+            studentName: hwObj.studentName,
+            studentEmail: hwObj.studentEmail,
+            skill: hwObj.skill,
+            level: hwObj.level,
+            title: hwObj.title,
+            instructions: hwObj.instructions,
+            docsUrl: hwObj.docsUrl,
+            fileName: hwObj.fileName,
+            interactiveItems: hwObj.interactiveItems,
+            studyLesson: hwObj.studyLesson,
+            assignedBy: hwObj.assignedBy
+          });
           renderAdminDashboard();
           e.target.reset();
-          showToast(`Tarea asignada a ${studentUsername}!`);
+          showToast(`Tarea asignada a ${studentUsername} y notificada por correo.`);
         };
 
         if (file) {
@@ -5365,10 +5421,85 @@
             }
             hw.status = 'Completed';
             saveState();
+            pushToGoogleSheets({
+              type: 'submit_homework',
+              id: hw.id,
+              studentUsername: hw.studentUsername,
+              studentName: hw.studentName || hw.studentUsername,
+              studentEmail: hw.studentEmail || (activeAdminUser ? activeAdminUser.email : ''),
+              skill: hw.skill,
+              level: hw.level,
+              title: hw.title,
+              studentScore: hw.studentScore,
+              studentPicks: hw.studentPicks
+            });
             renderStudentPortal();
-            showToast('¡Tarea enviada y marcada como completada!');
+            showToast('¡Tarea enviada y notificada por correo!');
           });
         });
+      }
+
+      function pullStudentsAndHomeworksFromSheets() {
+        if (!appState.appsScriptUrl) return;
+        fetch(appState.appsScriptUrl + '?action=getStudentsAndHomeworks')
+          .then(r => r.json())
+          .then(data => {
+            if (!data || !data.ok) return;
+            if (Array.isArray(data.students) && data.students.length) {
+              const nonStudents = (appState.adminUsers || []).filter(u => u.role !== 'student');
+              const syncedStudents = data.students
+                .filter(s => s && s.Username)
+                .map(s => ({
+                  username: String(s.Username).trim(),
+                  pass: String(s.Password || ''),
+                  role: 'student',
+                  label: String(s.Full_Name || s.Username).trim(),
+                  level: String(s.Level_Program || 'General'),
+                  email: String(s.Student_Email || '').trim(),
+                  perms: ['student_portal'],
+                  system: false
+                }));
+              appState.adminUsers = nonStudents.concat(syncedStudents);
+            }
+            if (Array.isArray(data.homeworks) && data.homeworks.length) {
+              const localFilesMap = {};
+              (appState.studentHomeworks || []).forEach(h => {
+                if (h.fileDataUrl) localFilesMap[h.id] = h.fileDataUrl;
+              });
+              appState.studentHomeworks = data.homeworks
+                .filter(h => h && h.Homework_ID)
+                .reverse()
+                .map(h => {
+                  let items = [], study = null, picks = {};
+                  try { items = JSON.parse(h.Interactive_JSON || '[]') || []; } catch (e) {}
+                  try { study = JSON.parse(h.Study_JSON || 'null'); } catch (e) {}
+                  try { picks = JSON.parse(h.Student_Picks_JSON || '{}') || {}; } catch (e) {}
+                  return {
+                    id: String(h.Homework_ID),
+                    studentUsername: String(h.Student_Username || ''),
+                    studentName: String(h.Student_Name || h.Student_Username || ''),
+                    studentEmail: String(h.Student_Email || ''),
+                    skill: String(h.Skill || ''),
+                    level: String(h.Level || ''),
+                    title: String(h.Title || ''),
+                    instructions: String(h.Instructions || ''),
+                    docsUrl: String(h.Docs_URL || ''),
+                    fileName: String(h.File_Name || ''),
+                    fileDataUrl: localFilesMap[String(h.Homework_ID)] || '',
+                    interactiveItems: items,
+                    studyLesson: study,
+                    assignedBy: String(h.Assigned_By || 'Admin'),
+                    createdAt: String(h.Timestamp || '').slice(0, 10),
+                    status: String(h.Status || 'Pending'),
+                    studentScore: String(h.Student_Score || ''),
+                    studentPicks: picks
+                  };
+                });
+            }
+            saveState();
+            if (activeAdminUser) renderAdminDashboard();
+          })
+          .catch(() => {});
       }
 
       document.getElementById('addSlotForm').addEventListener('submit', function (e) {
@@ -6000,7 +6131,10 @@
       // Boot sequence (Always opens directly into Home — never blocked!)
       applyUiLanguage(appState.uiLang || 'en');
       initCookieBanner();
-      if (appState.appsScriptUrl) pullScheduleFromSheets(true);
+      if (appState.appsScriptUrl) {
+        pullScheduleFromSheets(true);
+        pullStudentsAndHomeworksFromSheets();
+      }
     })();
   </script>
 </body>

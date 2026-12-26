@@ -72,6 +72,15 @@ function doGet(e) {
     });
   }
 
+  if (action === 'getStudentsAndHomeworks') {
+    ensureSheetSchema_(ss);
+    return jsonResponse({
+      ok: true,
+      students: readTabAsObjects(ss.getSheetByName('Student_Users')),
+      homeworks: readTabAsObjects(ss.getSheetByName('Student_Homeworks'))
+    });
+  }
+
   return jsonResponse({ ok: true, message: 'Teacher Kris Sync, OTP & Follow-Up API is online.' });
 }
 
@@ -294,6 +303,122 @@ function doPost(e) {
       return jsonResponse({ ok: true, saved: 'Available_Schedule' });
     }
 
+    if (payload.type === 'create_student') {
+      ensureSheetSchema_(ss);
+      const sheet = ss.getSheetByName('Student_Users');
+      if (sheet) {
+        sheet.appendRow([
+          now,
+          payload.username || '',
+          payload.pass || '',
+          payload.label || payload.username || '',
+          payload.level || 'General',
+          payload.studentEmail || '',
+          payload.createdBy || 'Admin'
+        ]);
+      }
+      if (payload.studentEmail && String(payload.studentEmail).indexOf('@') > -1) {
+        sendStudentWelcomeEmail_(payload.studentEmail, payload.label || payload.username, payload.username, payload.pass, payload.level || 'General');
+      }
+      return jsonResponse({ ok: true, saved: 'Student_Users' });
+    }
+
+    if (payload.type === 'delete_student') {
+      const sheet = ss.getSheetByName('Student_Users');
+      if (sheet) {
+        const rows = sheet.getDataRange().getValues();
+        for (let i = rows.length - 1; i >= 1; i--) {
+          if (String(rows[i][1]).toLowerCase() === String(payload.username || '').toLowerCase()) {
+            sheet.deleteRow(i + 1);
+          }
+        }
+      }
+      return jsonResponse({ ok: true, deleted: 'Student_Users' });
+    }
+
+    if (payload.type === 'assign_homework') {
+      ensureSheetSchema_(ss);
+      const sheet = ss.getSheetByName('Student_Homeworks');
+      if (sheet) {
+        sheet.appendRow([
+          now,
+          payload.id || ('HW-' + Date.now()),
+          payload.studentUsername || '',
+          payload.studentName || '',
+          payload.studentEmail || '',
+          payload.skill || '',
+          payload.level || '',
+          payload.title || '',
+          payload.instructions || '',
+          payload.docsUrl || '',
+          payload.fileName || '',
+          JSON.stringify(payload.interactiveItems || []),
+          JSON.stringify(payload.studyLesson || null),
+          'Pending',
+          '',
+          '{}',
+          payload.assignedBy || 'Admin',
+          '',
+          0
+        ]);
+      }
+      sendHomeworkNotificationEmails_(ss, payload, 'assigned', now);
+      return jsonResponse({ ok: true, saved: 'Student_Homeworks', emailsSent: true });
+    }
+
+    if (payload.type === 'submit_homework') {
+      ensureSheetSchema_(ss);
+      const sheet = ss.getSheetByName('Student_Homeworks');
+      if (sheet) {
+        const rows = sheet.getDataRange().getValues();
+        for (let i = 1; i < rows.length; i++) {
+          if (String(rows[i][1]) === String(payload.id)) {
+            sheet.getRange(i + 1, 14).setValue('Completed');
+            sheet.getRange(i + 1, 15).setValue(payload.studentScore || 'Entregada');
+            sheet.getRange(i + 1, 16).setValue(JSON.stringify(payload.studentPicks || {}));
+            if (!payload.studentEmail && rows[i][4]) payload.studentEmail = String(rows[i][4]);
+            if (!payload.title && rows[i][7]) payload.title = String(rows[i][7]);
+            if (!payload.skill && rows[i][5]) payload.skill = String(rows[i][5]);
+            if (!payload.studentName && rows[i][3]) payload.studentName = String(rows[i][3]);
+            break;
+          }
+        }
+      }
+      sendHomeworkNotificationEmails_(ss, payload, 'completed', now);
+      return jsonResponse({ ok: true, updated: 'Student_Homeworks', emailsSent: true });
+    }
+
+    if (payload.type === 'delete_homework') {
+      const sheet = ss.getSheetByName('Student_Homeworks');
+      if (sheet) {
+        const rows = sheet.getDataRange().getValues();
+        for (let i = rows.length - 1; i >= 1; i--) {
+          if (String(rows[i][1]) === String(payload.id || '')) {
+            sheet.deleteRow(i + 1);
+          }
+        }
+      }
+      return jsonResponse({ ok: true, deleted: 'Student_Homeworks' });
+    }
+
+    if (payload.type === 'send_homework_followup') {
+      ensureSheetSchema_(ss);
+      const sheet = ss.getSheetByName('Student_Homeworks');
+      if (sheet) {
+        const rows = sheet.getDataRange().getValues();
+        for (let i = 1; i < rows.length; i++) {
+          if (String(rows[i][1]) === String(payload.id)) {
+            const count = Number(rows[i][18] || 0) + 1;
+            sheet.getRange(i + 1, 18).setValue(now);
+            sheet.getRange(i + 1, 19).setValue(count);
+            break;
+          }
+        }
+      }
+      sendHomeworkNotificationEmails_(ss, payload, 'reminder', now);
+      return jsonResponse({ ok: true, reminderSent: true });
+    }
+
     return jsonResponse({ ok: false, error: 'Unknown payload type' });
   } catch (err) {
     return jsonResponse({ ok: false, error: err.message });
@@ -464,18 +589,49 @@ function runAutomatedFollowUps() {
     }
   }
 
+  // Also check pending student homeworks (> 1 day old) for automatic reminders
+  const pendingHomeworks = [];
+  const hwSheet = ss.getSheetByName('Student_Homeworks');
+  if (hwSheet) {
+    const hwRows = hwSheet.getDataRange().getValues();
+    for (let j = 1; j < hwRows.length; j++) {
+      const hwRow = hwRows[j];
+      const hwStatus = String(hwRow[13] || 'Pending').trim().toLowerCase();
+      if (hwStatus === 'completed') continue;
+      const hwCreated = (hwRow[0] instanceof Date) ? hwRow[0] : new Date(hwRow[0]);
+      const hwDays = isNaN(hwCreated.getTime()) ? 0 : Math.max(0, Math.floor((now.getTime() - hwCreated.getTime()) / (1000 * 60 * 60 * 24)));
+      const hwInfo = {
+        id: String(hwRow[1] || ''),
+        studentUsername: String(hwRow[2] || ''),
+        studentName: String(hwRow[3] || ''),
+        studentEmail: String(hwRow[4] || ''),
+        skill: String(hwRow[5] || ''),
+        level: String(hwRow[6] || ''),
+        title: String(hwRow[7] || ''),
+        daysSince: hwDays
+      };
+      pendingHomeworks.push(hwInfo);
+      if (hwDays >= 2 && hwInfo.studentEmail && hwInfo.studentEmail.indexOf('@') > -1 && Number(hwRow[18] || 0) < 2) {
+        sendHomeworkNotificationEmails_(ss, hwInfo, 'reminder', nowStr);
+        hwSheet.getRange(j + 1, 18).setValue(nowStr);
+        hwSheet.getRange(j + 1, 19).setValue(Number(hwRow[18] || 0) + 1);
+      }
+    }
+  }
+
   let teacherReportSent = false;
-  if (sentToday.length > 0 || pendingLeads.length > 0) {
-    sendTeacherFollowUpDigest_(ss, sentToday, pendingLeads, nowStr);
+  if (sentToday.length > 0 || pendingLeads.length > 0 || pendingHomeworks.length > 0) {
+    sendTeacherFollowUpDigest_(ss, sentToday, pendingLeads, nowStr, pendingHomeworks);
     teacherReportSent = true;
   }
 
-  return { sentCount: sentToday.length, pendingCount: pendingLeads.length, teacherReportSent: teacherReportSent };
+  return { sentCount: sentToday.length, pendingCount: pendingLeads.length, pendingHwCount: pendingHomeworks.length, teacherReportSent: teacherReportSent };
 }
 
-function sendTeacherFollowUpDigest_(ss, sentToday, pendingLeads, nowStr) {
+function sendTeacherFollowUpDigest_(ss, sentToday, pendingLeads, nowStr, pendingHomeworks) {
   const recipients = getRecipientList_(TEACHER_EMAIL, OWNER_COPY_EMAIL);
   const sheetUrl = ss.getUrl();
+  const hwList = Array.isArray(pendingHomeworks) ? pendingHomeworks : [];
 
   const buildRowsHtml = (list, isSent) => {
     if (!list.length) {
@@ -500,14 +656,18 @@ function sendTeacherFollowUpDigest_(ss, sentToday, pendingLeads, nowStr) {
     }).join('');
   };
 
-  const subject = '[Seguimiento Diario] ' + sentToday.length + ' enviado(s) hoy • ' + pendingLeads.length + ' cliente(s) sin comprar — Teacher Kris';
+  const hwRowsHtml = hwList.length
+    ? hwList.map(h => '<tr style="border-bottom:1px solid #e2e8f0"><td style="padding:8px"><strong>' + escapeHtml_(h.studentName || h.studentUsername) + '</strong></td><td style="padding:8px;font-size:12px">' + escapeHtml_(h.studentEmail || 'Sin correo') + '</td><td style="padding:8px;font-size:12px">' + escapeHtml_(h.skill) + ' • ' + escapeHtml_(h.title) + '</td><td style="padding:8px;font-size:12px">Día ' + h.daysSince + '</td></tr>').join('')
+    : '<tr><td colspan="4" style="padding:10px;color:#64748b;text-align:center">Todos los estudiantes están al día con sus tareas.</td></tr>';
+
+  const subject = '[Seguimiento Diario] ' + sentToday.length + ' enviado(s) • ' + pendingLeads.length + ' sin comprar • ' + hwList.length + ' tareas pendientes — Teacher Kris';
   const htmlBody = `
     <div style="margin:0;padding:24px;background:#f4f7f9;font-family:Arial,Helvetica,sans-serif;color:#142131">
       <div style="max-width:740px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #e2e8f0">
         <div style="background:linear-gradient(135deg,#18283b 0%,#1d5b79 58%,#1f7a5c 100%);padding:24px 28px;color:#ffffff">
           <div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;opacity:0.85">Teacher Kris English • CRM Automático</div>
-          <h2 style="margin:6px 0 4px;font-size:21px">Reporte de Seguimiento — Clientes sin Comprar</h2>
-          <div style="font-size:13px;opacity:0.9">Generado el ${escapeHtml_(nowStr)} • ${sentToday.length} correos de seguimiento enviados hoy • ${pendingLeads.length} leads activos pendientes</div>
+          <h2 style="margin:6px 0 4px;font-size:21px">Reporte de Seguimiento — Clientes y Estudiantes</h2>
+          <div style="font-size:13px;opacity:0.9">Generado el ${escapeHtml_(nowStr)} • ${sentToday.length} seguimientos enviados • ${pendingLeads.length} leads pendientes • ${hwList.length} tareas pendientes</div>
         </div>
         <div style="padding:24px">
           <h3 style="margin:0 0 10px;font-size:15px;color:#14532d">1. Seguimientos Automáticos Enviados Hoy (${sentToday.length})</h3>
@@ -538,6 +698,19 @@ function sendTeacherFollowUpDigest_(ss, sentToday, pendingLeads, nowStr) {
               </tr>
             </thead>
             <tbody>${buildRowsHtml(pendingLeads, false)}</tbody>
+          </table>
+
+          <h3 style="margin:0 0 10px;font-size:15px;color:#0369a1">3. Tareas de Estudiantes Pendientes (${hwList.length})</h3>
+          <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:24px">
+            <thead>
+              <tr style="background:#f8fafc;text-align:left;border-bottom:2px solid #cbd5e1;font-size:12px;color:#475569">
+                <th style="padding:8px">Estudiante</th>
+                <th style="padding:8px">Correo</th>
+                <th style="padding:8px">Tarea</th>
+                <th style="padding:8px">Días</th>
+              </tr>
+            </thead>
+            <tbody>${hwRowsHtml}</tbody>
           </table>
 
           <div style="text-align:center;margin-top:16px">
@@ -615,6 +788,110 @@ function ensureSheetSchema_(ss) {
     ]);
     logSheet.getRange(1, 1, 1, 10).setFontWeight('bold');
   }
+  let stuSheet = ss.getSheetByName('Student_Users');
+  if (!stuSheet) {
+    stuSheet = ss.insertSheet('Student_Users');
+    stuSheet.appendRow(['Timestamp', 'Username', 'Password', 'Full_Name', 'Level_Program', 'Student_Email', 'Created_By']);
+    stuSheet.getRange(1, 1, 1, 7).setFontWeight('bold');
+  }
+  let hwSheet = ss.getSheetByName('Student_Homeworks');
+  if (!hwSheet) {
+    hwSheet = ss.insertSheet('Student_Homeworks');
+    hwSheet.appendRow([
+      'Timestamp', 'Homework_ID', 'Student_Username', 'Student_Name', 'Student_Email',
+      'Skill', 'Level', 'Title', 'Instructions', 'Docs_URL', 'File_Name',
+      'Interactive_JSON', 'Study_JSON', 'Status', 'Student_Score', 'Student_Picks_JSON',
+      'Assigned_By', 'Last_FollowUp_Date', 'FollowUp_Count'
+    ]);
+    hwSheet.getRange(1, 1, 1, 19).setFontWeight('bold');
+  }
+}
+
+function sendStudentWelcomeEmail_(toEmail, studentName, username, pass, level) {
+  const htmlBody = `
+    <div style="margin:0;padding:24px;background:#f4f7f9;font-family:Arial,Helvetica,sans-serif;color:#142131">
+      <div style="max-width:580px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0">
+        <div style="background:linear-gradient(135deg,#18283b 0%,#1d5b79 55%,#1f7a5c 100%);padding:22px 26px;color:#ffffff">
+          <div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:0.85">Teacher Kris English • Portal Estudiantil</div>
+          <h2 style="margin:6px 0 0;font-size:20px">¡Bienvenido(a), ${escapeHtml_(studentName)}!</h2>
+        </div>
+        <div style="padding:24px;font-size:14px;line-height:1.6;color:#334155">
+          <p>Tu cuenta de estudiante en <strong>Teacher Kris English</strong> ya está activa (${escapeHtml_(level)}). Inicia sesión en el botón <strong>Admin / Portal</strong> de la web para ver y completar tus tareas:</p>
+          <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:14px 18px;margin:16px 0">
+            <div><strong>Usuario:</strong> ${escapeHtml_(username)}</div>
+            <div><strong>Contraseña:</strong> ${escapeHtml_(pass)}</div>
+          </div>
+          <div style="text-align:center;margin-top:18px">
+            <a href="${SITE_URL}" style="display:inline-block;background:#1f7a5c;color:#ffffff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:10px">Entrar a Mis Tareas →</a>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  MailApp.sendEmail({
+    to: toEmail,
+    subject: 'Tu Acceso al Portal de Tareas — Teacher Kris English',
+    htmlBody: htmlBody,
+    name: 'Teacher Kris English'
+  });
+}
+
+function sendHomeworkNotificationEmails_(ss, info, mode, timestamp) {
+  const recipients = getRecipientList_(TEACHER_EMAIL, OWNER_COPY_EMAIL);
+  const studentEmail = String(info.studentEmail || '').trim();
+  const studentName = String(info.studentName || info.studentUsername || 'Estudiante');
+  const title = String(info.title || 'Tarea de Inglés');
+  const skill = String(info.skill || 'English');
+  const score = String(info.studentScore || '');
+
+  const isCompleted = mode === 'completed';
+  const isReminder = mode === 'reminder';
+  const badgeText = isCompleted ? 'Tarea Completada ✓' : (isReminder ? 'Recordatorio de Tarea Pendiente' : 'Nueva Tarea Asignada');
+  const headline = isCompleted
+    ? (studentName + ' completó: ' + title)
+    : (isReminder ? ('Recordatorio: tienes una tarea pendiente — ' + title) : ('Nueva tarea asignada: ' + title));
+
+  const htmlBody = `
+    <div style="margin:0;padding:24px;background:#f4f7f9;font-family:Arial,Helvetica,sans-serif;color:#142131">
+      <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0">
+        <div style="background:linear-gradient(135deg,#18283b 0%,#1d5b79 58%,#1f7a5c 100%);padding:22px 26px;color:#ffffff">
+          <div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:0.85">Teacher Kris English • ${badgeText}</div>
+          <h2 style="margin:6px 0 0;font-size:20px">${escapeHtml_(headline)}</h2>
+        </div>
+        <div style="padding:24px;font-size:14px;line-height:1.65;color:#334155">
+          <ul style="margin:0 0 18px;padding-left:18px">
+            <li><strong>Estudiante:</strong> ${escapeHtml_(studentName)}</li>
+            <li><strong>Habilidad / Nivel:</strong> ${escapeHtml_(skill)}${info.level ? ' (' + escapeHtml_(info.level) + ')' : ''}</li>
+            <li><strong>Tarea:</strong> ${escapeHtml_(title)}</li>
+            ${score ? '<li><strong>Resultado / Estado:</strong> ' + escapeHtml_(score) + '</li>' : ''}
+            <li><strong>Fecha:</strong> ${escapeHtml_(timestamp)}</li>
+          </ul>
+          <div style="text-align:center">
+            <a href="${SITE_URL}" style="display:inline-block;background:#1f7a5c;color:#ffffff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:10px;margin:4px">Abrir Portal de Tareas →</a>
+            <a href="${ss.getUrl()}" style="display:inline-block;background:#0284c7;color:#ffffff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:10px;margin:4px">📊 Ver Base de Datos</a>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  // 1. Send to student if email exists
+  if (studentEmail && studentEmail.indexOf('@') > -1) {
+    MailApp.sendEmail({
+      to: studentEmail,
+      subject: '[' + badgeText + '] ' + title + ' — Teacher Kris English',
+      htmlBody: htmlBody,
+      name: 'Teacher Kris English'
+    });
+  }
+
+  // 2. Always notify Teacher Kris + Owner copy
+  MailApp.sendEmail({
+    to: recipients[0],
+    cc: recipients.slice(1).join(','),
+    subject: '[' + badgeText + '] ' + studentName + ' — ' + title + (score ? ' (' + score + ')' : ''),
+    htmlBody: htmlBody,
+    replyTo: studentEmail || TEACHER_EMAIL,
+    name: 'Teacher Kris CRM'
+  });
 }
 
 function logFollowUpToSheet_(ss, timestamp, recordId, studentName, clientEmail, whatsapp, cefrLabel, stage, mode, teacherNotified) {
