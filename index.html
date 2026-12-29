@@ -1547,18 +1547,331 @@
 
     /* Adult / Corporate Serious Hub */
     .adult-hero-banner {
-      background: linear-gradient(135deg, #0b1320 0%, #162436 55%, #1e3a5f 100%);
+      background: linear-gradient(135deg, #09111e 0%, #122034 55%, #19314e 100%);
       color: #f8fafc;
-      border-radius: 22px;
-      padding: 28px 30px;
+      border-radius: 20px;
+      padding: 34px 36px;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      box-shadow: 0 22px 48px rgba(10, 18, 32, 0.22);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .adult-hero-banner::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .exec-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
       border: 1px solid rgba(252, 211, 77, 0.35);
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .exec-kpi-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 18px 0 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .exec-kpi-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .exec-kpi-item strong {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .exec-kpi-item span {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .exec-scorecard {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 20px 22px;
+      backdrop-filter: blur(8px);
+      position: relative;
+      z-index: 1;
+    }
+    .exec-scorecard-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .exec-scorecard-head span {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fcd34d;
+    }
+    .exec-scorecard-head small {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: rgba(27, 147, 109, 0.25);
+      border: 1px solid rgba(159, 224, 200, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .exec-benchmark-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .exec-benchmark-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(11, 19, 32, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 13px;
+    }
+    .exec-benchmark-row strong {
+      font-size: 0.84rem;
+      color: #f8fafc;
+      display: block;
+    }
+    .exec-benchmark-row span {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+    .exec-level-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(252, 211, 77, 0.32);
+      white-space: nowrap;
+    }
+    .exec-industries-strip {
+      background: #ffffff;
+      border: 1px solid #d8e1eb;
+      border-radius: 14px;
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 12px;
       margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .exec-industries-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #475569;
+    }
+    .exec-industry-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .exec-industry-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1e293b;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .exec-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .exec-section-head h3 {
+      font-size: 1.32rem;
+      color: #0f172a;
+    }
+    .exec-section-head p {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-top: 3px;
+    }
+    .exec-programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+    .exec-program-card {
+      background: #ffffff;
+      border: 1px solid #d5dfe9;
+      border-top: 4px solid #0f172a;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .exec-program-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
+    }
+    .exec-program-card.featured {
+      border-top-color: #d97706;
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%);
+    }
+    .exec-program-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0f3d5e;
+      background: #e8f1f8;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .exec-program-card.featured .exec-program-tag {
+      color: #92400e;
+      background: #fef3c7;
+    }
+    .exec-program-card h4 {
+      font-size: 1.12rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .exec-program-card p {
+      font-size: 0.87rem;
+      color: #475569;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .exec-program-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .exec-program-list li {
+      font-size: 0.82rem;
+      color: #1e293b;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+    .exec-program-list li::before {
+      content: '✓';
+      color: #1b936d;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .exec-cefr-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    .exec-cefr-card {
+      background: #ffffff;
+      border: 1px solid #d5dfe9;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    .exec-cefr-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #0f172a;
+      padding: 4px 10px;
+      border-radius: 7px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .exec-cefr-card.b2 .exec-cefr-badge { background: #0f3d5e; }
+    .exec-cefr-card.c1 .exec-cefr-badge { background: #b45309; }
+    .exec-cefr-card h4 {
+      font-size: 0.98rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .exec-cefr-card p {
+      font-size: 0.81rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .exec-process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .exec-process-step {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .exec-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #b45309;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .exec-process-step h4 {
+      font-size: 1rem;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+    .exec-process-step p {
+      font-size: 0.83rem;
+      color: #475569;
+      line-height: 1.5;
     }
     .adult-panel {
       background: #ffffff;
@@ -1568,6 +1881,303 @@
       padding: 24px;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
       margin-bottom: 24px;
+    }
+    .adult-drill-tab.active {
+      background: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+    }
+    .exec-cta-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 18px;
+      padding: 24px 28px;
+      border: 1px solid rgba(252, 211, 77, 0.3);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .exec-cta-banner h3 {
+      color: #ffffff;
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+    .exec-cta-banner p {
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      max-width: 62ch;
+    }
+    @media (max-width: 960px) {
+      .adult-hero-banner { grid-template-columns: 1fr; padding: 24px 20px; }
+      .exec-programs-grid, .exec-process-grid { grid-template-columns: 1fr; }
+      .exec-cefr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .exec-cefr-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       GEMINI-STYLE AI ENGLISH & HOMEWORK TUTOR (#view-aitutor)
+       ============================================================ */
+    .ai-tutor-shell {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+      min-height: 640px;
+    }
+    .ai-tutor-sidebar {
+      background: linear-gradient(180deg, #0b1320 0%, #162436 100%);
+      color: #f8fafc;
+      border-radius: 22px;
+      padding: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .ai-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(16, 185, 129, 0.22));
+      border: 1px solid rgba(165, 180, 252, 0.35);
+      color: #e0e7ff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      width: fit-content;
+    }
+    .ai-mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ai-mode-btn {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      padding: 10px 13px;
+      border-radius: 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ai-mode-btn small {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+    .ai-mode-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateX(2px);
+    }
+    .ai-mode-btn.active {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.28), rgba(16, 185, 129, 0.24));
+      border-color: #60a5fa;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+    }
+    .ai-mode-btn.active small { color: #cbd5e1; }
+    .ai-sidebar-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ai-sidebar-box label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+    }
+    .ai-sidebar-select {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      width: 100%;
+    }
+    .ai-chat-main {
+      background: #ffffff;
+      border: 1px solid #d5dfe9;
+      border-radius: 22px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 640px;
+    }
+    .ai-chat-topbar {
+      padding: 16px 22px;
+      border-bottom: 1px solid #e2e8f0;
+      background: linear-gradient(90deg, #f8fafc 0%, #eef6ff 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ai-sparkle-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 55%, #10b981 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+      flex-shrink: 0;
+    }
+    .ai-chat-stream {
+      flex: 1;
+      padding: 20px 22px;
+      overflow-y: auto;
+      max-height: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: radial-gradient(circle at 90% 10%, rgba(224, 242, 254, 0.45) 0%, transparent 45%), #fbfdff;
+    }
+    .ai-msg {
+      display: flex;
+      flex-direction: column;
+      max-width: 86%;
+      gap: 6px;
+    }
+    .ai-msg.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+    .ai-msg.assistant {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+    .ai-msg-bubble {
+      padding: 13px 16px;
+      border-radius: 18px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .ai-msg.user .ai-msg-bubble {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      color: #ffffff;
+      border-bottom-right-radius: 5px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+    }
+    .ai-msg.assistant .ai-msg-bubble {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #dbe4ef;
+      border-bottom-left-radius: 5px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .ai-msg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ai-mini-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .ai-mini-btn:hover { background: #e2e8f0; }
+    .ai-prompt-chips {
+      padding: 10px 20px;
+      border-top: 1px solid #eef2f6;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .ai-chip {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .ai-chip:hover {
+      border-color: #3b82f6;
+      color: #1d4ed8;
+      background: #eff6ff;
+    }
+    .ai-composer {
+      padding: 14px 18px;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ai-composer-input {
+      flex: 1;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .ai-composer-input:focus { border-color: #2563eb; }
+    .ai-mic-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ai-mic-btn.listening {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+    .ai-hw-pill {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      line-height: 1.4;
+    }
+    @media (max-width: 920px) {
+      .ai-tutor-shell { grid-template-columns: 1fr; }
+      .ai-chat-stream { max-height: 360px; }
     }
   </style>
 </head>
@@ -1597,6 +2207,7 @@
         <li><button type="button" class="nav-btn" data-go-view="section2" data-i18n="navS2">2. Agenda &amp; Booking</button></li>
         <li><button type="button" class="nav-btn" data-go-view="section3" data-i18n="navS3">3. Learn More</button></li>
         <li><button type="button" class="nav-btn" data-go-view="section4" data-i18n="navS4">4. Practice Hub</button></li>
+        <li><button type="button" class="nav-btn" data-go-view="aitutor" data-i18n="navAiTutor">✨ AI Tutor</button></li>
       </ul>
 
       <div class="nav-actions">
@@ -1680,6 +2291,7 @@
               <button type="button" class="btn-amber" data-go-view="section1" data-i18n="ctaTest">Take Free Level Test →</button>
               <button type="button" class="btn-emerald" data-go-view="section2" data-i18n="ctaBook">Open Class Agenda</button>
               <button type="button" class="btn-ocean" data-go-view="section3" data-i18n="ctaCv">View Professional CV</button>
+              <button type="button" class="btn-outline" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;padding:10px 16px;font-size:0.86rem" data-go-view="aitutor" data-i18n="ctaAiTutor">✨ Gemini AI Tutor &amp; Tasks</button>
             </div>
           </div>
         </div>
@@ -2458,14 +3070,180 @@
         </div>
 
         <div class="adult-hero-banner">
-          <div style="max-width:660px">
-            <span style="display:inline-block;background:rgba(252,211,77,0.16);color:#fcd34d;border:1px solid rgba(252,211,77,0.4);padding:4px 12px;border-radius:999px;font-size:0.76rem;font-weight:800;letter-spacing:0.06em;margin-bottom:8px" data-i18n="adultHeroTag">💼 TEACHER KRIS • EXECUTIVE, ADULT &amp; CORPORATE EDITION</span>
-            <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 8px;color:#ffffff" data-i18n="adultHeroTitle">Professional, Business &amp; Academic English (A0–C1)</h2>
-            <p style="margin:0;color:#cbd5e1;font-size:0.96rem" data-i18n="adultHeroSub">Structured CEFR diagnostics, executive email &amp; meeting simulations, and personalized 1-on-1 or corporate training.</p>
+          <div>
+            <span class="exec-eyebrow" data-i18n="adultHeroTag">TEACHER KRIS • EXECUTIVE, ADULT &amp; CORPORATE EDITION</span>
+            <h2 style="font-size:clamp(1.6rem,3.1vw,2.25rem);margin:0 0 10px;color:#ffffff;line-height:1.15" data-i18n="adultHeroTitle">Executive &amp; Corporate English Training (CEFR A0–C1)</h2>
+            <p style="margin:0;color:#cbd5e1;font-size:0.97rem;max-width:58ch" data-i18n="adultHeroSub">Results-driven language coaching for executives, professionals, and corporate teams—combining live CEFR diagnostics, industry-specific simulations, and measurable HR reporting.</p>
+
+            <div class="exec-kpi-row">
+              <div class="exec-kpi-item">
+                <strong data-i18n="execKpi1Title">CEFR A0–C1</strong>
+                <span data-i18n="execKpi1Sub">Standardized Placement &amp; HR Reports</span>
+              </div>
+              <div class="exec-kpi-item">
+                <strong data-i18n="execKpi2Title">100% Live Coaching</strong>
+                <span data-i18n="execKpi2Sub">1-on-1 &amp; Corporate Cohorts</span>
+              </div>
+              <div class="exec-kpi-item">
+                <strong data-i18n="execKpi3Title">In-Company &amp; Remote</strong>
+                <span data-i18n="execKpi3Sub">Flexible Executive Scheduling</span>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <button type="button" class="btn-amber" id="adultLaunchTestBtn" data-i18n="adultLaunchTest">Start Corporate / Adult Test →</button>
+              <button type="button" class="btn-emerald" id="adultBookBtn" data-i18n="adultBookCta">Schedule Executive Session</button>
+              <button type="button" class="btn-outline" style="background:rgba(255,255,255,0.08);color:#f8fafc;border-color:rgba(255,255,255,0.28)" id="adultRequestProposalBtn" data-i18n="adultProposalCta">Request B2B Proposal</button>
+            </div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:10px">
-            <button type="button" class="btn-amber" id="adultLaunchTestBtn" data-i18n="adultLaunchTest">Start Corporate / Adult Test →</button>
-            <button type="button" class="btn-emerald" id="adultBookBtn" data-i18n="adultBookCta">Schedule Executive Session</button>
+
+          <aside class="exec-scorecard" aria-label="Corporate Competency Overview">
+            <div class="exec-scorecard-head">
+              <span data-i18n="execScorecardTitle">Corporate Readiness Framework</span>
+              <small data-i18n="execScorecardBadge">ISO / CEFR Aligned</small>
+            </div>
+            <div class="exec-benchmark-list">
+              <div class="exec-benchmark-row">
+                <div>
+                  <strong data-i18n="execBench1Title">Executive Presentations &amp; Boardrooms</strong>
+                  <span data-i18n="execBench1Sub">Strategic storytelling, Q&amp;A &amp; stakeholder alignment</span>
+                </div>
+                <span class="exec-level-tag">B2–C1</span>
+              </div>
+              <div class="exec-benchmark-row">
+                <div>
+                  <strong data-i18n="execBench2Title">Client Negotiations &amp; Global Meetings</strong>
+                  <span data-i18n="execBench2Sub">Diplomatic phrasing, contracts &amp; cross-border calls</span>
+                </div>
+                <span class="exec-level-tag">B1+–C1</span>
+              </div>
+              <div class="exec-benchmark-row">
+                <div>
+                  <strong data-i18n="execBench3Title">Operational &amp; Technical Communication</strong>
+                  <span data-i18n="execBench3Sub">Reporting, email clarity &amp; daily team standups</span>
+                </div>
+                <span class="exec-level-tag">A2–B1</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="exec-industries-strip">
+          <span class="exec-industries-label" data-i18n="execIndustriesLabel">Industry-Specific Tracks</span>
+          <div class="exec-industry-pills">
+            <span class="exec-industry-pill" data-i18n="execInd1">Finance &amp; Banking</span>
+            <span class="exec-industry-pill" data-i18n="execInd2">Logistics &amp; Maritime</span>
+            <span class="exec-industry-pill" data-i18n="execInd3">Technology &amp; SaaS</span>
+            <span class="exec-industry-pill" data-i18n="execInd4">Legal &amp; Compliance</span>
+            <span class="exec-industry-pill" data-i18n="execInd5">Hospitality &amp; Aviation</span>
+            <span class="exec-industry-pill" data-i18n="execInd6">Multinational Teams</span>
+          </div>
+        </div>
+
+        <div class="exec-section-head">
+          <div>
+            <h3 data-i18n="execProgramsTitle">Corporate &amp; Executive Training Solutions</h3>
+            <p data-i18n="execProgramsSub">Tailored programs designed for individual career acceleration and enterprise workforce upskilling.</p>
+          </div>
+        </div>
+
+        <div class="exec-programs-grid">
+          <article class="exec-program-card">
+            <div>
+              <span class="exec-program-tag" data-i18n="execProg1Tag">Individual Track</span>
+              <h4 data-i18n="execProg1Title">1-on-1 Executive Coaching</h4>
+              <p data-i18n="execProg1Desc">Personalized coaching for directors, managers, and professionals preparing for international roles, interviews, or high-stakes presentations.</p>
+              <ul class="exec-program-list">
+                <li data-i18n="execProg1Li1">Custom syllabus aligned to your role &amp; KPIs</li>
+                <li data-i18n="execProg1Li2">Boardroom, pitch &amp; interview role-play</li>
+                <li data-i18n="execProg1Li3">Flexible calendar with direct booking</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-outline" style="width:100%" data-go-view="section2" data-i18n="execProg1Cta">Book 1-on-1 Assessment →</button>
+          </article>
+
+          <article class="exec-program-card featured">
+            <div>
+              <span class="exec-program-tag" data-i18n="execProg2Tag">Enterprise Solution</span>
+              <h4 data-i18n="execProg2Title">Corporate Team Cohorts</h4>
+              <p data-i18n="execProg2Desc">Structured In-Company or virtual group training organized by CEFR level, with automated HR attendance and progress reporting.</p>
+              <ul class="exec-program-list">
+                <li data-i18n="execProg2Li1">Team-wide CEFR placement diagnostics</li>
+                <li data-i18n="execProg2Li2">Monthly HR attendance &amp; milestone reports</li>
+                <li data-i18n="execProg2Li3">Department-focused business modules</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-amber" style="width:100%" id="adultProgramCorpBtn" data-i18n="execProg2Cta">Request Corporate Plan →</button>
+          </article>
+
+          <article class="exec-program-card">
+            <div>
+              <span class="exec-program-tag" data-i18n="execProg3Tag">Specialized Advisory</span>
+              <h4 data-i18n="execProg3Title">Academic, Technical &amp; Visa Prep</h4>
+              <p data-i18n="execProg3Desc">Targeted English mastery for university scholars, specialized industries, and professionals preparing for U.S. consular interviews or relocation.</p>
+              <ul class="exec-program-list">
+                <li data-i18n="execProg3Li1">Technical, legal &amp; financial terminology</li>
+                <li data-i18n="execProg3Li2">U.S. Visa DS-160 &amp; consular interview prep</li>
+                <li data-i18n="execProg3Li3">Certified translation &amp; interpreter guidance</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-outline" style="width:100%" data-go-view="section3" data-i18n="execProg3Cta">View Credentials &amp; CV →</button>
+          </article>
+        </div>
+
+        <div class="exec-section-head">
+          <div>
+            <h3 data-i18n="execCefrTitle">CEFR Corporate Competency Benchmarks</h3>
+            <p data-i18n="execCefrSub">Clear workplace performance standards so HR leaders and professionals know exactly what each level unlocks.</p>
+          </div>
+          <button type="button" class="btn-ocean" style="padding:8px 15px;font-size:0.83rem" id="adultCefrTestBtn" data-i18n="execCefrBtn">Evaluate My CEFR Level →</button>
+        </div>
+
+        <div class="exec-cefr-grid">
+          <div class="exec-cefr-card">
+            <span class="exec-cefr-badge">A2 • Operational</span>
+            <h4 data-i18n="execCefrA2Title">Routine Workplace Tasks</h4>
+            <p data-i18n="execCefrA2Desc">Handles scheduling, simple status emails, basic client greetings, and straightforward operational instructions.</p>
+          </div>
+          <div class="exec-cefr-card">
+            <span class="exec-cefr-badge">B1 • Professional</span>
+            <h4 data-i18n="execCefrB1Title">Independent Participation</h4>
+            <p data-i18n="execCefrB1Desc">Contributes to team meetings, writes clear project updates, and manages standard client inquiries with confidence.</p>
+          </div>
+          <div class="exec-cefr-card b2">
+            <span class="exec-cefr-badge">B2 • Management</span>
+            <h4 data-i18n="execCefrB2Title">Negotiation &amp; Presentations</h4>
+            <p data-i18n="execCefrB2Desc">Leads cross-functional calls, defends proposals, negotiates timelines, and delivers structured business presentations.</p>
+          </div>
+          <div class="exec-cefr-card c1">
+            <span class="exec-cefr-badge">C1 • Executive</span>
+            <h4 data-i18n="execCefrC1Title">Strategic Leadership</h4>
+            <p data-i18n="execCefrC1Desc">Commands nuanced diplomacy, boardroom persuasion, complex contract review, and fluent international leadership.</p>
+          </div>
+        </div>
+
+        <div class="exec-section-head">
+          <div>
+            <h3 data-i18n="execProcessTitle">How Corporate &amp; Executive Onboarding Works</h3>
+            <p data-i18n="execProcessSub">A structured 3-step methodology inspired by leading global corporate language academies.</p>
+          </div>
+        </div>
+
+        <div class="exec-process-grid">
+          <div class="exec-process-step">
+            <span class="exec-step-num" data-i18n="execStep1Num">Step 01 • Audit</span>
+            <h4 data-i18n="execStep1Title">CEFR Diagnostic &amp; Needs Analysis</h4>
+            <p data-i18n="execStep1Desc">Every participant completes our English-only CEFR placement test and a brief role-based communication audit.</p>
+          </div>
+          <div class="exec-process-step">
+            <span class="exec-step-num" data-i18n="execStep2Num">Step 02 • Roadmap</span>
+            <h4 data-i18n="execStep2Title">Custom Curriculum &amp; Live Schedule</h4>
+            <p data-i18n="execStep2Desc">We assign industry-relevant modules and lock in recurring 1-on-1 or team sessions on our live calendar.</p>
+          </div>
+          <div class="exec-process-step">
+            <span class="exec-step-num" data-i18n="execStep3Num">Step 03 • ROI</span>
+            <h4 data-i18n="execStep3Title">Measurable Progress &amp; HR Reports</h4>
+            <p data-i18n="execStep3Desc">Automated email summaries, attendance tracking, and milestone re-evaluations demonstrate clear return on training.</p>
           </div>
         </div>
 
@@ -2476,15 +3254,129 @@
               <h3 style="font-size:1.28rem;margin:2px 0 0;color:#0f172a" id="adultLabTitle">Business Emails &amp; Client Communication</h3>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px">
-              <button type="button" class="btn-outline" style="padding:7px 12px;font-size:0.8rem" data-adult-drill="business_emails">📧 Business Emails</button>
-              <button type="button" class="btn-outline" style="padding:7px 12px;font-size:0.8rem" data-adult-drill="meetings">🤝 Meetings &amp; Negotiations</button>
-              <button type="button" class="btn-outline" style="padding:7px 12px;font-size:0.8rem" data-adult-drill="exec_listening">🎧 Executive Listening</button>
-              <button type="button" class="btn-ocean" style="padding:7px 12px;font-size:0.8rem" id="adultNewDrillBtn">🔀 New Questions</button>
+              <button type="button" class="btn-outline adult-drill-tab active" style="padding:7px 12px;font-size:0.8rem" data-adult-drill="business_emails">Business Emails</button>
+              <button type="button" class="btn-outline adult-drill-tab" style="padding:7px 12px;font-size:0.8rem" data-adult-drill="meetings">Meetings &amp; Negotiations</button>
+              <button type="button" class="btn-outline adult-drill-tab" style="padding:7px 12px;font-size:0.8rem" data-adult-drill="exec_listening">Executive Listening</button>
+              <button type="button" class="btn-outline adult-drill-tab" style="padding:7px 12px;font-size:0.8rem" data-adult-drill="exec_vocab">Executive Vocabulary</button>
+              <button type="button" class="btn-ocean" style="padding:7px 12px;font-size:0.8rem" id="adultNewDrillBtn">New Questions</button>
               <button type="button" class="btn-emerald" style="padding:7px 12px;font-size:0.8rem" id="adultCheckDrillBtn">Evaluate ✓</button>
             </div>
           </div>
           <div id="adultDrillWrap"></div>
           <div id="adultDrillScore" style="display:none;margin-top:14px;padding:13px 16px;border-radius:10px;background:#f1f5f9;border:1px solid #94a3b8;font-weight:700;color:#0f172a"></div>
+        </div>
+
+        <div class="exec-cta-banner">
+          <div>
+            <h3 data-i18n="execCtaBannerTitle">Ready to Elevate Your Team’s Global Communication?</h3>
+            <p data-i18n="execCtaBannerDesc">Connect directly with Teacher Kris for a custom corporate training proposal, HR diagnostic package, or executive 1-on-1 roadmap.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button type="button" class="btn-amber" id="adultBottomCorpChatBtn" data-i18n="execCtaBannerBtn1">Chat with Corporate Advisor</button>
+            <button type="button" class="btn-emerald" data-go-view="section2" data-i18n="execCtaBannerBtn2">Open Executive Calendar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           AI ENGLISH & HOMEWORK TUTOR (GEMINI-STYLE CONVERSATIONAL AGENT)
+           ============================================================ -->
+      <section class="view-panel" id="view-aitutor">
+        <div class="section-nav-bar">
+          <button type="button" class="btn-outline" style="padding:8px 15px;font-size:0.86rem;background:#ffffff" data-go-view="home" data-i18n="backHome">← Back to Home</button>
+          <div class="pill-switcher">
+            <button type="button" class="switch-pill active" data-go-view="aitutor" data-i18n="navAiTutor">✨ AI Tutor</button>
+            <button type="button" class="switch-pill" data-go-view="adult" data-i18n="navAdult">💼 Adults &amp; Corporate</button>
+            <button type="button" class="switch-pill" data-go-view="section1" data-i18n="navS1">1. Level Test</button>
+            <button type="button" class="switch-pill" data-go-view="section4" data-i18n="navS4">4. Practice Hub</button>
+          </div>
+        </div>
+
+        <div class="ai-tutor-shell">
+          <aside class="ai-tutor-sidebar">
+            <span class="ai-brand-pill">✨ KRIS AI • GEMINI TUTOR</span>
+            <div>
+              <h3 style="color:#ffffff;font-size:1.15rem;margin-bottom:4px" data-i18n="aiSidebarTitle">Interactive English &amp; Homework Agent</h3>
+              <p style="color:#94a3b8;font-size:0.81rem;line-height:1.45" data-i18n="aiSidebarSub">Practice real conversations, get instant grammar corrections, and solve your English homework step by step.</p>
+            </div>
+
+            <div class="ai-mode-list" id="aiModeList">
+              <button type="button" class="ai-mode-btn active" data-ai-mode="conversation">
+                <span data-i18n="aiMode1">💬 Conversation &amp; Roleplay</span>
+                <small data-i18n="aiMode1Sub">Meetings, interviews, travel &amp; daily chat</small>
+              </button>
+              <button type="button" class="ai-mode-btn" data-ai-mode="correction">
+                <span data-i18n="aiMode2">📝 Grammar &amp; Writing Coach</span>
+                <small data-i18n="aiMode2Sub">Write in English &amp; get instant corrections</small>
+              </button>
+              <button type="button" class="ai-mode-btn" data-ai-mode="homework">
+                <span data-i18n="aiMode3">📚 Homework &amp; Tasks Assistant</span>
+                <small data-i18n="aiMode3Sub">Step-by-step help with your assignments</small>
+              </button>
+              <button type="button" class="ai-mode-btn" data-ai-mode="speaking">
+                <span data-i18n="aiMode4">🎤 Listening &amp; Speaking Drill</span>
+                <small data-i18n="aiMode4Sub">Speak with mic &amp; listen at 1× or 0.75×</small>
+              </button>
+            </div>
+
+            <div class="ai-sidebar-box">
+              <label for="aiLevelSelect" data-i18n="aiLblLevel">Target CEFR Level</label>
+              <select id="aiLevelSelect" class="ai-sidebar-select">
+                <option value="A1-A2">A1–A2 (Beginner / Elementary)</option>
+                <option value="B1-B2" selected>B1–B2 (Intermediate / Professional)</option>
+                <option value="C1">C1 (Executive / Advanced)</option>
+              </select>
+
+              <label for="aiExplainLangSelect" style="margin-top:4px" data-i18n="aiLblLang">Feedback Language</label>
+              <select id="aiExplainLangSelect" class="ai-sidebar-select">
+                <option value="bilingual" selected>Bilingual (English + Español)</option>
+                <option value="en">English Only (Immersion)</option>
+              </select>
+            </div>
+
+            <div class="ai-hw-pill" id="aiHomeworkSummaryPill">
+              📚 Tareas activas: listo para ayudarte con tareas de gramática, lectura, correos o vocabulario.
+            </div>
+
+            <div class="ai-sidebar-box">
+              <label for="aiGeminiKeyInput">Gemini API Key (Opcional)</label>
+              <input id="aiGeminiKeyInput" type="password" class="ai-sidebar-select" placeholder="AIza... (opcional)" autocomplete="off" />
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn-emerald" style="padding:6px 10px;font-size:0.74rem;flex:1" id="aiSaveKeyBtn">Guardar Key</button>
+                <button type="button" class="btn-outline" style="padding:6px 10px;font-size:0.74rem;color:#cbd5e1;border-color:rgba(255,255,255,0.25)" id="aiClearChatBtn">Limpiar</button>
+              </div>
+              <small id="aiEngineStatus" style="font-size:0.71rem;color:#94a3b8">Motor: Tutor IA Integrado (Listo sin clave)</small>
+            </div>
+          </aside>
+
+          <div class="ai-chat-main">
+            <div class="ai-chat-topbar">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div class="ai-sparkle-avatar">✨</div>
+                <div>
+                  <h3 style="font-size:1.08rem;color:#0f172a;margin:0" id="aiTopTitle">Kris AI • Conversational English &amp; Homework Tutor</h3>
+                  <span style="font-size:0.78rem;color:#64748b;font-weight:600" id="aiTopSub">Ask in English or Spanish • Click 🔊 on any reply to practice pronunciation</span>
+                </div>
+              </div>
+              <span class="exec-industry-pill" id="aiActiveModeBadge">💬 Conversation &amp; Roleplay</span>
+            </div>
+
+            <div class="ai-chat-stream" id="aiChatStream"></div>
+
+            <div class="ai-prompt-chips" id="aiPromptChips">
+              <button type="button" class="ai-chip" data-ai-prompt="Hi! Let's practice a job interview in English.">💼 Job Interview Roleplay</button>
+              <button type="button" class="ai-chip" data-ai-prompt="Correct this sentence: Yesterday I go to the office and I have many meeting.">📝 Correct my sentence</button>
+              <button type="button" class="ai-chip" data-ai-prompt="Help me with my English homework and give me a practice task.">📚 Homework &amp; Tasks Help</button>
+              <button type="button" class="ai-chip" data-ai-prompt="Explain Present Perfect vs Past Simple with business examples.">💡 Explain Grammar</button>
+              <button type="button" class="ai-chip" data-ai-prompt="Give me 5 executive vocabulary words with examples.">📊 Executive Vocabulary</button>
+            </div>
+
+            <form class="ai-composer" id="aiComposerForm">
+              <button type="button" class="ai-mic-btn" id="aiMicBtn" title="Hablar por micrófono">🎙️</button>
+              <input id="aiComposerInput" type="text" class="ai-composer-input" placeholder="Escribe en inglés o español (ej. 'Ayúdame con mi tarea' o 'Let's practice')..." autocomplete="off" />
+              <button type="submit" class="btn-emerald" style="padding:11px 18px" id="aiSendBtn">Enviar ➤</button>
+            </form>
+          </div>
         </div>
       </section>
 
@@ -3088,6 +3980,20 @@
           adultCardCta: 'Enter Adult & Corporate →',
           navKids: '🎨 Kids World',
           navAdult: '💼 Adults & Corporate',
+          navAiTutor: '✨ AI Tutor',
+          ctaAiTutor: '✨ Gemini AI Tutor & Tasks',
+          aiSidebarTitle: 'Interactive English & Homework Agent',
+          aiSidebarSub: 'Practice real conversations, get instant grammar corrections, and solve your English homework step by step.',
+          aiMode1: '💬 Conversation & Roleplay',
+          aiMode1Sub: 'Meetings, interviews, travel & daily chat',
+          aiMode2: '📝 Grammar & Writing Coach',
+          aiMode2Sub: 'Write in English & get instant corrections',
+          aiMode3: '📚 Homework & Tasks Assistant',
+          aiMode3Sub: 'Step-by-step help with your assignments',
+          aiMode4: '🎤 Listening & Speaking Drill',
+          aiMode4Sub: 'Speak with mic & listen at 1× or 0.75×',
+          aiLblLevel: 'Target CEFR Level',
+          aiLblLang: 'Feedback Language',
           kidsHeroTag: '🌈 TEACHER KRIS • KIDS EDITION (AGES 6–12)',
           kidsHeroTitle: 'Play, Listen & Learn English with Fun Colors!',
           kidsHeroSub: 'Interactive games, friendly audio (Normal & 0.7× Turtle Speed), and fun Kids diagnostic tests!',
@@ -3103,11 +4009,82 @@
           kidsTestBtn: '🚀 Start New Kids Test',
           kidsLblName: "Child's Name *",
           kidsLblEmail: "Parent's Email (for report) *",
-          adultHeroTag: '💼 TEACHER KRIS • EXECUTIVE, ADULT & CORPORATE EDITION',
-          adultHeroTitle: 'Professional, Business & Academic English (A0–C1)',
-          adultHeroSub: 'Structured CEFR diagnostics, executive email & meeting simulations, and personalized 1-on-1 or corporate training.',
+          adultHeroTag: 'TEACHER KRIS • EXECUTIVE, ADULT & CORPORATE EDITION',
+          adultHeroTitle: 'Executive & Corporate English Training (CEFR A0–C1)',
+          adultHeroSub: 'Results-driven language coaching for executives, professionals, and corporate teams—combining live CEFR diagnostics, industry-specific simulations, and measurable HR reporting.',
           adultLaunchTest: 'Start Corporate / Adult Test →',
           adultBookCta: 'Schedule Executive Session',
+          adultProposalCta: 'Request B2B Proposal',
+          execKpi1Title: 'CEFR A0–C1',
+          execKpi1Sub: 'Standardized Placement & HR Reports',
+          execKpi2Title: '100% Live Coaching',
+          execKpi2Sub: '1-on-1 & Corporate Cohorts',
+          execKpi3Title: 'In-Company & Remote',
+          execKpi3Sub: 'Flexible Executive Scheduling',
+          execScorecardTitle: 'Corporate Readiness Framework',
+          execScorecardBadge: 'ISO / CEFR Aligned',
+          execBench1Title: 'Executive Presentations & Boardrooms',
+          execBench1Sub: 'Strategic storytelling, Q&A & stakeholder alignment',
+          execBench2Title: 'Client Negotiations & Global Meetings',
+          execBench2Sub: 'Diplomatic phrasing, contracts & cross-border calls',
+          execBench3Title: 'Operational & Technical Communication',
+          execBench3Sub: 'Reporting, email clarity & daily team standups',
+          execIndustriesLabel: 'Industry-Specific Tracks',
+          execInd1: 'Finance & Banking',
+          execInd2: 'Logistics & Maritime',
+          execInd3: 'Technology & SaaS',
+          execInd4: 'Legal & Compliance',
+          execInd5: 'Hospitality & Aviation',
+          execInd6: 'Multinational Teams',
+          execProgramsTitle: 'Corporate & Executive Training Solutions',
+          execProgramsSub: 'Tailored programs designed for individual career acceleration and enterprise workforce upskilling.',
+          execProg1Tag: 'Individual Track',
+          execProg1Title: '1-on-1 Executive Coaching',
+          execProg1Desc: 'Personalized coaching for directors, managers, and professionals preparing for international roles, interviews, or high-stakes presentations.',
+          execProg1Li1: 'Custom syllabus aligned to your role & KPIs',
+          execProg1Li2: 'Boardroom, pitch & interview role-play',
+          execProg1Li3: 'Flexible calendar with direct booking',
+          execProg1Cta: 'Book 1-on-1 Assessment →',
+          execProg2Tag: 'Enterprise Solution',
+          execProg2Title: 'Corporate Team Cohorts',
+          execProg2Desc: 'Structured In-Company or virtual group training organized by CEFR level, with automated HR attendance and progress reporting.',
+          execProg2Li1: 'Team-wide CEFR placement diagnostics',
+          execProg2Li2: 'Monthly HR attendance & milestone reports',
+          execProg2Li3: 'Department-focused business modules',
+          execProg2Cta: 'Request Corporate Plan →',
+          execProg3Tag: 'Specialized Advisory',
+          execProg3Title: 'Academic, Technical & Visa Prep',
+          execProg3Desc: 'Targeted English mastery for university scholars, specialized industries, and professionals preparing for U.S. consular interviews or relocation.',
+          execProg3Li1: 'Technical, legal & financial terminology',
+          execProg3Li2: 'U.S. Visa DS-160 & consular interview prep',
+          execProg3Li3: 'Certified translation & interpreter guidance',
+          execProg3Cta: 'View Credentials & CV →',
+          execCefrTitle: 'CEFR Corporate Competency Benchmarks',
+          execCefrSub: 'Clear workplace performance standards so HR leaders and professionals know exactly what each level unlocks.',
+          execCefrBtn: 'Evaluate My CEFR Level →',
+          execCefrA2Title: 'Routine Workplace Tasks',
+          execCefrA2Desc: 'Handles scheduling, simple status emails, basic client greetings, and straightforward operational instructions.',
+          execCefrB1Title: 'Independent Participation',
+          execCefrB1Desc: 'Contributes to team meetings, writes clear project updates, and manages standard client inquiries with confidence.',
+          execCefrB2Title: 'Negotiation & Presentations',
+          execCefrB2Desc: 'Leads cross-functional calls, defends proposals, negotiates timelines, and delivers structured business presentations.',
+          execCefrC1Title: 'Strategic Leadership',
+          execCefrC1Desc: 'Commands nuanced diplomacy, boardroom persuasion, complex contract review, and fluent international leadership.',
+          execProcessTitle: 'How Corporate & Executive Onboarding Works',
+          execProcessSub: 'A structured 3-step methodology inspired by leading global corporate language academies.',
+          execStep1Num: 'Step 01 • Audit',
+          execStep1Title: 'CEFR Diagnostic & Needs Analysis',
+          execStep1Desc: 'Every participant completes our English-only CEFR placement test and a brief role-based communication audit.',
+          execStep2Num: 'Step 02 • Roadmap',
+          execStep2Title: 'Custom Curriculum & Live Schedule',
+          execStep2Desc: 'We assign industry-relevant modules and lock in recurring 1-on-1 or team sessions on our live calendar.',
+          execStep3Num: 'Step 03 • ROI',
+          execStep3Title: 'Measurable Progress & HR Reports',
+          execStep3Desc: 'Automated email summaries, attendance tracking, and milestone re-evaluations demonstrate clear return on training.',
+          execCtaBannerTitle: 'Ready to Elevate Your Team’s Global Communication?',
+          execCtaBannerDesc: 'Connect directly with Teacher Kris for a custom corporate training proposal, HR diagnostic package, or executive 1-on-1 roadmap.',
+          execCtaBannerBtn1: 'Chat with Corporate Advisor',
+          execCtaBannerBtn2: 'Open Executive Calendar',
           advisor: {
             home: 'Welcome! Start with our free 3-minute English Level Test and receive a detailed report in your inbox.',
             section1: 'Tip from Teacher Kris: Take your time on each English question—you can replay the audio as many times as you like!',
@@ -3115,7 +4092,8 @@
             section3: 'Here is Teacher Kris’s full background and age-adapted programs. Questions? Use our live WhatsApp AI chat anytime!',
             section4: 'Explore all 6 core English skills! Try our brand-new Listening Practice or take the Level Test first.',
             kids: 'Welcome to Kids World! Play the colorful English games, earn stars, and try the Didactic Kids Level Test!',
-            adult: 'Welcome to the Adult & Corporate Edition. Practice executive English or launch your official CEFR evaluation.'
+            adult: 'Welcome to the Adult & Corporate Edition. Practice executive English or launch your official CEFR evaluation.',
+            aitutor: 'Talk with Kris AI (Gemini-style Tutor) in English or Spanish, practice pronunciation, and get step-by-step help with your homework!'
           },
           advisorCta: {
             home: { text: 'Start Level Test →', view: 'section1' },
@@ -3124,7 +4102,8 @@
             section3: { text: 'Book a Class →', view: 'section2' },
             section4: { text: 'Book Tutoring →', view: 'section2' },
             kids: { text: 'Book Kids Class →', view: 'section2' },
-            adult: { text: 'Book Executive Class →', view: 'section2' }
+            adult: { text: 'Book Executive Class →', view: 'section2' },
+            aitutor: { text: 'Book Live Class →', view: 'section2' }
           }
         },
         es: {
@@ -3235,6 +4214,20 @@
           adultCardCta: 'Entrar a Adultos y Empresas →',
           navKids: '🎨 Mundo Kids',
           navAdult: '💼 Adultos y Empresas',
+          navAiTutor: '✨ Tutor IA',
+          ctaAiTutor: '✨ Tutor IA Gemini y Tareas',
+          aiSidebarTitle: 'Agente Interactivo de Inglés y Tareas',
+          aiSidebarSub: 'Practica conversaciones reales, recibe correcciones de gramática al instante y resuelve tus tareas de inglés paso a paso.',
+          aiMode1: '💬 Conversación y Roleplay',
+          aiMode1Sub: 'Reuniones, entrevistas, viajes y charla diaria',
+          aiMode2: '📝 Corrector de Gramática y Redacción',
+          aiMode2Sub: 'Escribe en inglés y recibe corrección inmediata',
+          aiMode3: '📚 Asistente de Tareas (Homework)',
+          aiMode3Sub: 'Guía paso a paso con tus tareas asignadas',
+          aiMode4: '🎤 Práctica de Voz y Listening',
+          aiMode4Sub: 'Habla por micrófono y escucha a 1× o 0.75×',
+          aiLblLevel: 'Nivel CEFR Objetivo',
+          aiLblLang: 'Idioma de Explicación',
           kidsHeroTag: '🌈 TEACHER KRIS • VERSIÓN KIDS (6–12 AÑOS)',
           kidsHeroTitle: '¡Juega, Escucha y Aprende Inglés a Todo Color!',
           kidsHeroSub: 'Juegos interactivos, audio amigable (Normal y 0.7× Tortuga) y tests diagnósticos divertidos para niños.',
@@ -3250,11 +4243,82 @@
           kidsTestBtn: '🚀 Iniciar Nuevo Test Kids',
           kidsLblName: 'Nombre del Niño o Niña *',
           kidsLblEmail: 'Correo del Padre/Madre (para el informe) *',
-          adultHeroTag: '💼 TEACHER KRIS • VERSIÓN ADULTOS Y EMPRESARIAL',
-          adultHeroTitle: 'Inglés Profesional, Corporativo y Académico (A0–C1)',
-          adultHeroSub: 'Evaluación CEFR estructurada, simulaciones de correos y reuniones ejecutivas, y agenda personalizada 1 a 1 o empresarial.',
+          adultHeroTag: 'TEACHER KRIS • EDICIÓN EJECUTIVA, ADULTOS Y EMPRESAS',
+          adultHeroTitle: 'Inglés Ejecutivo y Corporativo (CEFR A0–C1)',
+          adultHeroSub: 'Capacitación lingüística orientada a resultados para ejecutivos, profesionales y equipos corporativos: diagnóstico CEFR en vivo, simulaciones sectoriales e informes para RR. HH.',
           adultLaunchTest: 'Iniciar Test Adultos / Empresas →',
           adultBookCta: 'Agendar Sesión Ejecutiva',
+          adultProposalCta: 'Solicitar Propuesta B2B',
+          execKpi1Title: 'CEFR A0–C1',
+          execKpi1Sub: 'Diagnóstico Estandarizado e Informes RR. HH.',
+          execKpi2Title: '100% Clases en Vivo',
+          execKpi2Sub: 'Coaching 1 a 1 y Grupos Corporativos',
+          execKpi3Title: 'In-Company y Remoto',
+          execKpi3Sub: 'Horarios Ejecutivos Flexibles',
+          execScorecardTitle: 'Marco de Competencia Corporativa',
+          execScorecardBadge: 'Alineado ISO / CEFR',
+          execBench1Title: 'Presentaciones Ejecutivas y Juntas Directivas',
+          execBench1Sub: 'Storytelling estratégico, Q&A y alineación directiva',
+          execBench2Title: 'Negociaciones y Reuniones Globales',
+          execBench2Sub: 'Lenguaje diplomático, contratos y llamadas internacionales',
+          execBench3Title: 'Comunicación Operativa y Técnica',
+          execBench3Sub: 'Reportes, correos claros y reuniones diarias de equipo',
+          execIndustriesLabel: 'Rutas por Industria',
+          execInd1: 'Banca y Finanzas',
+          execInd2: 'Logística y Marítimo',
+          execInd3: 'Tecnología y SaaS',
+          execInd4: 'Legal y Cumplimiento',
+          execInd5: 'Hotelería y Aviación',
+          execInd6: 'Equipos Multinacionales',
+          execProgramsTitle: 'Soluciones de Capacitación Corporativa y Ejecutiva',
+          execProgramsSub: 'Programas diseñados para acelerar carreras profesionales y potenciar equipos empresariales.',
+          execProg1Tag: 'Ruta Individual',
+          execProg1Title: 'Coaching Ejecutivo 1 a 1',
+          execProg1Desc: 'Acompañamiento personalizado para directores, gerentes y profesionales que se preparan para roles internacionales, entrevistas o presentaciones clave.',
+          execProg1Li1: 'Plan a medida alineado a tu cargo y KPIs',
+          execProg1Li2: 'Simulación de juntas, pitches y entrevistas',
+          execProg1Li3: 'Calendario flexible con reserva directa',
+          execProg1Cta: 'Agendar Evaluación 1 a 1 →',
+          execProg2Tag: 'Solución Empresarial',
+          execProg2Title: 'Cohortes para Equipos Corporativos',
+          execProg2Desc: 'Grupos presenciales (In-Company) o virtuales organizados por nivel CEFR, con control de asistencia e informes periódicos para RR. HH.',
+          execProg2Li1: 'Diagnóstico CEFR para todo el equipo',
+          execProg2Li2: 'Reportes mensuales de asistencia y avance',
+          execProg2Li3: 'Módulos enfocados por departamento',
+          execProg2Cta: 'Solicitar Plan Corporativo →',
+          execProg3Tag: 'Asesoría Especializada',
+          execProg3Title: 'Inglés Académico, Técnico y Visa',
+          execProg3Desc: 'Dominio específico para posgrados, industrias técnicas y profesionales que preparan su entrevista consular o reubicación en EE. UU.',
+          execProg3Li1: 'Terminología técnica, legal y financiera',
+          execProg3Li2: 'Preparación DS-160 y entrevista consular',
+          execProg3Li3: 'Guía de traducción e interpretación certificada',
+          execProg3Cta: 'Ver Credenciales y CV →',
+          execCefrTitle: 'Estándares CEFR de Desempeño Laboral',
+          execCefrSub: 'Referencias claras para que RR. HH. y profesionales sepan exactamente qué habilita cada nivel en el trabajo.',
+          execCefrBtn: 'Evaluar Mi Nivel CEFR →',
+          execCefrA2Title: 'Tareas Operativas Rutinarias',
+          execCefrA2Desc: 'Gestiona agenda, correos breves de estado, saludos formales a clientes e instrucciones operativas directas.',
+          execCefrB1Title: 'Participación Independiente',
+          execCefrB1Desc: 'Aporta en reuniones de equipo, redacta reportes claros de proyecto y atiende consultas estándar de clientes.',
+          execCefrB2Title: 'Negociación y Presentaciones',
+          execCefrB2Desc: 'Lidera llamadas interdepartamentales, defiende propuestas, negocia plazos y presenta resultados con solvencia.',
+          execCefrC1Title: 'Liderazgo Estratégico',
+          execCefrC1Desc: 'Domina la diplomacia ejecutiva, persuasión en juntas directivas, revisión contractual y liderazgo internacional fluido.',
+          execProcessTitle: 'Cómo Funciona la Implementación Corporativa',
+          execProcessSub: 'Metodología estructurada en 3 pasos inspirada en academias corporativas globales.',
+          execStep1Num: 'Paso 01 • Auditoría',
+          execStep1Title: 'Diagnóstico CEFR y Análisis de Necesidades',
+          execStep1Desc: 'Cada participante completa nuestro test de nivel en inglés y una breve auditoría de comunicación según su rol.',
+          execStep2Num: 'Paso 02 • Plan',
+          execStep2Title: 'Currículo a Medida y Horario en Vivo',
+          execStep2Desc: 'Asignamos módulos por industria y fijamos sesiones recurrentes 1 a 1 o grupales en nuestro calendario en vivo.',
+          execStep3Num: 'Paso 03 • Retorno (ROI)',
+          execStep3Title: 'Progreso Medible e Informes a RR. HH.',
+          execStep3Desc: 'Resúmenes automáticos por correo, control de asistencia y reevaluaciones periódicas demuestran el retorno de inversión.',
+          execCtaBannerTitle: '¿Listo para Elevar la Comunicación Global de tu Equipo?',
+          execCtaBannerDesc: 'Conecta directamente con Teacher Kris para una propuesta corporativa a medida, paquete de diagnóstico RR. HH. o ruta ejecutiva 1 a 1.',
+          execCtaBannerBtn1: 'Hablar con Asesor Corporativo',
+          execCtaBannerBtn2: 'Abrir Calendario Ejecutivo',
           advisor: {
             home: '¡Bienvenido! Comienza con nuestro Test de Nivel gratuito de 3 minutos y recibe un diagnóstico detallado en tu correo.',
             section1: 'Consejo de Teacher Kris: Tómate tu tiempo en cada pregunta en inglés; puedes repetir los audios cuantas veces necesites.',
@@ -3262,7 +4326,8 @@
             section3: 'Aquí puedes conocer la hoja de vida y programas de Teacher Kris. ¿Dudas? Usa el chat verde de WhatsApp IA en cualquier momento.',
             section4: 'Explora las 6 habilidades del inglés. Te recomiendo probar la nueva práctica de Listening o iniciar el Test de Nivel.',
             kids: '¡Bienvenido a Mundo Kids! Juega con los colores y audios en inglés, gana estrellas y prueba el Test Didáctico Kids.',
-            adult: 'Bienvenido a la Versión Adultos y Empresarial. Practica inglés ejecutivo o inicia tu evaluación oficial CEFR.'
+            adult: 'Bienvenido a la Versión Adultos y Empresarial. Practica inglés ejecutivo o inicia tu evaluación oficial CEFR.',
+            aitutor: 'Conversa con Kris AI (estilo Gemini) en inglés o español, practica pronunciación y resuelve tus tareas paso a paso.'
           },
           advisorCta: {
             home: { text: 'Hacer Test Gratis →', view: 'section1' },
@@ -3271,7 +4336,8 @@
             section3: { text: 'Agendar Clase →', view: 'section2' },
             section4: { text: 'Agendar Tutoría →', view: 'section2' },
             kids: { text: 'Agendar Clase Kids →', view: 'section2' },
-            adult: { text: 'Agendar Sesión Ejecutiva →', view: 'section2' }
+            adult: { text: 'Agendar Sesión Ejecutiva →', view: 'section2' },
+            aitutor: { text: 'Agendar Clase en Vivo →', view: 'section2' }
           }
         }
       };
@@ -3337,6 +4403,7 @@
         document.getElementById('navLinks').classList.remove('mobile-open');
         if (viewId === 'kids' && typeof initKidsView === 'function') initKidsView();
         if (viewId === 'adult' && typeof initAdultView === 'function') initAdultView();
+        if (viewId === 'aitutor' && typeof initAiTutorView === 'function') initAiTutorView();
         updateAdvisorRibbon();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -6020,6 +7087,17 @@
             { id: 'al5', audio: 'The regional director will join our call from Madrid at 9:30 AM Panama time.', q: 'Where is the regional director calling from?', opts: ['Madrid', 'London', 'Bogotá'], ok: 0, exp: 'The director is calling from Madrid.' },
             { id: 'al6', audio: 'Please send the signed NDA to compliance before Friday afternoon so we can onboard the new partner.', q: 'Which document must be sent to compliance?', opts: ['The signed NDA', 'The travel invoice', 'The seating chart'], ok: 0, exp: 'The signed NDA must be sent before Friday afternoon.' }
           ]
+        },
+        exec_vocab: {
+          title: '📊 Executive Vocabulary & KPIs',
+          items: [
+            { id: 'av1', q: 'Which term refers to the measurable return generated by a corporate training investment?', opts: ['ROI (Return on Investment)', 'SOP (Standard Operating Procedure)', 'NDA (Non-Disclosure Agreement)'], ok: 0, exp: 'ROI measures the financial or operational return on an investment.' },
+            { id: 'av2', q: 'In project management, what does "mitigate risk" mean?', opts: ['Reduce the likelihood or impact of a potential problem', 'Ignore minor delays until launch', 'Transfer all budget to marketing'], ok: 0, exp: 'To mitigate risk is to proactively reduce its probability or severity.' },
+            { id: 'av3', q: 'Choose the most accurate phrase for "atraso en la cadena de suministro":', opts: ['Supply chain bottleneck', 'Office stationery shortage', 'Annual leave balance'], ok: 0, exp: '"Supply chain bottleneck" describes a point of congestion or delay.' },
+            { id: 'av4', q: 'What does "stakeholder alignment" mean in an executive update?', opts: ['Key decision-makers agree on goals and priorities', 'Employees clock in at the same hour', 'Invoices are archived alphabetically'], ok: 0, exp: 'Stakeholder alignment means all key parties share the same direction.' },
+            { id: 'av5', q: 'Which word best completes: "We need to _____ our onboarding process to reduce client wait times."', opts: ['streamline', 'complicate', 'postpone'], ok: 0, exp: '"Streamline" means making a process simpler and more efficient.' },
+            { id: 'av6', q: 'What is a "deliverable" in a consulting or corporate contract?', opts: ['A tangible output or milestone promised to a client', 'A courier package at reception', 'An unscheduled team break'], ok: 0, exp: 'A deliverable is a specific, measurable output due under an agreement.' }
+          ]
         }
       };
 
@@ -6089,7 +7167,10 @@
       }
 
       document.querySelectorAll('[data-adult-drill]').forEach(btn => {
-        btn.addEventListener('click', () => loadAdultDrill(btn.dataset.adultDrill));
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-adult-drill]').forEach(b => b.classList.toggle('active', b === btn));
+          loadAdultDrill(btn.dataset.adultDrill);
+        });
       });
       document.getElementById('adultNewDrillBtn').addEventListener('click', () => loadAdultDrill(activeAdultDrillKey));
       document.getElementById('adultCheckDrillBtn').addEventListener('click', function () {
@@ -6112,13 +7193,26 @@
         bar.textContent = `Executive Score: ${score} / ${activeAdultDrillSet.length}. Click "New Questions" for another set or start your full CEFR Placement Test.`;
       });
 
-      document.getElementById('adultLaunchTestBtn').addEventListener('click', () => {
+      function launchCorporateTest() {
         const ageSel = document.getElementById('testAgeGroup');
         if (ageSel) ageSel.value = 'Corporate / Business Team';
         goToView('section1');
-      });
+      }
+      function openCorporateWhatsApp() {
+        const widget = document.getElementById('waWidget');
+        const corpTab = document.querySelector('.wa-channel-tab[data-ch="corp"]');
+        if (widget) widget.classList.add('open');
+        if (corpTab) corpTab.click();
+      }
+      document.getElementById('adultLaunchTestBtn').addEventListener('click', launchCorporateTest);
+      const adultCefrTestBtn = document.getElementById('adultCefrTestBtn');
+      if (adultCefrTestBtn) adultCefrTestBtn.addEventListener('click', launchCorporateTest);
       document.getElementById('adultBookBtn').addEventListener('click', () => {
         goToView('section2');
+      });
+      ['adultRequestProposalBtn', 'adultProgramCorpBtn', 'adultBottomCorpChatBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', openCorporateWhatsApp);
       });
 
       function initAdultView() {
@@ -6126,6 +7220,451 @@
           adultViewBooted = true;
           loadAdultDrill('business_emails');
         }
+      }
+
+      /* ============================================================
+         KRIS AI • GEMINI-STYLE CONVERSATIONAL & HOMEWORK TUTOR
+         ============================================================ */
+      const AI_TUTOR_STATE = {
+        mode: 'conversation',
+        level: 'B1-B2',
+        explainLang: 'bilingual',
+        history: [],
+        booted: false,
+        activeTaskIndex: 0
+      };
+
+      const AI_SAMPLE_TASKS = [
+        {
+          title: 'Task 1: Past Simple vs Present Perfect (Business Update)',
+          prompt: 'Complete and rewrite in professional English: "Yesterday I finish the report and I already send it to the client."',
+          answer: 'Yesterday I finished the report, and I have already sent it to the client.',
+          tip: 'Usa Past Simple ("finished") con expresiones de tiempo cerrado como "yesterday", y Present Perfect ("have already sent") con "already".'
+        },
+        {
+          title: 'Task 2: Executive Email Opening',
+          prompt: 'Write a 2-sentence email asking a client to confirm a meeting for Thursday at 10:00 AM.',
+          answer: 'Dear [Name], I hope this email finds you well. Could you please confirm if Thursday at 10:00 AM works for our project review meeting?',
+          tip: 'En inglés corporativo, "Could you please confirm..." suena mucho más profesional y cortés que "Tell me if...".'
+        },
+        {
+          title: 'Task 3: Job Interview — Strengths',
+          prompt: 'Answer in 2 sentences in English: "What is your biggest professional strength?"',
+          answer: 'My greatest strength is my ability to lead cross-functional teams under tight deadlines while keeping clear communication with stakeholders.',
+          tip: 'Estructura ganadora: [Fortaleza] + [Ejemplo concreto o resultado].'
+        }
+      ];
+
+      function formatAiHtml(text) {
+        return escapeHtml(text)
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\n/g, '<br>');
+      }
+
+      function refreshAiHomeworkPill() {
+        const pill = document.getElementById('aiHomeworkSummaryPill');
+        if (!pill) return;
+        const hws = appState.studentHomeworks || [];
+        if (hws.length > 0) {
+          const latest = hws[0];
+          pill.innerHTML = `📚 <strong>${hws.length} tarea(s) detectada(s)</strong> en el portal (ej. <em>${escapeHtml(latest.title || latest.skill || 'English Task')}</em>). Escribe "ayúdame con mi tarea" para revisarla.`;
+        } else {
+          pill.textContent = '📚 Tareas activas: listo para ayudarte con tareas de gramática, lectura, correos, entrevistas o ejercicios asignados.';
+        }
+      }
+
+      function appendAiMessage(role, text, speakableText) {
+        const stream = document.getElementById('aiChatStream');
+        if (!stream) return;
+        const msg = document.createElement('div');
+        msg.className = `ai-msg ${role}`;
+        const bubble = document.createElement('div');
+        bubble.className = 'ai-msg-bubble';
+        bubble.innerHTML = formatAiHtml(text);
+        msg.appendChild(bubble);
+
+        if (role === 'assistant') {
+          const actions = document.createElement('div');
+          actions.className = 'ai-msg-actions';
+          const speechSource = speakableText || text.replace(/\*\*/g, '').replace(/[✓💡🎯📚💬📝✨📊]/g, '');
+          const playBtn = document.createElement('button');
+          playBtn.type = 'button';
+          playBtn.className = 'ai-mini-btn';
+          playBtn.textContent = '🔊 Listen (1×)';
+          playBtn.addEventListener('click', () => speakText(speechSource, 0.96));
+
+          const slowBtn = document.createElement('button');
+          slowBtn.type = 'button';
+          slowBtn.className = 'ai-mini-btn';
+          slowBtn.textContent = '🐢 Slow (0.75×)';
+          slowBtn.addEventListener('click', () => speakText(speechSource, 0.75));
+
+          actions.appendChild(playBtn);
+          actions.appendChild(slowBtn);
+          msg.appendChild(actions);
+        }
+
+        stream.appendChild(msg);
+        stream.scrollTop = stream.scrollHeight;
+      }
+
+      function buildLocalTutorReply(userMsg) {
+        const raw = userMsg.trim();
+        const lower = raw.toLowerCase();
+        const level = AI_TUTOR_STATE.level;
+        const bilingual = AI_TUTOR_STATE.explainLang === 'bilingual';
+
+        // 1. Homework / Tareas queries
+        if (AI_TUTOR_STATE.mode === 'homework' || /(tarea|homework|assignment|ejercicio|deber|task|otra tarea|next task)/i.test(lower)) {
+          const hws = appState.studentHomeworks || [];
+          if (/otra tarea|next task|nueva tarea|give me a.*task/i.test(lower)) {
+            AI_TUTOR_STATE.activeTaskIndex = (AI_TUTOR_STATE.activeTaskIndex + 1) % AI_SAMPLE_TASKS.length;
+          }
+          const sample = AI_SAMPLE_TASKS[AI_TUTOR_STATE.activeTaskIndex];
+          if (hws.length > 0 && !/otra tarea|next task|nueva tarea/i.test(lower)) {
+            const hw = hws[0];
+            return {
+              text: `📚 **Assigned Homework Detected: ${hw.title || 'English Assignment'}** (${hw.skill || 'General'} • ${hw.level || level})\n\n**Instructions:** ${hw.description || hw.instructions || 'Complete the assigned English practice.'}\n\n${bilingual ? '💡 **Cómo resolverla paso a paso:**\n1. Lee la instrucción con calma e identifica el tiempo verbal o vocabulario clave.\n2. Escribe aquí tu respuesta en inglés y yo la reviso y corrijo al instante.\n\n🎯 **Tu turno:** Escribe tu respuesta o pregunta qué parte no entiendes.' : '💡 **Step-by-step:** Write your draft answer here and I will review, correct, and polish it for you!'}`,
+              speak: `Let's work on your homework: ${hw.title || 'English Assignment'}. Write your answer in English and I will check it with you.`
+            };
+          }
+          return {
+            text: `📚 **${sample.title}**\n\n**Prompt:** ${sample.prompt}\n\n${bilingual ? `💡 **Pista de Teacher Kris:** ${sample.tip}\n\n🎯 **Inténtalo ahora:** Escribe tu respuesta en inglés aquí abajo (o escribe **"ver solución"** para comparar con la respuesta modelo).` : `💡 **Tip:** ${sample.tip}\n\n🎯 **Your turn:** Reply with your answer in English, or type "show solution" to compare.`}`,
+            speak: sample.prompt
+          };
+        }
+
+        if (/ver soluci[oó]n|show solution|respuesta modelo/i.test(lower)) {
+          const sample = AI_SAMPLE_TASKS[AI_TUTOR_STATE.activeTaskIndex];
+          return {
+            text: `✅ **Model Answer (${sample.title}):**\n"${sample.answer}"\n\n💡 ${sample.tip}\n\n🎯 ${bilingual ? '¿Quieres intentar **"otra tarea"** o practicar una variación?' : 'Would you like to try **"next task"**?'}`,
+            speak: sample.answer
+          };
+        }
+
+        // 2. Grammar correction / Writing coach
+        if (AI_TUTOR_STATE.mode === 'correction' || /(correct|corrige|revisa|yesterday i go|i have many|i am agree|she don't|he don't|i have 20 years)/i.test(lower)) {
+          const fixes = [];
+          let improved = raw.replace(/^correct( this sentence)?:\s*/i, '').trim();
+
+          if (/yesterday i go/i.test(improved)) {
+            improved = improved.replace(/yesterday i go/gi, 'Yesterday I went');
+            fixes.push('• **go → went** (Past Simple para acciones terminadas como *yesterday*).');
+          }
+          if (/i have many meeting\b/i.test(improved)) {
+            improved = improved.replace(/i have many meeting\b/gi, 'I had several meetings');
+            fixes.push('• **many meeting → several meetings** (plural después de *many/several* y pasado *had*).');
+          }
+          if (/i am agree/i.test(improved)) {
+            improved = improved.replace(/i am agree/gi, 'I agree');
+            fixes.push('• **I am agree → I agree** (*agree* es un verbo, no lleva *am/is/are*).');
+          }
+          if (/\b(he|she|it) don't\b/i.test(improved)) {
+            improved = improved.replace(/\b(he|she|it) don't\b/gi, '$1 doesn\'t');
+            fixes.push('• **don\'t → doesn\'t** para tercera persona singular (*he/she/it*).');
+          }
+          if (/i have (\d+) years/i.test(improved)) {
+            improved = improved.replace(/i have (\d+) years/gi, 'I am $1 years old');
+            fixes.push('• **I have X years → I am X years old** (en inglés la edad usa el verbo *to be*).');
+          }
+
+          if (fixes.length > 0) {
+            return {
+              text: `✓ **Polished Version:**\n"${improved}"\n\n💡 **Grammar Notes:**\n${fixes.join('\n')}\n\n🎯 ${bilingual ? 'Escribe otra oración en inglés para seguir mejorando tu fluidez.' : 'Write another sentence in English to keep practicing!'}`,
+              speak: improved
+            };
+          }
+
+          return {
+            text: `✓ **Great effort!** Here is a more natural **${level}** version:\n"${improved}"\n\n💡 ${bilingual ? 'Tu idea se entiende muy bien. Para sonar aún más profesional, usa conectores como *"Additionally,"*, *"However,"* o *"Looking forward to..."*.' : 'Your message is clear! Try adding professional transitions like "Additionally," or "Looking forward to..." to elevate your tone.'}\n\n🎯 ${bilingual ? 'Prueba escribir un párrafo corto o un correo sobre tu trabajo.' : 'Try writing a short 2-sentence work update next.'}`,
+            speak: improved
+          };
+        }
+
+        // 3. Grammar explanations
+        if (/present perfect|past simple|grammar|gram[aá]tica/i.test(lower)) {
+          return {
+            text: `💡 **Present Perfect vs. Past Simple (${level} Business Guide)**\n\n• **Past Simple** (*finished, sent, met*): Acción terminada en un momento específico del pasado.\n  *Example:* "I **sent** the quarterly report **yesterday**."\n• **Present Perfect** (*have sent, has improved*): Acción conectada al presente o sin fecha exacta.\n  *Example:* "We **have already signed** the contract."\n\n🎯 **Practice:** Translate or write one sentence using **"already"**!`,
+            speak: 'I sent the quarterly report yesterday. We have already signed the contract.'
+          };
+        }
+
+        // 4. Executive Vocabulary
+        if (/vocabulary|vocabulario|executive|business words|palabras/i.test(lower)) {
+          return {
+            text: `📊 **5 Executive Vocabulary Terms (${level}):**\n\n1. **Streamline** — Optimizar / hacer más ágil (*"Let's streamline our onboarding."*)\n2. **Stakeholder** — Parte interesada / socio clave (*"All stakeholders approved the budget."*)\n3. **Deliverable** — Entregable (*"The Q3 audit is our main deliverable."*)\n4. **Mitigate** — Mitigar / reducir riesgo (*"We need to mitigate supply delays."*)\n5. **Follow up** — Dar seguimiento (*"I will follow up with the client tomorrow."*)\n\n🎯 **Your turn:** Choose **one** word above and write a sentence with it!`,
+            speak: 'Streamline. Stakeholder. Deliverable. Mitigate. Follow up.'
+          };
+        }
+
+        // 5. Job Interview / Business Roleplay
+        if (/interview|entrevista|job|meeting|reuni[oó]n|roleplay/i.test(lower)) {
+          return {
+            text: `💼 **Executive Roleplay Started (${level})**\n\nImagine we are in a live interview or client meeting. I'll ask the first question:\n\n**"Tell me briefly about your current role and one project you are proud of."**\n\n💡 ${bilingual ? '*Tip:* Empieza con "Currently, I work as..." y usa verbos de acción como *led, managed, improved*.' : '*Tip:* Start with "Currently, I work as..." and use action verbs like *led, managed, improved*.'}`,
+            speak: 'Tell me briefly about your current role and one project you are proud of.'
+          };
+        }
+
+        // 6. General conversational response (English or Spanish)
+        const hasSpanish = /[áéíóúñ]|hola|como|quiero|ayuda|aprender|ingles|buenos|gracias/i.test(lower);
+        if (hasSpanish) {
+          return {
+            text: `✨ **¡Con gusto! Practiquemos juntos (${level}).**\n\nPodemos hacer tres cosas ahora mismo:\n1. **Conversación real:** Escríbeme *"Hello Teacher, how are you?"* y seguimos en inglés.\n2. **Corregir tus frases:** Escribe cualquier oración en inglés y te la mejoro.\n3. **Revisar tareas:** Escribe *"ayúdame con mi tarea"* para practicar paso a paso.\n\n🎯 **Question for you in English:** *"What do you do for work, and what is your main goal with English?"*`,
+            speak: 'What do you do for work, and what is your main goal with English?'
+          };
+        }
+
+        return {
+          text: `✨ **Nice! Let's keep the conversation going (${level}):**\n\nYou said: *"${raw}"* — very clear!\n\n**Follow-up question:** *"Could you give me one more detail about that, or tell me what your main priority is this week?"*\n\n${bilingual ? '💡 *Tip:* Responde en 1 o 2 oraciones completas en inglés para practicar fluidez.' : '💡 *Tip:* Reply in 1 or 2 full sentences to build fluency.'}`,
+          speak: 'Could you give me one more detail about that, or tell me what your main priority is this week?'
+        };
+      }
+
+      async function askGeminiOrLocal(userMsg) {
+        const apiKey = (localStorage.getItem('tk_gemini_key') || '').trim();
+        if (apiKey) {
+          try {
+            const hws = (appState.studentHomeworks || []).slice(0, 3).map(h => `${h.title || h.skill}: ${h.description || ''}`).join(' | ');
+            const sysPrompt = `You are Kris AI, a friendly, executive bilingual English & Homework Tutor inside Teacher Kris English Academy. Student CEFR target: ${AI_TUTOR_STATE.level}. Mode: ${AI_TUTOR_STATE.mode}. Feedback language: ${AI_TUTOR_STATE.explainLang}. ${hws ? 'Assigned student homework: ' + hws : ''} Keep replies concise, encouraging, structured with corrections/tips, and end with a short practice question in English.`;
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                system_instruction: { parts: [{ text: sysPrompt }] },
+                contents: [{ role: 'user', parts: [{ text: userMsg }] }]
+              })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              const out = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (out) return { text: out, speak: out };
+            }
+          } catch (err) { /* fallback to built-in tutor */ }
+        }
+        return buildLocalTutorReply(userMsg);
+      }
+
+      async function handleAiTutorSend(text) {
+        const clean = (text || '').trim();
+        if (!clean) return;
+        appendAiMessage('user', clean);
+        const input = document.getElementById('aiComposerInput');
+        if (input) input.value = '';
+
+        const reply = await askGeminiOrLocal(clean);
+        appendAiMessage('assistant', reply.text, reply.speak);
+      }
+
+      function initAiTutorView() {
+        refreshAiHomeworkPill();
+        if (!AI_TUTOR_STATE.booted) {
+          AI_TUTOR_STATE.booted = true;
+          const savedKey = localStorage.getItem('tk_gemini_key') || '';
+          const keyInput = document.getElementById('aiGeminiKeyInput');
+          const statusEl = document.getElementById('aiEngineStatus');
+          if (keyInput && savedKey) {
+            keyInput.value = savedKey;
+            if (statusEl) statusEl.textContent = 'Motor: Gemini API Conectada (con respaldo local)';
+          }
+          appendAiMessage(
+            'assistant',
+            '✨ **Hello! I’m Kris AI — your interactive English & Homework Tutor.**\n\nHabla conmigo en **inglés o español** como si fuera Gemini:\n• Practica entrevistas, reuniones y conversación real\n• Escribe oraciones para que las corrija al instante\n• Pídeme ayuda paso a paso con tus **tareas de inglés (homework)**\n\n🎯 **Let’s start:** *How are you today, and what would you like to practice?* (You can also click **🔊 Listen** below!)',
+            'Hello! I am Kris AI, your interactive English and homework tutor. How are you today, and what would you like to practice?'
+          );
+        }
+      }
+
+      document.querySelectorAll('[data-ai-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-ai-mode]').forEach(b => b.classList.toggle('active', b === btn));
+          AI_TUTOR_STATE.mode = btn.dataset.aiMode;
+          const badge = document.getElementById('aiActiveModeBadge');
+          const label = btn.querySelector('span')?.textContent || btn.textContent;
+          if (badge) badge.textContent = label;
+        });
+      });
+      const aiLevelSel = document.getElementById('aiLevelSelect');
+      if (aiLevelSel) aiLevelSel.addEventListener('change', () => { AI_TUTOR_STATE.level = aiLevelSel.value; });
+      const aiLangSel = document.getElementById('aiExplainLangSelect');
+      if (aiLangSel) aiLangSel.addEventListener('change', () => { AI_TUTOR_STATE.explainLang = aiLangSel.value; });
+
+      document.querySelectorAll('[data-ai-prompt]').forEach(chip => {
+        chip.addEventListener('click', () => handleAiTutorSend(chip.dataset.aiPrompt));
+      });
+
+      const aiForm = document.getElementById('aiComposerForm');
+      if (aiForm) {
+        aiForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const input = document.getElementById('aiComposerInput');
+          handleAiTutorSend(input ? input.value : '');
+        });
+      }
+
+      const aiSaveKeyBtn = document.getElementById('aiSaveKeyBtn');
+      if (aiSaveKeyBtn) {
+        aiSaveKeyBtn.addEventListener('click', () => {
+          const val = (document.getElementById('aiGeminiKeyInput')?.value || '').trim();
+          const statusEl = document.getElementById('aiEngineStatus');
+          if (val) {
+            localStorage.setItem('tk_gemini_key', val);
+            if (statusEl) statusEl.textContent = 'Motor: Gemini API Conectada (con respaldo local)';
+          } else {
+            localStorage.removeItem('tk_gemini_key');
+            if (statusEl) statusEl.textContent = 'Motor: Tutor IA Integrado (Listo sin clave)';
+          }
+        });
+      }
+
+      const aiClearChatBtn = document.getElementById('aiClearChatBtn');
+      if (aiClearChatBtn) {
+        aiClearChatBtn.addEventListener('click', () => {
+          const stream = document.getElementById('aiChatStream');
+          if (stream) stream.innerHTML = '';
+          AI_TUTOR_STATE.booted = false;
+          initAiTutorView();
+        });
+      }
+
+      function appendAiAudioMessage(audioUrl) {
+        const stream = document.getElementById('aiChatStream');
+        if (!stream) return;
+        const msg = document.createElement('div');
+        msg.className = 'ai-msg user';
+        const bubble = document.createElement('div');
+        bubble.className = 'ai-msg-bubble';
+        bubble.innerHTML = `<div style="font-size:0.78rem;opacity:0.85;margin-bottom:6px">🎙️ Nota de voz / Voice Message</div><audio controls src="${audioUrl}" style="max-width:240px;height:36px"></audio>`;
+        msg.appendChild(bubble);
+        stream.appendChild(msg);
+        stream.scrollTop = stream.scrollHeight;
+      }
+
+      const aiMicBtn = document.getElementById('aiMicBtn');
+      let aiMediaRecorder = null;
+      let aiAudioChunks = [];
+      let aiMicStream = null;
+      let aiActiveRec = null;
+
+      async function startVoiceNoteFallback() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          appendAiMessage('assistant', '🎙️ Tu navegador o visor actual no permite acceso al micrófono. Ábrelo en **Chrome** o **Edge** en `http://localhost:8090/` y concede el permiso de micrófono.');
+          return;
+        }
+        try {
+          aiMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          aiAudioChunks = [];
+          aiMediaRecorder = new MediaRecorder(aiMicStream);
+          aiMediaRecorder.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) aiAudioChunks.push(e.data);
+          };
+          aiMediaRecorder.onstop = async () => {
+            aiMicBtn.classList.remove('listening');
+            aiMicBtn.textContent = '🎙️';
+            const input = document.getElementById('aiComposerInput');
+            if (input) input.placeholder = "Escribe en inglés o español (ej. 'Ayúdame con mi tarea' o 'Let's practice')...";
+            if (aiMicStream) {
+              aiMicStream.getTracks().forEach(t => t.stop());
+              aiMicStream = null;
+            }
+            if (aiAudioChunks.length > 0) {
+              const blob = new Blob(aiAudioChunks, { type: aiMediaRecorder.mimeType || 'audio/webm' });
+              const url = URL.createObjectURL(blob);
+              appendAiAudioMessage(url);
+              appendAiMessage(
+                'assistant',
+                '🎙️ **¡Audio recibido!** Escucha tu grabación arriba para revisar tu pronunciación.\n\n💡 *Tip:* Si quieres que además transcriba tus palabras automáticamente, abre la página en **Google Chrome** con permiso de micrófono activo, o escribe aquí lo que dijiste para corregirlo.',
+                'Great job recording your voice! Listen to your audio above and let me know if you want to practice another phrase.'
+              );
+            }
+            aiMediaRecorder = null;
+          };
+          aiMediaRecorder.start();
+          aiMicBtn.classList.add('listening');
+          aiMicBtn.textContent = '⏹️';
+          const input = document.getElementById('aiComposerInput');
+          if (input) input.placeholder = '🔴 Grabando audio... presiona ⏹️ para enviar';
+        } catch (err) {
+          aiMicBtn.classList.remove('listening');
+          aiMicBtn.textContent = '🎙️';
+          appendAiMessage('assistant', `🎙️ No se pudo acceder al micrófono (${escapeHtml(err && err.name ? err.name : 'Permiso denegado')}). Verifica que tu micrófono esté conectado y permitido en el navegador.`);
+        }
+      }
+
+      if (aiMicBtn) {
+        aiMicBtn.addEventListener('click', () => {
+          // If already recording a voice note, stop & send it
+          if (aiMediaRecorder && aiMediaRecorder.state === 'recording') {
+            aiMediaRecorder.stop();
+            return;
+          }
+          // If SpeechRecognition is active, stop it
+          if (aiActiveRec) {
+            try { aiActiveRec.stop(); } catch (e) {}
+            return;
+          }
+
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) {
+            startVoiceNoteFallback();
+            return;
+          }
+
+          const rec = new SR();
+          aiActiveRec = rec;
+          rec.lang = 'en-US';
+          rec.interimResults = false;
+          rec.maxAlternatives = 1;
+
+          const input = document.getElementById('aiComposerInput');
+          aiMicBtn.classList.add('listening');
+          aiMicBtn.textContent = '⏹️';
+          if (input) input.placeholder = '🎙️ Escuchando... habla en inglés (presiona ⏹️ para detener)';
+
+          let gotResult = false;
+          rec.onresult = (ev) => {
+            gotResult = true;
+            const transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+            if (transcript) {
+              if (input) input.value = transcript;
+              handleAiTutorSend(transcript);
+            }
+          };
+          rec.onerror = (ev) => {
+            const errCode = ev && ev.error ? ev.error : 'unknown';
+            aiActiveRec = null;
+            aiMicBtn.classList.remove('listening');
+            aiMicBtn.textContent = '🎙️';
+            if (input) input.placeholder = "Escribe en inglés o español (ej. 'Ayúdame con mi tarea' o 'Let's practice')...";
+            if (errCode === 'network' || errCode === 'service-not-allowed') {
+              // Speech-to-text service unavailable in this browser/webview: fall back to real audio recording!
+              startVoiceNoteFallback();
+            } else if (errCode === 'not-allowed' || errCode === 'audio-capture') {
+              appendAiMessage('assistant', '🎙️ **Micrófono bloqueado o no detectado.** Permite el acceso al micrófono en el icono del candado/cámara de tu navegador y vuelve a intentarlo.');
+            } else if (errCode === 'no-speech') {
+              appendAiMessage('assistant', '🎙️ No se escuchó voz. Presiona 🎙️ y habla cerca del micrófono, o graba una nota de voz.');
+            } else {
+              startVoiceNoteFallback();
+            }
+          };
+          rec.onend = () => {
+            aiActiveRec = null;
+            aiMicBtn.classList.remove('listening');
+            aiMicBtn.textContent = '🎙️';
+            if (input) input.placeholder = "Escribe en inglés o español (ej. 'Ayúdame con mi tarea' o 'Let's practice')...";
+            if (!gotResult) {
+              // Handled by onerror if there was an error; nothing extra needed
+            }
+          };
+
+          try {
+            rec.start();
+          } catch (e) {
+            aiActiveRec = null;
+            aiMicBtn.classList.remove('listening');
+            aiMicBtn.textContent = '🎙️';
+            startVoiceNoteFallback();
+          }
+        });
       }
 
       // Boot sequence (Always opens directly into Home — never blocked!)
