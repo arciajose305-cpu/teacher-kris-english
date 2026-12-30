@@ -7827,54 +7827,92 @@
       let micAnalyserFrame = null;
       let vadIntervalTimer = null;
       let speechWatchdogTimer = null;
-      let useLocalWhisperVad = false;
-      let whisperPipelinePromise = null;
-      let whisperReady = false;
+      let quietTurnStreak = 0;
 
-      // Lazy-load in-browser Whisper Tiny STT (cached in browser CacheStorage) when native SpeechRecognition is unavailable
-      function ensureLocalWhisperReady() {
-        if (whisperPipelinePromise) return whisperPipelinePromise;
-        whisperPipelinePromise = (async () => {
-          try {
-            const mod = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
-            if (mod && mod.env) {
-              mod.env.allowLocalModels = false;
-            }
-            const pipe = await mod.pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny', {
-              quantized: true
-            });
-            whisperReady = true;
-            return pipe;
-          } catch (err) {
-            whisperPipelinePromise = null;
-            return null;
+      const CLOUD_VOICE_API = 'https://teacher-kris-voice.teacher-kris-ai.workers.dev';
+      const tutorAudioPlayer = new Audio();
+      tutorAudioPlayer.preload = 'auto';
+      let tutorAudioUnlocked = false;
+
+      function unlockTutorAudioPlayer() {
+        if (tutorAudioUnlocked) return;
+        try {
+          tutorAudioPlayer.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+          const p = tutorAudioPlayer.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              tutorAudioPlayer.pause();
+              tutorAudioUnlocked = true;
+            }).catch(() => {});
           }
-        })();
-        return whisperPipelinePromise;
+        } catch (e) {}
       }
 
-      async function transcribeAudioBlobLocally(blob) {
+      function blobToBase64(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            const res = String(reader.result || '');
+            const comma = res.indexOf(',');
+            resolve(comma !== -1 ? res.slice(comma + 1) : res);
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      async function fetchNeuralTtsBase64(text, lang) {
         try {
-          const pipe = await ensureLocalWhisperReady();
-          if (!pipe) return '';
-          const arrBuf = await blob.arrayBuffer();
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          const decodeCtx = new Ctx({ sampleRate: 16000 });
-          const audioBuf = await decodeCtx.decodeAudioData(arrBuf);
-          const channelData = audioBuf.getChannelData(0);
-          try { await decodeCtx.close(); } catch (e) {}
-          const res = await pipe(channelData, {
-            task: 'transcribe',
-            chunk_length_s: 20
+          const res = await fetch(CLOUD_VOICE_API + '/tts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              text,
+              lang: lang || 'en',
+              edition: AI_TUTOR_STATE.edition
+            })
           });
-          const rawTxt = (res && res.text ? res.text : '').trim();
-          const cleaned = rawTxt
-            .replace(/\[.*?\]|\(.*?\)|♪+/g, '')
-            .replace(/^\s*(thank you\.?|thanks for watching\.?|you\.?|bye\.?)\s*$/i, '')
-            .trim();
-          return cleaned;
+          if (!res.ok) return null;
+          const data = await res.json();
+          return data && data.audioB64 ? data.audioB64 : null;
         } catch (e) {
-          return '';
+          return null;
+        }
+      }
+
+      function stopTutorAudioPlayback() {
+        try {
+          tutorAudioPlayer.onended = null;
+          tutorAudioPlayer.onerror = null;
+          tutorAudioPlayer.pause();
+        } catch (e) {}
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+      }
+
+      function playSingleMp3Base64(b64, rate, onEnd) {
+        if (!b64) { if (onEnd) onEnd(); return; }
+        let finished = false;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          tutorAudioPlayer.onended = null;
+          tutorAudioPlayer.onerror = null;
+          if (onEnd) onEnd();
+        };
+        try {
+          tutorAudioPlayer.pause();
+          tutorAudioPlayer.src = 'data:audio/mpeg;base64,' + b64;
+          tutorAudioPlayer.playbackRate = rate || 1.03;
+          tutorAudioPlayer.onended = done;
+          tutorAudioPlayer.onerror = done;
+          const p = tutorAudioPlayer.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(() => done());
+          }
+        } catch (e) {
+          done();
         }
       }
 
@@ -8105,8 +8143,8 @@
             const opener = cfg.opener(AI_TUTOR_STATE.clientName);
             if (AI_TUTOR_STATE.callActive) {
               stopActiveListeningAndMic();
-              appendAiMessage('assistant', `🔄 **${cfg.label}:**\n"${opener}"`, opener);
-              speakTutorTurn(opener, () => {
+              appendAiMessage('assistant', `🔄 **${cfg.label}:**\n"${opener}"`, opener, false, { spanishCoach: '', englishPractice: opener });
+              playDualNeuralTurn({ spanishCoach: '', englishPractice: opener }, () => {
                 if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
               });
             } else {
@@ -8157,8 +8195,8 @@
 
         if (AI_TUTOR_STATE.callActive) {
           stopActiveListeningAndMic();
-          appendAiMessage('assistant', `${isKids ? '🌟' : '💼'} **Modo ${isKids ? 'Kids' : 'Adultos y Empresas'} Activado:**\n"${opener}"`, opener);
-          speakTutorTurn(opener, () => {
+          appendAiMessage('assistant', `${isKids ? '🌟' : '💼'} **Modo ${isKids ? 'Kids' : 'Adultos y Empresas'} Activado:**\n"${opener}"`, opener, false, { spanishCoach: '', englishPractice: opener });
+          playDualNeuralTurn({ spanishCoach: '', englishPractice: opener }, () => {
             if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
           });
         } else {
@@ -8266,26 +8304,16 @@
         }
       }
 
-      // Cheerful, Warm, Didactic Female Voice Delivery (Sentence-chunked to avoid TTS clipping)
-      function speakTutorTurn(textToSpeak, onFinished) {
+      // Cheerful Dual-Voice Neural Audio Player (Joyful Latina Spanish + Joyful American English!)
+      async function playDualNeuralTurn(opts, onFinished) {
         if (speechWatchdogTimer) { clearTimeout(speechWatchdogTimer); speechWatchdogTimer = null; }
-        const cleanSpeech = String(textToSpeak || '')
-          .replace(/\*\*/g, '')
-          .replace(/[✓💡🎯📚💬📝✨📊🎙️🧠📞🗣️💼✈️🌟🦁🍕👨‍👩‍👧🦸⭐🔄]/g, '')
-          .replace(/\s+/g, ' ')
-          .trim();
-        AI_TUTOR_STATE.lastSpokenReply = cleanSpeech || AI_TUTOR_STATE.lastSpokenReply;
+        const spanishCoach = String(opts.spanishCoach || '').trim();
+        const englishPractice = String(opts.englishPractice || opts.fallbackText || '').trim();
+        let esB64 = opts.esAudioB64 || null;
+        let enB64 = opts.enAudioB64 || null;
 
-        setCallStageState(
-          'speaking',
-          AI_TUTOR_STATE.edition === 'kids' ? '🌟 Teacher hablando contigo...' : '🔊 Tutor IA respondiéndote en vivo...',
-          'TUTOR IA • VOZ EN VIVO',
-          '"' + cleanSpeech + '"'
-        );
-
-        const isKids = AI_TUTOR_STATE.edition === 'kids';
-        const rate = AI_TUTOR_STATE.slowSpeech ? 0.80 : (isKids ? 0.92 : 0.98);
-        const pitch = isKids ? 1.18 : 1.13;
+        AI_TUTOR_STATE.lastSpokenObj = { spanishCoach, englishPractice, esAudioB64: esB64, enAudioB64: enB64 };
+        AI_TUTOR_STATE.lastSpokenReply = (spanishCoach ? spanishCoach + ' ' : '') + englishPractice;
 
         let doneCalled = false;
         const finishOnce = () => {
@@ -8295,60 +8323,86 @@
           if (typeof onFinished === 'function') onFinished();
         };
 
-        const estMs = Math.min(18000, Math.max(3000, cleanSpeech.length * 74));
-        speechWatchdogTimer = setTimeout(finishOnce, estMs);
-
-        if (!AI_TUTOR_STATE.autoVoice && !AI_TUTOR_STATE.callActive) {
+        if (!AI_TUTOR_STATE.autoVoice && !AI_TUTOR_STATE.callActive && !opts.forcePlay) {
           finishOnce();
           return;
         }
 
-        if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
-          try {
-            window.speechSynthesis.cancel();
-            // Split into crisp sentences so prosody stays upbeat & Chrome never hits the 15s TTS cutoff
-            const sentences = cleanSpeech.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanSpeech];
-            const femVoice = selectFemaleVoice('en');
-            let idx = 0;
-            const speakNextChunk = () => {
-              if (!AI_TUTOR_STATE.callActive && idx > 0 && !AI_TUTOR_STATE.autoVoice) {
-                finishOnce();
-                return;
-              }
-              if (idx >= sentences.length) {
-                finishOnce();
-                return;
-              }
-              const chunk = sentences[idx++].trim();
-              if (!chunk) { speakNextChunk(); return; }
-              const u = new SpeechSynthesisUtterance(chunk);
-              u.lang = 'en-US';
-              u.rate = rate;
-              u.pitch = pitch;
-              if (femVoice) u.voice = femVoice;
-              u.onend = speakNextChunk;
-              u.onerror = speakNextChunk;
-              window.speechSynthesis.speak(u);
-            };
-            speakNextChunk();
-            return;
-          } catch (e) {}
+        const speedRate = opts.customRate || (AI_TUTOR_STATE.slowSpeech ? 0.86 : 1.03);
+
+        if (!esB64 && !enB64) {
+          setCallStageState('connecting', '✨ Preparando voz alegre del Tutor IA...', 'TUTOR IA', '"' + (englishPractice || spanishCoach) + '"');
+          const [fetchedEs, fetchedEn] = await Promise.all([
+            spanishCoach ? fetchNeuralTtsBase64(spanishCoach, 'es') : Promise.resolve(null),
+            englishPractice ? fetchNeuralTtsBase64(englishPractice, 'en') : Promise.resolve(null)
+          ]);
+          esB64 = fetchedEs;
+          enB64 = fetchedEn;
+          AI_TUTOR_STATE.lastSpokenObj.esAudioB64 = esB64;
+          AI_TUTOR_STATE.lastSpokenObj.enAudioB64 = enB64;
         }
-        setTimeout(finishOnce, 1000);
+
+        speechWatchdogTimer = setTimeout(finishOnce, 26000);
+
+        if (esB64 || enB64) {
+          if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+          if (esB64) {
+            setCallStageState(
+              'speaking',
+              '🇪🇸 Tutor IA explicándote con voz alegre...',
+              'TUTOR IA • GUÍA DIDÁCTICA BILINGÜE',
+              '"' + spanishCoach + '"'
+            );
+            playSingleMp3Base64(esB64, speedRate, () => {
+              if (!AI_TUTOR_STATE.callActive && !opts.forcePlay && !AI_TUTOR_STATE.autoVoice) {
+                finishOnce();
+                return;
+              }
+              if (enB64) {
+                setCallStageState(
+                  'speaking',
+                  '🇺🇸 Tutor IA practicando inglés contigo...',
+                  'TUTOR IA • ENGLISH PRACTICE',
+                  '"' + englishPractice + '"'
+                );
+                playSingleMp3Base64(enB64, speedRate, finishOnce);
+              } else {
+                finishOnce();
+              }
+            });
+            return;
+          }
+          if (enB64) {
+            setCallStageState(
+              'speaking',
+              '🇺🇸 Tutor IA hablándote en inglés...',
+              'TUTOR IA • ENGLISH VOICE',
+              '"' + englishPractice + '"'
+            );
+            playSingleMp3Base64(enB64, speedRate, finishOnce);
+            return;
+          }
+        }
+
+        // Offline fallback only if cloud neural voice is unreachable
+        const cleanSpeech = (englishPractice || spanishCoach).replace(/\*\*/g, '').trim();
+        setCallStageState('speaking', '🔊 Tutor IA hablándote...', 'TUTOR IA', '"' + cleanSpeech + '"');
+        const isKids = AI_TUTOR_STATE.edition === 'kids';
+        speakText(cleanSpeech, AI_TUTOR_STATE.slowSpeech ? 0.82 : 0.98, 'en-US', finishOnce, isKids ? 1.2 : 1.15);
       }
 
-      // Hands-Free Automatic Voice Activity Detection (VAD) + Local Whisper STT (No buttons needed!)
-      async function startHandsFreeWhisperVadTurn() {
-        if (!AI_TUTOR_STATE.callActive || AI_TUTOR_STATE.callMuted) return;
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-          setCallStageState('idle', '🎙️ Activa el permiso de micrófono en tu navegador para hablar manos libres', 'PERMISO DE MICRÓFONO', null);
+      // Instant Hands-Free Cloud Whisper VAD Loop (Understands Spanish, English & Spanglish with ZERO delay!)
+      async function listenForCallerTurn() {
+        if (!AI_TUTOR_STATE.callActive || AI_TUTOR_STATE.callMuted) {
+          setCallStageState('idle', '🔇 Micrófono silenciado • Toca 🔇 para reactivar tu voz', 'MICRÓFONO EN PAUSA', null);
           return;
         }
 
-        if (!whisperReady) {
-          setCallStageState('connecting', '⚡ Activando motor de voz inteligente manos libres (1 seg)...', 'PREPARANDO VOZ HD', 'Preparing instant hands-free voice recognition...');
-          await ensureLocalWhisperReady();
-          if (!AI_TUTOR_STATE.callActive || AI_TUTOR_STATE.callMuted) return;
+        stopActiveListeningAndMic();
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          setCallStageState('idle', '🎙️ Permite el acceso al micrófono en tu navegador para hablar en vivo', 'PERMISO DE MICRÓFONO', null);
+          return;
         }
 
         try {
@@ -8379,16 +8433,17 @@
 
           let userHasSpoken = false;
           let voiceFrames = 0;
-          let noiseFloor = 0.012;
+          let noiseFloor = 0.008;
+          let peakRms = 0.015;
           let calibSamples = [];
           let lastSpeechTime = Date.now();
           const turnStartTime = Date.now();
 
           setCallStageState(
             'listening',
-            '🎙️ Te escucho • Habla normal (te responderé al instante cuando hagas una pausa)',
-            'TÚ • MICRÓFONO ABIERTO MANOS LIBRES',
-            'Speak naturally in English... I will reply automatically right after you finish speaking!'
+            '🎙️ Te escucho (Español o Inglés) • Te respondo apenas dejes de hablar',
+            'TÚ • MICRÓFONO BILINGÜE ACTIVO',
+            'Habla con naturalidad en inglés o español... te responderé al instante cuando hagas una pausa.'
           );
 
           mr.onstop = async () => {
@@ -8401,21 +8456,59 @@
 
             if (!AI_TUTOR_STATE.callActive || !userHasSpoken || !capturedChunks.length) {
               if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
-                setTimeout(() => startHandsFreeWhisperVadTurn(), 200);
+                setTimeout(() => listenForCallerTurn(), 160);
               }
               return;
             }
 
-            setCallStageState('connecting', '✨ Escuché tu frase • Respondiéndote...', 'PROCESANDO TU VOZ...', 'Understanding what you said...');
-            const blob = new Blob(capturedChunks, { type: mime });
-            const transcript = await transcribeAudioBlobLocally(blob);
+            setCallStageState('connecting', '✨ Escuché lo que dijiste • Respondiéndote...', 'PROCESANDO TU VOZ BILINGÜE...', 'Entendiendo tu mensaje...');
+            try {
+              const blob = new Blob(capturedChunks, { type: mime });
+              const audioBase64 = await blobToBase64(blob);
+              const recentHist = AI_TUTOR_STATE.history.slice(-10).map(h => ({ role: h.role, text: h.plainText || h.text }));
+              const res = await fetch(CLOUD_VOICE_API + '/voice-turn', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  audioBase64,
+                  edition: AI_TUTOR_STATE.edition,
+                  scenario: AI_TUTOR_STATE.scenario,
+                  level: AI_TUTOR_STATE.level,
+                  explainLang: AI_TUTOR_STATE.explainLang,
+                  clientName: AI_TUTOR_STATE.clientName,
+                  clientGoal: AI_TUTOR_STATE.clientGoal,
+                  history: recentHist
+                })
+              });
 
-            if (!AI_TUTOR_STATE.callActive) return;
-            if (transcript && transcript.length >= 2) {
-              handleAiTutorSend(transcript, true);
-            } else if (!AI_TUTOR_STATE.callMuted) {
-              // Ambient noise only — immediately keep listening hands-free!
-              startHandsFreeWhisperVadTurn();
+              if (!AI_TUTOR_STATE.callActive) return;
+
+              if (res.ok) {
+                const data = await res.json();
+                if (data && data.ok && !data.emptySpeech && data.transcript) {
+                  quietTurnStreak = 0;
+                  renderCloudTutorTurn(data.transcript, data, true);
+                  return;
+                }
+              }
+
+              quietTurnStreak++;
+              if (quietTurnStreak >= 2 && voiceFrames >= 10) {
+                quietTurnStreak = 0;
+                const helpEs = '¡Hola! Escuché tu micrófono un poquito bajito, ¿puedes acercarte un poco más y repetirme lo que me decías?';
+                const helpEn = 'Could you repeat that a little closer to your microphone? I am ready to listen!';
+                playDualNeuralTurn({ spanishCoach: helpEs, englishPractice: helpEn }, () => {
+                  if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
+                });
+                return;
+              }
+              if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
+                listenForCallerTurn();
+              }
+            } catch (err) {
+              if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
+                listenForCallerTurn();
+              }
             }
           };
 
@@ -8428,162 +8521,62 @@
             for (let i = 0; i < timeData.length; i++) sumSq += timeData[i] * timeData[i];
             const rms = Math.sqrt(sumSq / timeData.length);
 
-            // Live equalizer visualization
             analyser.getByteFrequencyData(freqData);
             bars.forEach((bar, idx) => {
               const val = freqData[idx % freqData.length] || 0;
               bar.style.height = Math.max(6, Math.min(30, Math.round((val / 255) * 30))) + 'px';
             });
 
-            if (calibSamples.length < 5) {
+            if (calibSamples.length < 6) {
               calibSamples.push(rms);
               const avg = calibSamples.reduce((a, b) => a + b, 0) / calibSamples.length;
-              noiseFloor = Math.min(0.032, Math.max(0.009, avg * 1.55));
+              noiseFloor = Math.min(0.024, Math.max(0.0025, avg * 1.45));
             }
 
-            const threshold = Math.max(0.019, noiseFloor + 0.011);
+            const startThreshold = Math.max(0.0068, noiseFloor * 1.7 + 0.003);
+            const activeThreshold = userHasSpoken
+              ? Math.max(startThreshold * 0.85, Math.min(0.032, peakRms * 0.28))
+              : startThreshold;
             const now = Date.now();
 
-            if (rms > threshold) {
+            if (rms > activeThreshold) {
               voiceFrames++;
+              if (rms > peakRms) peakRms = rms;
               lastSpeechTime = now;
-              if (voiceFrames >= 4 && !userHasSpoken) {
+              if (voiceFrames >= 3 && !userHasSpoken) {
                 userHasSpoken = true;
                 setCallStageState(
                   'listening',
-                  '🎙️ ¡Te estoy escuchando! Sigue hablando con confianza...',
+                  '🎙️ ¡Te estoy escuchando! Habla con confianza en español o inglés...',
                   'TÚ • HABLANDO EN VIVO',
-                  'Listening to your voice... pause for 1 second when you finish your thought!'
+                  'Escuchando tu voz... haz una pausa breve (~1 seg) cuando termines tu frase.'
                 );
               }
-            } else if (userHasSpoken && (now - lastSpeechTime >= 1050)) {
-              // 1.05s pause detected after speaking -> AUTO-SEND immediately without touching any button!
+            } else if (userHasSpoken && (now - lastSpeechTime >= 920)) {
               clearInterval(vadIntervalTimer);
               vadIntervalTimer = null;
               try { aiMediaRecorder.stop(); } catch (e) {}
-            } else if (userHasSpoken && (now - turnStartTime >= 18000)) {
+            } else if (userHasSpoken && (now - turnStartTime >= 15000)) {
               clearInterval(vadIntervalTimer);
               vadIntervalTimer = null;
               try { aiMediaRecorder.stop(); } catch (e) {}
             }
           }, 45);
         } catch (err) {
-          setCallStageState('idle', '🎙️ Permite el acceso al micrófono en el navegador para hablar manos libres', 'PERMISO DE MICRÓFONO', null);
-        }
-      }
-
-      function listenForCallerTurn() {
-        if (!AI_TUTOR_STATE.callActive || AI_TUTOR_STATE.callMuted) {
-          setCallStageState('idle', '🔇 Micrófono silenciado • Toca 🔇 para reactivar tu voz', 'MICRÓFONO EN PAUSA', null);
-          return;
-        }
-
-        stopActiveListeningAndMic();
-
-        if (useLocalWhisperVad) {
-          startHandsFreeWhisperVadTurn();
-          return;
-        }
-
-        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SR) {
-          useLocalWhisperVad = true;
-          startHandsFreeWhisperVadTurn();
-          return;
-        }
-
-        setCallStageState(
-          'listening',
-          '🎙️ Tu turno • Solo habla (te responderé al instante cuando dejes de hablar)',
-          'TÚ • ESCUCHANDO MANOS LIBRES',
-          'Listening hands-free... just speak naturally!'
-        );
-
-        const rec = new SR();
-        aiActiveRec = rec;
-        rec.lang = 'en-US';
-        rec.interimResults = true;
-        rec.continuous = true;
-        rec.maxAlternatives = 1;
-
-        let capturedText = '';
-        let submittedTurn = false;
-
-        const submitCapturedNow = () => {
-          if (submittedTurn) return;
-          const clean = capturedText.trim();
-          if (!clean) return;
-          submittedTurn = true;
-          if (srAutoSendTimer) { clearTimeout(srAutoSendTimer); srAutoSendTimer = null; }
-          stopActiveListeningAndMic();
-          handleAiTutorSend(clean, true);
-        };
-
-        rec.onresult = (ev) => {
-          let full = '';
-          for (let i = 0; i < ev.results.length; i++) {
-            full += ev.results[i][0].transcript + ' ';
-          }
-          capturedText = full.trim();
-          if (capturedText) {
-            const cap = document.getElementById('callCaptionText');
-            if (cap) cap.textContent = '🗣️ "' + capturedText + '..."';
-            if (srAutoSendTimer) clearTimeout(srAutoSendTimer);
-            // Auto-respond 1.05 seconds right after the user stops speaking!
-            srAutoSendTimer = setTimeout(submitCapturedNow, 1050);
-          }
-        };
-
-        rec.onerror = (ev) => {
-          const code = ev && ev.error ? ev.error : '';
-          if (srAutoSendTimer) { clearTimeout(srAutoSendTimer); srAutoSendTimer = null; }
-          aiActiveRec = null;
-          if (!AI_TUTOR_STATE.callActive || submittedTurn) return;
-          if (code === 'network' || code === 'service-not-allowed') {
-            // Switch permanently in this session to Local Whisper + Web Audio VAD!
-            useLocalWhisperVad = true;
-            startHandsFreeWhisperVadTurn();
-          } else if (code === 'no-speech' || code === 'aborted') {
-            if (capturedText.trim()) {
-              submitCapturedNow();
-            } else if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
-              setTimeout(() => { if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn(); }, 220);
-            }
-          } else if (code === 'not-allowed' || code === 'audio-capture') {
-            setCallStageState('idle', '🎙️ Permite el micrófono en la barra del navegador para conversar por voz', 'PERMISO DE MICRÓFONO', null);
-          }
-        };
-
-        rec.onend = () => {
-          aiActiveRec = null;
-          if (submittedTurn || !AI_TUTOR_STATE.callActive || AI_TUTOR_STATE.callMuted) return;
-          if (capturedText.trim()) {
-            submitCapturedNow();
-          } else {
-            // Keep microphone continuously open while call is live!
-            setTimeout(() => {
-              if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted && !submittedTurn) listenForCallerTurn();
-            }, 220);
-          }
-        };
-
-        try {
-          rec.start();
-        } catch (e) {
-          aiActiveRec = null;
-          useLocalWhisperVad = true;
-          startHandsFreeWhisperVadTurn();
+          setCallStageState('idle', '🎙️ Permite el acceso al micrófono en el icono del candado de tu navegador', 'PERMISO DE MICRÓFONO', null);
         }
       }
 
       function startLiveVoiceCall() {
         if (AI_TUTOR_STATE.callActive) return;
+        unlockTutorAudioPlayer();
         AI_TUTOR_STATE.callActive = true;
         AI_TUTOR_STATE.callMuted = false;
         AI_TUTOR_STATE.callSeconds = 0;
         AI_TUTOR_STATE.callTurns = 0;
         AI_TUTOR_STATE.callCorrections = 0;
         AI_TUTOR_STATE.askedFollowUps = [];
+        quietTurnStreak = 0;
 
         const sumCard = document.getElementById('callSummaryCard');
         if (sumCard) sumCard.style.display = 'none';
@@ -8595,7 +8588,7 @@
         const muteBtn = document.getElementById('callMicTurnBtn');
         if (mainBtn) mainBtn.classList.add('in-call');
         if (mainTxt) mainTxt.textContent = appState.uiLang === 'es' ? 'Finalizar Llamada' : 'End Call';
-        if (statusLbl) statusLbl.textContent = appState.uiLang === 'es' ? 'EN LLAMADA • MANOS LIBRES' : 'LIVE CALL • HANDS-FREE';
+        if (statusLbl) statusLbl.textContent = appState.uiLang === 'es' ? 'EN LLAMADA • BILINGÜE HD' : 'LIVE CALL • BILINGUAL HD';
         if (timerEl) timerEl.textContent = '00:00';
         if (muteBtn) { muteBtn.classList.remove('muted'); muteBtn.textContent = '🔇'; }
 
@@ -8605,23 +8598,27 @@
           if (timerEl) timerEl.textContent = formatCallTime(AI_TUTOR_STATE.callSeconds);
         }, 1000);
 
-        setCallStageState('connecting', '📞 Conectando llamada manos libres con Tutor IA...', 'CONECTANDO...', 'Connecting hands-free live voice call...');
+        setCallStageState('connecting', '📞 Conectando con Tutor IA (Voz Alegre Bilingüe)...', 'CONECTANDO...', 'Conectando llamada en vivo...');
         playCallChime('connect');
 
         const cfg = getCurrentScenarioConfig();
-        AI_TUTOR_STATE.lastQuestionContext = cfg.context || 'general';
-        const openerText = cfg.opener(AI_TUTOR_STATE.clientName);
+        const isKids = AI_TUTOR_STATE.edition === 'kids';
+        const openerEs = AI_TUTOR_STATE.explainLang === 'en' ? '' : (isKids
+          ? `¡Hola${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! ¡Qué alegría jugar y aprender inglés contigo hoy! Háblame en español o en inglés cuando quieras.`
+          : `¡Hola${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! Qué alegría conversar contigo hoy. Puedes hablarme en español, en inglés o mezclando ambos, y yo te enseño paso a paso.`);
+        const openerEn = cfg.opener(AI_TUTOR_STATE.clientName);
         renderCallHints(cfg.hints);
 
-        setTimeout(() => {
-          if (!AI_TUTOR_STATE.callActive) return;
-          appendAiMessage('assistant', `📞 **Llamada en Vivo (${cfg.label})**\n"${openerText}"`, openerText);
-          speakTutorTurn(openerText, () => {
-            if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
-              listenForCallerTurn();
-            }
-          });
-        }, 480);
+        const displayMsg = openerEs
+          ? `📞 **Llamada Bilingüe Iniciada (${cfg.label})**\n🇪🇸 *${openerEs}*\n🇺🇸 **"${openerEn}"**`
+          : `📞 **Live Call Started (${cfg.label})**\n"${openerEn}"`;
+        appendAiMessage('assistant', displayMsg, openerEn, false, { spanishCoach: openerEs, englishPractice: openerEn });
+
+        playDualNeuralTurn({ spanishCoach: openerEs, englishPractice: openerEn }, () => {
+          if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
+            listenForCallerTurn();
+          }
+        });
       }
 
       function endLiveVoiceCall(silentExit) {
@@ -8630,7 +8627,7 @@
         if (callTimerInterval) { clearInterval(callTimerInterval); callTimerInterval = null; }
         if (speechWatchdogTimer) { clearTimeout(speechWatchdogTimer); speechWatchdogTimer = null; }
         stopActiveListeningAndMic();
-        if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+        stopTutorAudioPlayback();
         if (!silentExit) playCallChime('hangup');
 
         const mainBtn = document.getElementById('callMainActionBtn');
@@ -8726,7 +8723,7 @@
         }
       }
 
-      function appendAiMessage(role, text, speakableText, skipHistory) {
+      function appendAiMessage(role, text, speakableText, skipHistory, voicePayload) {
         const stream = document.getElementById('aiChatStream');
         if (!stream) return;
         const msg = document.createElement('div');
@@ -8736,23 +8733,30 @@
         bubble.innerHTML = formatAiHtml(text);
         msg.appendChild(bubble);
 
-        const speechSource = speakableText || text.replace(/\*\*/g, '').replace(/[✓💡🎯📚💬📝✨📊🎙️🧠📞🗣️💼✈️🌟🦁🍕👨‍👩‍👧🦸⭐🔄]/g, '');
+        const speechSource = speakableText || text.replace(/\*\*/g, '').replace(/[✓💡🎯📚💬📝✨📊🎙️🧠📞🗣️💼✈️🌟🦁🍕👨‍👩‍👧🦸⭐🔄🇪🇸🇺🇸]/g, '');
 
         if (role === 'assistant') {
           const actions = document.createElement('div');
           actions.className = 'ai-msg-actions';
-          const isKids = AI_TUTOR_STATE.edition === 'kids';
+          const vObj = voicePayload || { spanishCoach: '', englishPractice: speechSource };
+
           const playBtn = document.createElement('button');
           playBtn.type = 'button';
           playBtn.className = 'ai-mini-btn';
           playBtn.textContent = '🔊 Escuchar (1×)';
-          playBtn.addEventListener('click', () => speakText(speechSource, isKids ? 0.92 : 0.98, 'en-US', null, isKids ? 1.18 : 1.13));
+          playBtn.addEventListener('click', () => {
+            unlockTutorAudioPlayer();
+            playDualNeuralTurn({ ...vObj, forcePlay: true, customRate: 1.03 });
+          });
 
           const slowBtn = document.createElement('button');
           slowBtn.type = 'button';
           slowBtn.className = 'ai-mini-btn';
-          slowBtn.textContent = '🐢 Didáctico (0.8×)';
-          slowBtn.addEventListener('click', () => speakText(speechSource, 0.80, 'en-US', null, isKids ? 1.18 : 1.13));
+          slowBtn.textContent = '🐢 Didáctico (0.85×)';
+          slowBtn.addEventListener('click', () => {
+            unlockTutorAudioPlayer();
+            playDualNeuralTurn({ ...vObj, forcePlay: true, customRate: 0.85 });
+          });
 
           actions.appendChild(playBtn);
           actions.appendChild(slowBtn);
@@ -8763,7 +8767,10 @@
         stream.scrollTop = stream.scrollHeight;
 
         if (!skipHistory) {
-          AI_TUTOR_STATE.history.push({ role, text, speak: speechSource });
+          const plainText = voicePayload
+            ? ((voicePayload.spanishCoach ? voicePayload.spanishCoach + ' ' : '') + (voicePayload.englishPractice || '')).trim()
+            : text.replace(/\*\*/g, '');
+          AI_TUTOR_STATE.history.push({ role, text, plainText, speak: speechSource });
           saveCurrentAiProfile();
         }
       }
@@ -9236,25 +9243,99 @@
         return buildSequentialDidacticReply(userMsg);
       }
 
-      async function handleAiTutorSend(text, fromVoiceCall) {
-        const clean = (text || '').trim();
-        if (!clean) return;
-        stopActiveListeningAndMic();
+      function renderCloudTutorTurn(userTranscript, cloudData, fromVoiceCall) {
         AI_TUTOR_STATE.callTurns++;
-        appendAiMessage('user', clean);
-        const input = document.getElementById('aiComposerInput');
-        if (input) input.value = '';
+        if (AI_TUTOR_STATE.edition === 'kids') {
+          AI_TUTOR_STATE.kidsCallStars++;
+          playCallChime('star');
+          updateAiMemoryBadge();
+        }
 
-        setCallStageState('connecting', '✨ Tutor IA respondiéndote...', 'TÚ DIJISTE', '"' + clean + '"');
-        const reply = await askCloudOrLocalTutor(clean);
-        appendAiMessage('assistant', reply.text, reply.speak);
+        appendAiMessage('user', userTranscript);
+
+        const localCorr = detectEnglishCorrections(userTranscript);
+        const cloudCorr = cloudData.correction && cloudData.correction.natural ? cloudData.correction : null;
+        if (cloudCorr) {
+          showLiveCorrectionBanner(cloudCorr.said || userTranscript, cloudCorr.natural, [cloudCorr.why || 'Forma natural en inglés']);
+        } else {
+          showLiveCorrectionBanner(userTranscript, localCorr.improved, localCorr.notes);
+        }
+
+        if (Array.isArray(cloudData.hints) && cloudData.hints.length) {
+          renderCallHints(cloudData.hints);
+        }
+
+        const esCoach = String(cloudData.spanishCoach || '').trim();
+        const enPrac = String(cloudData.englishPractice || '').trim();
+        const formattedText = esCoach
+          ? `🇪🇸 **Guía Didáctica:** ${esCoach}\n\n🇺🇸 **Práctica en Inglés:** **"${enPrac}"**`
+          : `🇺🇸 **Tutor IA:** "${enPrac}"`;
+
+        const voicePayload = {
+          spanishCoach: esCoach,
+          englishPractice: enPrac,
+          esAudioB64: cloudData.esAudioB64 || null,
+          enAudioB64: cloudData.enAudioB64 || null
+        };
+
+        appendAiMessage('assistant', formattedText, enPrac, false, voicePayload);
 
         if (AI_TUTOR_STATE.callActive || fromVoiceCall || AI_TUTOR_STATE.autoVoice) {
-          speakTutorTurn(reply.speak, () => {
+          playDualNeuralTurn(voicePayload, () => {
             if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
               listenForCallerTurn();
             } else if (!AI_TUTOR_STATE.callActive) {
-              setCallStageState('idle', '📞 Toca «Iniciar Llamada» para conversar manos libres sin tocar botones', 'TUTOR IA', '"' + (reply.speak || '') + '"');
+              setCallStageState('idle', '📞 Toca «Iniciar Llamada» para conversar manos libres en español e inglés', 'TUTOR IA', '"' + (enPrac || esCoach) + '"');
+            }
+          });
+        }
+      }
+
+      async function handleAiTutorSend(text, fromVoiceCall) {
+        const clean = (text || '').trim();
+        if (!clean) return;
+        unlockTutorAudioPlayer();
+        stopActiveListeningAndMic();
+        const input = document.getElementById('aiComposerInput');
+        if (input) input.value = '';
+
+        setCallStageState('connecting', '✨ Tutor IA preparando respuesta bilingüe...', 'TÚ DIJISTE', '"' + clean + '"');
+
+        // Primary: Cloudflare Workers AI (Llama 3.3 70B Bilingual Didactic Coach + Dual Cheerful Neural Voices!)
+        try {
+          const recentHist = AI_TUTOR_STATE.history.slice(-10).map(h => ({ role: h.role, text: h.plainText || h.text }));
+          const res = await fetch(CLOUD_VOICE_API + '/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              text: clean,
+              edition: AI_TUTOR_STATE.edition,
+              scenario: AI_TUTOR_STATE.scenario,
+              level: AI_TUTOR_STATE.level,
+              explainLang: AI_TUTOR_STATE.explainLang,
+              clientName: AI_TUTOR_STATE.clientName,
+              clientGoal: AI_TUTOR_STATE.clientGoal,
+              history: recentHist
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok && (data.englishPractice || data.spanishCoach)) {
+              renderCloudTutorTurn(clean, data, fromVoiceCall);
+              return;
+            }
+          }
+        } catch (err) {}
+
+        // Offline Fallback
+        AI_TUTOR_STATE.callTurns++;
+        appendAiMessage('user', clean);
+        const reply = await askCloudOrLocalTutor(clean);
+        appendAiMessage('assistant', reply.text, reply.speak, false, { spanishCoach: '', englishPractice: reply.speak });
+        if (AI_TUTOR_STATE.callActive || fromVoiceCall || AI_TUTOR_STATE.autoVoice) {
+          playDualNeuralTurn({ spanishCoach: '', englishPractice: reply.speak }, () => {
+            if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
+              listenForCallerTurn();
             }
           });
         }
@@ -9333,7 +9414,7 @@
             stopActiveListeningAndMic();
             setCallStageState('idle', '🔇 Micrófono en pausa • Toca 🎙️ para reanudar manos libres', 'MICRÓFONO EN PAUSA', null);
           } else {
-            if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+            stopTutorAudioPlayback();
             listenForCallerTurn();
           }
         });
@@ -9342,8 +9423,10 @@
       const callRepeatBtn = document.getElementById('callRepeatBtn');
       if (callRepeatBtn) {
         callRepeatBtn.addEventListener('click', () => {
+          unlockTutorAudioPlayer();
           stopActiveListeningAndMic();
-          speakTutorTurn(AI_TUTOR_STATE.lastSpokenReply, () => {
+          const lastObj = AI_TUTOR_STATE.lastSpokenObj || { spanishCoach: '', englishPractice: AI_TUTOR_STATE.lastSpokenReply };
+          playDualNeuralTurn({ ...lastObj, forcePlay: true }, () => {
             if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
           });
         });
