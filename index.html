@@ -1945,7 +1945,76 @@
     /* ============================================================
     /* ============================================================
        TUTOR IA — LIVE PHONE / VOICE CALL STUDIO (#view-aitutor)
+       (WITH KIDS EDITION & EXECUTIVE ADULT/CORPORATE EDITION)
        ============================================================ */
+    .tutor-edition-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .tutor-edition-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 20px;
+      border-radius: 20px;
+      border: 2px solid #d5dfe9;
+      background: #ffffff;
+      color: #0f1d30;
+      text-align: left;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+    .tutor-edition-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+    }
+    .tutor-edition-card.ed-kids.active {
+      background: linear-gradient(135deg, #0284c7 0%, #6366f1 55%, #ec4899 100%);
+      border-color: #fde047;
+      color: #ffffff;
+      box-shadow: 0 16px 34px rgba(99, 102, 241, 0.28);
+    }
+    .tutor-edition-card.ed-adult.active {
+      background: linear-gradient(135deg, #09121f 0%, #132944 58%, #138262 100%);
+      border-color: #df911c;
+      color: #ffffff;
+      box-shadow: 0 16px 34px rgba(15, 29, 48, 0.26);
+    }
+    .tutor-edition-card h3 {
+      font-size: 1.04rem;
+      margin: 0 0 2px;
+      color: inherit;
+    }
+    .tutor-edition-card p {
+      font-size: 0.79rem;
+      margin: 0;
+      color: #64748b;
+      line-height: 1.35;
+    }
+    .tutor-edition-card.active p {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .tutor-edition-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+      background: #f1f5f9;
+      color: #0f1d30;
+    }
+    .tutor-edition-card.ed-kids.active .tutor-edition-pill {
+      background: #fde047;
+      color: #78350f;
+    }
+    .tutor-edition-card.ed-adult.active .tutor-edition-pill {
+      background: #df911c;
+      color: #09121f;
+    }
+
     .ai-tutor-shell {
       display: grid;
       grid-template-columns: minmax(0, 1.28fr) minmax(340px, 0.92fr);
@@ -1970,7 +2039,14 @@
       gap: 18px;
       position: relative;
       overflow: hidden;
-      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+      transition: background 0.4s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .tutor-call-stage[data-tutor-edition="kids"] {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(253, 224, 71, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 84% 80%, rgba(236, 72, 153, 0.26) 0%, transparent 50%),
+        linear-gradient(160deg, #1e1b4b 0%, #1d4ed8 54%, #0284c7 100%);
+      border: 2px solid rgba(253, 224, 71, 0.65);
     }
     .tutor-call-stage[data-call-state="speaking"] {
       border-color: rgba(16, 185, 129, 0.55);
@@ -2518,6 +2594,7 @@
       width: 100%;
     }
     @media (max-width: 980px) {
+      .tutor-edition-switcher { grid-template-columns: 1fr; }
       .ai-tutor-shell { grid-template-columns: 1fr; }
       .ai-chat-main { min-height: 520px; }
       .ai-chat-stream { max-height: 360px; }
@@ -3311,7 +3388,10 @@
             <h2 style="font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 8px;color:#ffffff" data-i18n="kidsHeroTitle">Play, Listen &amp; Learn English with Fun Colors!</h2>
             <p style="margin:0;color:rgba(255,255,255,0.95);font-size:0.98rem" data-i18n="kidsHeroSub">Interactive games, friendly audio (Normal &amp; 0.7× Turtle Speed), and brand-new Kids tests that never repeat!</p>
           </div>
-          <div class="kids-star-pill" id="kidsStarCounter">⭐ 0 Stars Earned</div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+            <div class="kids-star-pill" id="kidsStarCounter">⭐ 0 Stars Earned</div>
+            <button type="button" class="btn-amber" style="border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,0.18)" id="kidsOpenAiCallBtn" data-i18n="kidsAiCallCta">📞 Llamada con Tutor IA Kids →</button>
+          </div>
         </div>
 
         <div class="view-heading-center" style="margin-bottom:16px">
@@ -3436,6 +3516,7 @@
             <div style="display:flex;flex-wrap:wrap;gap:10px">
               <button type="button" class="btn-amber" id="adultLaunchTestBtn" data-i18n="adultLaunchTest">Start Corporate / Adult Test →</button>
               <button type="button" class="btn-emerald" id="adultBookBtn" data-i18n="adultBookCta">Schedule Executive Session</button>
+              <button type="button" class="btn-ocean" id="adultOpenAiCallBtn" data-i18n="adultAiCallCta">📞 Tutor IA Empresarial (Llamada)</button>
               <button type="button" class="btn-outline" style="background:rgba(255,255,255,0.08);color:#f8fafc;border-color:rgba(255,255,255,0.28)" id="adultRequestProposalBtn" data-i18n="adultProposalCta">Request B2B Proposal</button>
             </div>
           </div>
@@ -3630,33 +3711,45 @@
           <button type="button" class="btn-outline" style="padding:8px 15px;font-size:0.86rem;background:#ffffff" data-go-view="home" data-i18n="backHome">← Back to Home</button>
           <div class="pill-switcher">
             <button type="button" class="switch-pill active" data-go-view="aitutor" data-i18n="navAiTutor">📞 Tutor IA</button>
+            <button type="button" class="switch-pill" data-go-view="kids" data-i18n="navKids">🎨 Kids World</button>
             <button type="button" class="switch-pill" data-go-view="adult" data-i18n="navAdult">💼 Adults &amp; Corporate</button>
             <button type="button" class="switch-pill" data-go-view="section1" data-i18n="navS1">1. Level Test</button>
-            <button type="button" class="switch-pill" data-go-view="section4" data-i18n="navS4">4. Practice Hub</button>
           </div>
+        </div>
+
+        <!-- EDITION SWITCHER: KIDS EDITION vs ADULT & CORPORATE EDITION -->
+        <div class="tutor-edition-switcher" role="tablist" aria-label="Tutor IA Edition">
+          <button type="button" class="tutor-edition-card ed-adult active" id="tutorEdAdultBtn" data-tutor-ed="adult">
+            <div>
+              <h3 data-i18n="tutorEdAdultTitle">💼 Tutor IA — Adultos y Empresarial</h3>
+              <p data-i18n="tutorEdAdultDesc">Conversación fluida, reuniones, entrevistas y corrección ejecutiva al instante cuando dejas de hablar.</p>
+            </div>
+            <span class="tutor-edition-pill" data-i18n="tutorEdAdultBadge">CEFR A1–C1</span>
+          </button>
+
+          <button type="button" class="tutor-edition-card ed-kids" id="tutorEdKidsBtn" data-tutor-ed="kids">
+            <div>
+              <h3 data-i18n="tutorEdKidsTitle">🌟 Tutor IA — Versión Kids (Niños 6–12)</h3>
+              <p data-i18n="tutorEdKidsDesc">Voz alegre y súper didáctica, juegos hablados de animales, colores, familia y premios con estrellas.</p>
+            </div>
+            <span class="tutor-edition-pill" data-i18n="tutorEdKidsBadge">Pre-A1–A2 ★</span>
+          </button>
         </div>
 
         <div class="ai-tutor-shell">
           <!-- LEFT STAGE: REALISTIC LIVE PHONE CALL SCREEN -->
-          <div class="tutor-call-stage" id="tutorCallStage" data-call-active="false" data-call-state="idle">
+          <div class="tutor-call-stage" id="tutorCallStage" data-tutor-edition="adult" data-call-active="false" data-call-state="idle">
             <div>
               <div class="call-hud-top">
                 <div class="call-status-pill">
                   <span class="call-status-dot"></span>
-                  <span id="callStatusLabel">DISPONIBLE • VOZ HD</span>
+                  <span id="callStatusLabel">DISPONIBLE • MANOS LIBRES</span>
                   <span class="call-timer-mono" id="callTimerDisplay">00:00</span>
                 </div>
                 <span class="exec-level-tag" id="callLevelBadge">CEFR B1–B2</span>
               </div>
 
-              <div class="call-scenario-bar" id="callScenarioBar" style="margin-top:12px">
-                <button type="button" class="call-scenario-chip active" data-call-scenario="free_talk">🗣️ Conversación Libre</button>
-                <button type="button" class="call-scenario-chip" data-call-scenario="job_interview">💼 Entrevista Laboral</button>
-                <button type="button" class="call-scenario-chip" data-call-scenario="business_meeting">📊 Reunión Ejecutiva</button>
-                <button type="button" class="call-scenario-chip" data-call-scenario="travel">✈️ Viajes y Aeropuerto</button>
-                <button type="button" class="call-scenario-chip" data-call-scenario="homework">📚 Tareas de Inglés</button>
-                <button type="button" class="call-scenario-chip" data-call-scenario="pronunciation">🎯 Pronunciación</button>
-              </div>
+              <div class="call-scenario-bar" id="callScenarioBar" style="margin-top:12px"></div>
             </div>
 
             <div class="call-persona-center">
@@ -3667,9 +3760,9 @@
                   <img src="" data-kris-photo="true" alt="Tutor IA" />
                 </div>
               </div>
-              <h2 class="call-persona-name">Tutor IA</h2>
-              <div class="call-persona-role">English Speaking Coach • Voz Femenina Natural</div>
-              <div class="call-turn-banner" id="callTurnBanner">📞 Toca «Iniciar Llamada» para hablar en inglés en vivo</div>
+              <h2 class="call-persona-name" id="callPersonaName">Tutor IA — Adultos y Empresas</h2>
+              <div class="call-persona-role" id="callPersonaRole">Voz Femenina Alegre y Didáctica • Respuesta Instantánea Manos Libres</div>
+              <div class="call-turn-banner" id="callTurnBanner">📞 Toca «Iniciar Llamada» y habla sin tocar ningún otro botón</div>
 
               <div class="call-wave-bars" id="callWaveBars" aria-hidden="true">
                 <span class="call-wave-bar"></span><span class="call-wave-bar"></span><span class="call-wave-bar"></span><span class="call-wave-bar"></span>
@@ -3682,28 +3775,24 @@
             <div style="display:flex;flex-direction:column;gap:12px">
               <div class="call-captions-card" id="callCaptionsCard">
                 <span class="call-caption-speaker" id="callCaptionSpeaker">TUTOR IA • SUBTÍTULOS EN VIVO</span>
-                <div class="call-caption-text" id="callCaptionText">"Hi! Tap Start Voice Call below and speak to me naturally in English—just like a real phone call."</div>
+                <div class="call-caption-text" id="callCaptionText">"Hi there! Tap Start Voice Call once, speak naturally, and I will answer you right as soon as you pause!"</div>
               </div>
 
               <div class="call-hints-strip">
                 <div class="call-hints-label">
-                  <span>💡 Respuestas sugeridas (dila por voz o tócala para responder):</span>
+                  <span id="callHintsTitle">💡 Ideas para decir en voz alta (o toca una frase):</span>
                 </div>
-                <div class="call-hints-list" id="callHintsList">
-                  <button type="button" class="call-hint-pill" data-call-say="Hi! I am ready to practice my English speaking today.">🗣️ "Hi! I am ready to practice my English speaking today."</button>
-                  <button type="button" class="call-hint-pill" data-call-say="Can we simulate a job interview in English?">💼 "Can we simulate a job interview in English?"</button>
-                  <button type="button" class="call-hint-pill" data-call-say="Please help me practice my English homework.">📚 "Please help me practice my English homework."</button>
-                </div>
+                <div class="call-hints-list" id="callHintsList"></div>
               </div>
 
               <div class="call-controls-dock">
-                <button type="button" class="call-ctrl-btn" id="callMicTurnBtn" title="Hablar / Silenciar micrófono">🎙️</button>
                 <button type="button" class="call-primary-btn" id="callMainActionBtn">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                   <span id="callMainActionText" data-i18n="aiCallStart">Iniciar Llamada</span>
                 </button>
-                <button type="button" class="call-ctrl-btn" id="callRepeatBtn" title="Repetir última frase del Tutor IA">🔁</button>
-                <button type="button" class="call-ctrl-btn" id="callSpeedBtn" title="Cambiar velocidad de voz (1.0× / 0.8×)">1×</button>
+                <button type="button" class="call-ctrl-btn" id="callMicTurnBtn" title="Silenciar / Reactivar micrófono">🔇</button>
+                <button type="button" class="call-ctrl-btn" id="callRepeatBtn" title="Repetir última explicación">🔁</button>
+                <button type="button" class="call-ctrl-btn" id="callSpeedBtn" title="Velocidad de voz (1.0× / 0.8×)">1×</button>
                 <button type="button" class="call-ctrl-btn active-toggle" id="callCaptionsBtn" title="Mostrar u ocultar subtítulos en inglés">CC</button>
               </div>
             </div>
@@ -3712,19 +3801,18 @@
           <!-- RIGHT COMPANION PANEL: TRANSCRIPT, LIVE CORRECTIONS & PROFILE MEMORY -->
           <div class="ai-chat-main">
             <div class="tutor-panel-tabs">
-              <button type="button" class="tutor-panel-tab active" data-tutor-tab="transcript" data-i18n="aiTabChat">💬 Transcripción y Correcciones</button>
-              <button type="button" class="tutor-panel-tab" data-tutor-tab="settings" data-i18n="aiTabProfile">🧠 Perfil, Nivel y Tareas</button>
+              <button type="button" class="tutor-panel-tab active" data-tutor-tab="transcript" data-i18n="aiTabChat">💬 Conversación y Correcciones</button>
+              <button type="button" class="tutor-panel-tab" data-tutor-tab="settings" data-i18n="aiTabProfile">🧠 Memoria, Nivel y Tareas</button>
             </div>
 
-            <!-- TAB 1: LIVE TRANSCRIPT & FLUENCY FEEDBACK -->
+            <!-- TAB 1: LIVE TRANSCRIPT & FLUENCY FEEDBACK (NO SQUARE MIC BOX!) -->
             <div class="tutor-tab-pane active" id="tutorPaneTranscript">
               <div class="call-summary-card" id="callSummaryCard"></div>
               <div class="live-correction-banner" id="callLiveCorrectionBox"></div>
               <div class="ai-chat-stream" id="aiChatStream"></div>
 
               <form class="ai-composer" id="aiComposerForm">
-                <button type="button" class="ai-mic-btn" id="aiMicBtn" title="Hablar por micrófono">🎙️</button>
-                <input id="aiComposerInput" type="text" class="ai-composer-input" placeholder="Habla en la llamada o escribe en inglés aquí..." autocomplete="off" />
+                <input id="aiComposerInput" type="text" class="ai-composer-input" placeholder="En llamada solo habla (manos libres) o escribe aquí si prefieres teclado..." autocomplete="off" />
                 <button type="submit" class="btn-emerald" style="padding:10px 16px;font-size:0.86rem" id="aiSendBtn">Enviar ➤</button>
               </form>
             </div>
@@ -4418,6 +4506,7 @@
           kidsTestTitle: 'Didactic Kids Level Test (Pre-A1 to A2)',
           kidsTestSub: '8 interactive visual & audio questions in English with instant email report & follow-up.',
           kidsTestBtn: '🚀 Start New Kids Test',
+          kidsAiCallCta: '📞 Live Call: Kids AI Tutor →',
           kidsLblName: "Child's Name *",
           kidsLblEmail: "Parent's Email (for report) *",
           adultHeroTag: 'TEACHER KRIS • EXECUTIVE, ADULT & CORPORATE EDITION',
@@ -4425,7 +4514,14 @@
           adultHeroSub: 'Results-driven language coaching for executives, professionals, and corporate teams—combining live CEFR diagnostics, industry-specific simulations, and measurable HR reporting.',
           adultLaunchTest: 'Start Corporate / Adult Test →',
           adultBookCta: 'Schedule Executive Session',
+          adultAiCallCta: '📞 Executive AI Tutor (Live Call)',
           adultProposalCta: 'Request B2B Proposal',
+          tutorEdAdultTitle: '💼 AI Tutor — Adults & Corporate Edition',
+          tutorEdAdultDesc: 'Fluent conversation, meetings, interviews & instant didactic feedback as soon as you pause speaking.',
+          tutorEdAdultBadge: 'CEFR A1–C1',
+          tutorEdKidsTitle: '🌟 AI Tutor — Kids Edition (Ages 6–12)',
+          tutorEdKidsDesc: 'Cheerful, super didactic female voice with animals, colors, family, stories & star rewards.',
+          tutorEdKidsBadge: 'Pre-A1–A2 ★',
           execKpi1Title: 'CEFR A0–C1',
           execKpi1Sub: 'Standardized Placement & HR Reports',
           execKpi2Title: '100% Live Coaching',
@@ -4651,6 +4747,7 @@
           kidsTestTitle: 'Test Didáctico de Nivel para Niños (Pre-A1 a A2)',
           kidsTestSub: '8 preguntas interactivas visuales y con audio en inglés, con envío automático de resultados y seguimiento por correo.',
           kidsTestBtn: '🚀 Iniciar Nuevo Test Kids',
+          kidsAiCallCta: '📞 Llamada con Tutor IA Kids →',
           kidsLblName: 'Nombre del Niño o Niña *',
           kidsLblEmail: 'Correo del Padre/Madre (para el informe) *',
           adultHeroTag: 'TEACHER KRIS • EDICIÓN EJECUTIVA, ADULTOS Y EMPRESAS',
@@ -4658,7 +4755,14 @@
           adultHeroSub: 'Capacitación lingüística orientada a resultados para ejecutivos, profesionales y equipos corporativos: diagnóstico CEFR en vivo, simulaciones sectoriales e informes para RR. HH.',
           adultLaunchTest: 'Iniciar Test Adultos / Empresas →',
           adultBookCta: 'Agendar Sesión Ejecutiva',
+          adultAiCallCta: '📞 Tutor IA Empresarial (Llamada)',
           adultProposalCta: 'Solicitar Propuesta B2B',
+          tutorEdAdultTitle: '💼 Tutor IA — Adultos y Empresarial',
+          tutorEdAdultDesc: 'Conversación fluida, reuniones, entrevistas y corrección didáctica al instante cuando dejas de hablar.',
+          tutorEdAdultBadge: 'CEFR A1–C1',
+          tutorEdKidsTitle: '🌟 Tutor IA — Versión Kids (Niños 6–12)',
+          tutorEdKidsDesc: 'Voz alegre y súper didáctica, práctica hablada de animales, colores, familia y premios con estrellas.',
+          tutorEdKidsBadge: 'Pre-A1–A2 ★',
           execKpi1Title: 'CEFR A0–C1',
           execKpi1Sub: 'Diagnóstico Estandarizado e Informes RR. HH.',
           execKpi2Title: '100% Clases en Vivo',
@@ -5030,10 +5134,23 @@
         const voices = window.speechSynthesis.getVoices() || [];
         if (!voices.length) return null;
         const target = (langPrefix || 'en').toLowerCase();
-        const femaleHints = ['jenny', 'aria', 'michelle', 'zira', 'samantha', 'victoria', 'karen', 'moira', 'tessa', 'fiona', 'sabina', 'helena', 'paulina', 'monica', 'paloma', 'laura', 'female', 'woman', 'google us english'];
+        const maleAvoid = ['david', 'mark', 'guy', 'andrew', 'brian', 'christopher', 'eric', 'roger', 'steffan', 'daniel', 'george', 'james', 'richard', 'alex', 'fred', 'jorge', 'pablo', 'raul', 'thomas', 'liam', 'ryan'];
+        // Prioritize warm, cheerful, expressive Natural/Online female voices first!
+        const cheerfulFemalePriority = [
+          'emma online', 'ava online', 'aria online', 'jenny online', 'michelle online',
+          'sonia online', 'libby online', 'maisie online', 'ana online',
+          'emma', 'ava', 'aria', 'jenny', 'michelle', 'sonia',
+          'google us english', 'samantha', 'karen', 'tessa', 'victoria', 'moira',
+          'paulina', 'sabina', 'helena', 'paloma', 'monica', 'zira', 'female', 'woman'
+        ];
         const matchingLang = voices.filter(v => (v.lang || '').toLowerCase().startsWith(target));
-        const pool = matchingLang.length ? matchingLang : voices;
-        for (const hint of femaleHints) {
+        const basePool = matchingLang.length ? matchingLang : voices;
+        const nonMalePool = basePool.filter(v => {
+          const nm = (v.name || '').toLowerCase();
+          return !maleAvoid.some(m => nm.includes(m));
+        });
+        const pool = nonMalePool.length ? nonMalePool : basePool;
+        for (const hint of cheerfulFemalePriority) {
           const found = pool.find(v => (v.name || '').toLowerCase().includes(hint));
           if (found) return found;
         }
@@ -5044,7 +5161,7 @@
         window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
       }
 
-      function speakText(text, rate, langCode, onEndCb) {
+      function speakText(text, rate, langCode, onEndCb, customPitch) {
         const r = rate || 0.96;
         const lang = langCode || 'en-US';
         if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
@@ -5054,17 +5171,15 @@
             const u = new SpeechSynthesisUtterance(cleanText);
             u.lang = lang;
             u.rate = r;
-            u.pitch = 1.07;
+            u.pitch = customPitch || 1.13;
             const voice = selectFemaleVoice(lang.slice(0, 2));
             if (voice) u.voice = voice;
             if (typeof onEndCb === 'function') u.onend = onEndCb;
             window.speechSynthesis.speak(u);
-            showToast(appState.uiLang === 'es' ? '🔊 Voz de Teacher Kris reproduciendo...' : '🔊 Teacher Kris voice playing...');
             return;
           } catch (e) {}
         }
         if (typeof onEndCb === 'function') onEndCb();
-        showToast('Audio: "' + text + '"');
       }
 
       document.getElementById('quizStartForm').addEventListener('submit', function (e) {
@@ -7670,11 +7785,12 @@
       }
 
       /* ============================================================
-         TUTOR IA • REALISTIC LIVE VOICE CALL & ENGLISH PRACTICE ENGINE
+         TUTOR IA • HANDS-FREE LIVE VOICE CALL & SEQUENTIAL DIDACTIC ENGINE
+         (KIDS EDITION + ADULTS & CORPORATE EDITION + ZERO-TOUCH VAD)
          ============================================================ */
       const AI_TUTOR_STATE = {
+        edition: 'adult', // 'adult' | 'kids'
         scenario: 'free_talk',
-        scenarioStep: 0,
         level: 'B1-B2',
         explainLang: 'bilingual',
         autoVoice: true,
@@ -7685,7 +7801,13 @@
         callSeconds: 0,
         callTurns: 0,
         callCorrections: 0,
-        lastSpokenReply: 'Hi! Tap Start Voice Call below and speak to me naturally in English—just like a real phone call.',
+        kidsCallStars: 0,
+        lastSpokenReply: 'Hi there! Tap Start Voice Call once, speak naturally, and I will answer you right as soon as you pause!',
+        lastQuestionContext: 'how_is_day',
+        lastTargetPhrase: '',
+        activeTopic: 'general',
+        askedFollowUps: [],
+        facts: {},
         clientKey: 'guest',
         clientName: '',
         clientGoal: 'Conversational Fluency',
@@ -7696,14 +7818,65 @@
       };
 
       let callTimerInterval = null;
-      let callSilenceRetries = 0;
       let aiMediaRecorder = null;
       let aiAudioChunks = [];
       let aiMicStream = null;
       let aiActiveRec = null;
+      let srAutoSendTimer = null;
       let micAudioCtx = null;
       let micAnalyserFrame = null;
+      let vadIntervalTimer = null;
       let speechWatchdogTimer = null;
+      let useLocalWhisperVad = false;
+      let whisperPipelinePromise = null;
+      let whisperReady = false;
+
+      // Lazy-load in-browser Whisper Tiny STT (cached in browser CacheStorage) when native SpeechRecognition is unavailable
+      function ensureLocalWhisperReady() {
+        if (whisperPipelinePromise) return whisperPipelinePromise;
+        whisperPipelinePromise = (async () => {
+          try {
+            const mod = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+            if (mod && mod.env) {
+              mod.env.allowLocalModels = false;
+            }
+            const pipe = await mod.pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny', {
+              quantized: true
+            });
+            whisperReady = true;
+            return pipe;
+          } catch (err) {
+            whisperPipelinePromise = null;
+            return null;
+          }
+        })();
+        return whisperPipelinePromise;
+      }
+
+      async function transcribeAudioBlobLocally(blob) {
+        try {
+          const pipe = await ensureLocalWhisperReady();
+          if (!pipe) return '';
+          const arrBuf = await blob.arrayBuffer();
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          const decodeCtx = new Ctx({ sampleRate: 16000 });
+          const audioBuf = await decodeCtx.decodeAudioData(arrBuf);
+          const channelData = audioBuf.getChannelData(0);
+          try { await decodeCtx.close(); } catch (e) {}
+          const res = await pipe(channelData, {
+            task: 'transcribe',
+            chunk_length_s: 20
+          });
+          const rawTxt = (res && res.text ? res.text : '').trim();
+          const cleaned = rawTxt
+            .replace(/\[.*?\]|\(.*?\)|♪+/g, '')
+            .replace(/^\s*(thank you\.?|thanks for watching\.?|you\.?|bye\.?)\s*$/i, '')
+            .trim();
+          return cleaned;
+        } catch (e) {
+          return '';
+        }
+      }
 
       function playCallChime(kind) {
         try {
@@ -7718,23 +7891,24 @@
           gain.connect(ctx.destination);
           if (kind === 'connect') {
             osc.frequency.setValueAtTime(523.25, now);
-            osc.frequency.setValueAtTime(659.25, now + 0.14);
+            osc.frequency.setValueAtTime(659.25, now + 0.12);
+            osc.frequency.setValueAtTime(783.99, now + 0.24);
             gain.gain.setValueAtTime(0.001, now);
             gain.gain.exponentialRampToValueAtTime(0.07, now + 0.04);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
             osc.start(now);
-            osc.stop(now + 0.36);
-          } else if (kind === 'listen') {
-            osc.frequency.setValueAtTime(587.33, now);
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(0.03, now + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            osc.stop(now + 0.40);
+          } else if (kind === 'star') {
+            osc.frequency.setValueAtTime(659.25, now);
+            osc.frequency.setValueAtTime(880, now + 0.1);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
             osc.start(now);
-            osc.stop(now + 0.17);
+            osc.stop(now + 0.3);
           } else if (kind === 'hangup') {
             osc.frequency.setValueAtTime(440, now);
             osc.frequency.setValueAtTime(329.63, now + 0.13);
-            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.setValueAtTime(0.05, now);
             gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
             osc.start(now);
             osc.stop(now + 0.34);
@@ -7743,152 +7917,256 @@
         } catch (e) {}
       }
 
-      const SCENARIO_FLOWS = {
-        free_talk: {
-          label: '🗣️ Conversación Libre',
-          opener: (name) => `Hi${name ? ' ' + name : ''}! It's so nice talking with you today. How is your day going so far, and what have you been working on?`,
-          steps: [
-            {
-              q: 'That sounds great! Tell me, how do you usually use English in your daily life or at work?',
-              hints: ['I mostly use English for emails and meetings at work.', 'I want to feel more confident speaking in conversations.', 'I am learning English to travel and grow my career.']
-            },
-            {
-              q: 'I really like that goal. What topic do you enjoy talking about the most in your free time—travel, technology, movies, or business?',
-              hints: ['I really enjoy talking about travel and new places.', 'I am very interested in business and technology.', 'In my free time, I love watching movies and spending time with family.']
-            },
-            {
-              q: 'Awesome! Could you describe a memorable experience or project you had recently in two or three sentences?',
-              hints: ['Last month I led an important project with my team and it went very well.', 'Recently I visited a beautiful city with my family and tried local food.', 'This week I solved a difficult problem at work and learned a lot.']
-            },
-            {
-              q: 'You are expressing yourself much more smoothly! Looking ahead, what is one goal you want to achieve this month?',
-              hints: ['My main goal this month is to practice speaking English every single day.', 'I want to prepare for an upcoming presentation at my company.', 'I plan to improve my listening and expand my professional vocabulary.']
-            }
-          ],
-          initialHints: [
-            'My day is going really well, thank you! I am excited to practice my English.',
-            'I had a busy day at work, and now I want to improve my speaking fluency.',
-            'Everything is great! What topic can we talk about today?'
-          ]
-        },
-        job_interview: {
-          label: '💼 Entrevista Laboral',
-          opener: (name) => `Welcome${name ? ', ' + name : ''}! Let's simulate a real English job interview. First question: Could you tell me briefly about your professional background and current role?`,
-          steps: [
-            {
-              q: 'Thank you for sharing that. What would you say is your greatest professional strength, and how has it helped your team?',
-              hints: ['My greatest strength is problem-solving under tight deadlines.', 'I excel at clear communication and coordinating cross-functional teams.', 'I am highly organized and always focused on delivering measurable results.']
-            },
-            {
-              q: 'Strong answer! Now tell me about a challenge you faced at work and how you resolved it.',
-              hints: ['Once a project was delayed, so I reorganized priorities and communicated daily with the client.', 'When our team faced a technical issue, I collaborated with IT to launch on time.', 'I handled a difficult customer by listening carefully and offering a practical solution.']
-            },
-            {
-              q: 'Very clear and structured. Why are you interested in growing into an international or bilingual position?',
-              hints: ['I want to collaborate with global teams and take on bigger leadership challenges.', 'Working in a bilingual environment allows me to contribute at a regional level.', 'I am motivated by continuous learning and international career growth.']
-            },
-            {
-              q: 'Impressive! Finally, what question would you ask the interviewer at the end of the call?',
-              hints: ['What are the key priorities for this role in the first ninety days?', 'How would you describe the team culture and growth opportunities here?', 'What does success look like for this position over the next year?']
-            }
-          ],
-          initialHints: [
-            'Currently, I work in operations where I manage daily projects and client communication.',
-            'I have over five years of experience in finance and team coordination.',
-            'I am a dedicated professional focused on customer service and continuous improvement.'
-          ]
-        },
-        business_meeting: {
-          label: '📊 Reunión Ejecutiva',
-          opener: (name) => `Good afternoon${name ? ', ' + name : ''}! Welcome to our executive status call. Could you give me a quick update on your main priority this week?`,
-          steps: [
-            {
-              q: 'Got it. Are there any bottlenecks or risks we should mitigate before Friday’s deadline?',
-              hints: ['Everything is on track, though we are waiting for final approval from finance.', 'One minor risk is the delivery timeline, so I will follow up with the vendor today.', 'No major blockers so far—our team is aligned on all deliverables.']
-            },
-            {
-              q: 'Makes total sense. How would you politely propose moving our client presentation to Thursday afternoon?',
-              hints: ['Would it be possible to reschedule our presentation to Thursday at 2 PM?', 'To ensure all data is verified, could we move our call to Thursday afternoon?', 'Does Thursday afternoon work for everyone to review the updated proposal?']
-            },
-            {
-              q: 'Very diplomatic! To wrap up our meeting, could you summarize your next action item in one clear sentence?',
-              hints: ['To recap, I will send the revised report to all stakeholders by tomorrow morning.', 'My next step is to confirm the budget figures and share the summary via email.', 'I will coordinate with the team today and send a status update before 5 PM.']
-            }
-          ],
-          initialHints: [
-            'This week my main priority is finalizing our quarterly report and aligning with clients.',
-            'We are focusing on streamlining our onboarding process and improving response times.',
-            'I am currently reviewing our project deliverables for the upcoming launch.'
-          ]
-        },
-        travel: {
-          label: '✈️ Viajes y Aeropuerto',
-          opener: (name) => `Welcome to international departures${name ? ', ' + name : ''}! Let's roleplay at the airport. May I see your passport, and what is the purpose of your trip today?`,
-          steps: [
-            {
-              q: 'Thank you! How long will you be staying, and where will you be staying during your visit?',
-              hints: ['I will be staying for one week at a hotel downtown.', 'I am visiting for five days for a business conference.', 'I will stay for ten days with my family in Miami.']
-            },
-            {
-              q: 'Perfect, here is your boarding pass! Now imagine you arrive at your hotel—how do you ask if early check-in is available?',
-              hints: ['Hello, I have a reservation under my name. Is early check-in available today?', 'Good afternoon! Could I check into my room a little early, or leave my luggage here?', 'Hi there, I just arrived from my flight—would my room happen to be ready?']
-            },
-            {
-              q: 'Very polite and natural! Now you are at a restaurant for dinner—how would you order a meal and ask for a recommendation?',
-              hints: ['Could you recommend a popular local dish, please?', 'I would like the grilled salmon with vegetables and a glass of water, please.', 'What is today’s special? Everything on the menu looks delicious.']
-            }
-          ],
-          initialHints: [
-            'Here is my passport. I am traveling for vacation and sightseeing.',
-            'Sure, here you go. I am traveling on business to attend a conference.',
-            'I am visiting family for a few days and exploring the city.'
-          ]
-        },
-        homework: {
-          label: '📚 Tareas de Inglés',
-          opener: (name) => {
-            const hws = appState.studentHomeworks || [];
-            if (hws.length > 0) {
-              return `Hi${name ? ' ' + name : ''}! I see your assigned task: ${hws[0].title || 'English Practice'}. Read or tell me your answer in English and we will check it together!`;
-            }
-            return `Hi${name ? ' ' + name : ''}! Let's do an interactive speaking homework task together. Fix this sentence out loud: "Yesterday I finish the report and send it to my boss."`;
+      const EDITION_SCENARIOS = {
+        adult: [
+          {
+            id: 'free_talk',
+            label: '🗣️ Conversación Fluida',
+            opener: (name) => `Hi${name ? ' ' + name : ''}! I'm so happy to practice English with you today! How is your day going, and what have you been up to?`,
+            context: 'how_is_day',
+            hints: [
+              'Hi! My day is going great, and I want to practice my English speaking.',
+              'Today I had a busy day at work, and now I am relaxing.',
+              'How do you say "reunión importante" in English?'
+            ]
           },
-          steps: [
-            {
-              q: 'Great job working through that! Ready for task number two? Say a polite sentence asking a client to confirm a meeting on Thursday.',
-              hints: ['Could you please confirm if Thursday at 10 AM works for our meeting?', 'Please let me know if you are available to meet this Thursday.', 'Would Thursday morning be convenient for our project call?']
+          {
+            id: 'job_interview',
+            label: '💼 Entrevista Laboral',
+            opener: (name) => `Welcome${name ? ', ' + name : ''}! Let's rock your English job interview together! First question: tell me a little bit about your current job or what kind of work you do!`,
+            context: 'interview_role',
+            hints: [
+              'I work in customer service and operations, managing daily client requests.',
+              'I am an engineer with five years of experience leading technical projects.',
+              'I am looking for a new bilingual job opportunity in an international company.'
+            ]
+          },
+          {
+            id: 'business_meeting',
+            label: '📊 Reunión y Negociación',
+            opener: (name) => `Great to have you on the call${name ? ', ' + name : ''}! Imagine we are starting a team meeting right now. What project or priority are you focusing on this week?`,
+            context: 'meeting_priority',
+            hints: [
+              'This week I am preparing a sales report and coordinating with our clients.',
+              'We are working on improving our delivery times in logistics.',
+              'Can we practice how to reschedule a business meeting politely?'
+            ]
+          },
+          {
+            id: 'travel',
+            label: '✈️ Viajes y Aeropuerto',
+            opener: (name) => `Ooh, travel English is so fun${name ? ', ' + name : ''}! Imagine you just arrived at the airport check-in counter. Where are you flying to today, and is your trip for business or vacation?`,
+            context: 'travel_destination',
+            hints: [
+              'I am flying to Miami for a one-week family vacation!',
+              'I am traveling to New York on business for a conference.',
+              'Could I have a window seat, please? I have one suitcase to check in.'
+            ]
+          },
+          {
+            id: 'homework',
+            label: '📚 Tareas y Gramática',
+            opener: (name) => {
+              const hws = appState.studentHomeworks || [];
+              if (hws.length > 0) {
+                return `Yay${name ? ', ' + name : ''}! Let's solve your homework together: ${hws[0].title || 'English Task'}! Tell me your sentence or ask me any grammar doubt out loud!`;
+              }
+              return `Awesome${name ? ', ' + name : ''}! Let's do a quick speaking homework warm-up! How would you fix this sentence: "Yesterday I go to the office and send an email"?`;
             },
-            {
-              q: 'Excellent phrasing! Now try using Present Perfect: tell me one thing you have already accomplished this week.',
-              hints: ['I have already completed two important tasks this week.', 'I have practiced my English speaking several times this week.', 'We have already reviewed the new schedule with our team.']
-            }
-          ],
-          initialHints: [
-            'Yesterday I finished the report and sent it to my boss.',
-            'Can you give me a quick hint about the verb tense first?',
-            'Please give me another grammar homework exercise to practice.'
-          ]
-        },
-        pronunciation: {
-          label: '🎯 Pronunciación',
-          opener: (name) => `Hi${name ? ' ' + name : ''}! Let's train clear American English rhythm and pronunciation. Repeat this phrase aloud: "I would love to schedule a quick follow-up call tomorrow."`,
-          steps: [
-            {
-              q: 'Nice clarity! Now try linking the words smoothly in this executive sentence: "Could you share an update on the project timeline?"',
-              hints: ['Could you share an update on the project timeline?', 'Let me repeat that slowly to focus on pronunciation.', 'Give me a slightly harder C1 sentence to pronounce.']
-            },
-            {
-              q: 'Sounds much more confident! Now practice the TH and R sounds in this phrase: "Throughout the third quarter, our team grew stronger."',
-              hints: ['Throughout the third quarter, our team grew stronger.', 'Can you repeat that phrase at slow speed so I can hear every syllable?', 'Let’s try one more everyday fluency sentence!']
-            }
-          ],
-          initialHints: [
-            'I would love to schedule a quick follow-up call tomorrow.',
-            'Could you play that slower so I can copy your intonation?',
-            'I am ready for the next pronunciation sentence!'
-          ]
-        }
+            context: 'homework_warmup',
+            hints: [
+              'Yesterday I went to the office and sent an email.',
+              'Can you explain the difference between Past Simple and Present Perfect?',
+              'Give me another grammar exercise to practice out loud!'
+            ]
+          }
+        ],
+        kids: [
+          {
+            id: 'kids_animals',
+            label: '🦁 Animals & Colors',
+            opener: (name) => `Hello${name ? ' ' + name : ''}! Yay, I am so happy to talk with you! Let's play in English! Tell me: what is your favorite animal, and what color is it?`,
+            context: 'kids_fav_animal',
+            hints: [
+              'My favorite animal is a dog! It is brown and white.',
+              'I love big lions! Lions are yellow and orange.',
+              'I like cats and dinosaurs!'
+            ]
+          },
+          {
+            id: 'kids_food',
+            label: '🍕 Yummy Food',
+            opener: (name) => `Yummy time${name ? ', ' + name : ''}! Let's talk about delicious food in English! What food do you love eating the most—pizza, ice cream, apples, or chicken?`,
+            context: 'kids_fav_food',
+            hints: [
+              'I love eating cheese pizza and chocolate ice cream!',
+              'My favorite fruit is sweet red apples!',
+              'I like pancakes and orange juice for breakfast!'
+            ]
+          },
+          {
+            id: 'kids_family',
+            label: '👨‍👩‍👧 Family & School',
+            opener: (name) => `Hi superstar${name ? ' ' + name : ''}! Let's talk about your family and school! Who do you live with at home, and what do you like doing at school?`,
+            context: 'kids_family_school',
+            hints: [
+              'I live with my mom, my dad, and my little brother!',
+              'At school, I love drawing pictures and playing with my friends!',
+              'My favorite class at school is English and art!'
+            ]
+          },
+          {
+            id: 'kids_stories',
+            label: '🦸 Superheroes & Fun',
+            opener: (name) => `Woohoo${name ? ', ' + name : ''}! Imagine you are an awesome superhero today! Would you rather fly in the sky, run super fast, or talk to animals?`,
+            context: 'kids_superpower',
+            hints: [
+              'I want to fly high in the blue sky like a superhero!',
+              'I want to talk to animals and play with dolphins!',
+              'I want to run super fast and help my friends!'
+            ]
+          },
+          {
+            id: 'kids_homework',
+            label: '📚 Kids Homework',
+            opener: (name) => `You are doing amazing${name ? ', ' + name : ''}! Let's practice a fun English sentence together! Can you say out loud: "I am happy and ready to learn English"?`,
+            context: 'repeat_drill',
+            hints: [
+              'I am happy and ready to learn English!',
+              'Can you teach me five fun words in English?',
+              'Let’s count from one to ten together!'
+            ]
+          }
+        ]
       };
+
+      // Bilingual Didactic Dictionary for "How do you say X in English?" / "¿Qué significa X?"
+      const DIDACTIC_DICTIONARY = {
+        'factura': { en: 'invoice', ex: 'Please send me the invoice by email.' },
+        'reunion': { en: 'meeting', ex: 'We have an important meeting at ten o’clock.' },
+        'reunión': { en: 'meeting', ex: 'We have an important meeting at ten o’clock.' },
+        'reunion importante': { en: 'important meeting', ex: 'I have an important meeting with my team today.' },
+        'reunión importante': { en: 'important meeting', ex: 'I have an important meeting with my team today.' },
+        'presupuesto': { en: 'budget', ex: 'Our team approved the annual budget.' },
+        'entrevista': { en: 'interview', ex: 'I am preparing for a job interview tomorrow.' },
+        'sueldo': { en: 'salary', ex: 'This position offers a competitive salary.' },
+        'salario': { en: 'salary', ex: 'This position offers a competitive salary.' },
+        'gerente': { en: 'manager', ex: 'I spoke with the project manager this morning.' },
+        'jefe': { en: 'boss or manager', ex: 'My manager is very supportive.' },
+        'cliente': { en: 'client or customer', ex: 'We always listen carefully to our clients.' },
+        'proveedor': { en: 'supplier or vendor', ex: 'Our supplier confirmed the delivery date.' },
+        'horario': { en: 'schedule', ex: 'Let me check my schedule for Friday.' },
+        'agenda': { en: 'agenda or schedule', ex: 'What is on our agenda for today?' },
+        'fecha limite': { en: 'deadline', ex: 'Our deadline for this report is Wednesday.' },
+        'fecha límite': { en: 'deadline', ex: 'Our deadline for this report is Wednesday.' },
+        'tarea': { en: 'homework or task', ex: 'I finished my English homework!' },
+        'aeropuerto': { en: 'airport', ex: 'We arrived at the airport two hours early.' },
+        'maleta': { en: 'suitcase', ex: 'I packed my suitcase for the trip.' },
+        'boleto': { en: 'ticket', ex: 'Here is my plane ticket and passport.' },
+        'desayuno': { en: 'breakfast', ex: 'I had eggs and coffee for breakfast.' },
+        'almuerzo': { en: 'lunch', ex: 'Let’s have lunch together at noon!' },
+        'cena': { en: 'dinner', ex: 'We cooked a delicious dinner at home.' },
+        'perro': { en: 'dog', ex: 'My dog loves playing in the park!' },
+        'gato': { en: 'cat', ex: 'The little cat is sleeping on the sofa.' },
+        'mariposa': { en: 'butterfly', ex: 'Look at that colorful butterfly!' },
+        'arcoiris': { en: 'rainbow', ex: 'I can see a bright rainbow in the sky!' },
+        'arcoíris': { en: 'rainbow', ex: 'I can see a bright rainbow in the sky!' },
+        'estoy de acuerdo': { en: 'I agree', ex: 'I completely agree with your idea!' },
+        'tengo hambre': { en: 'I am hungry', ex: 'I am hungry—let’s grab lunch!' },
+        'tengo sueno': { en: 'I am sleepy', ex: 'I had a long day, so I am a little sleepy.' },
+        'tengo sueño': { en: 'I am sleepy', ex: 'I had a long day, so I am a little sleepy.' },
+        'mucho gusto': { en: 'nice to meet you', ex: 'Hello! It is so nice to meet you!' }
+      };
+
+      function getCurrentScenarioConfig() {
+        const list = EDITION_SCENARIOS[AI_TUTOR_STATE.edition] || EDITION_SCENARIOS.adult;
+        return list.find(s => s.id === AI_TUTOR_STATE.scenario) || list[0];
+      }
+
+      function renderEditionScenarios() {
+        const bar = document.getElementById('callScenarioBar');
+        if (!bar) return;
+        const list = EDITION_SCENARIOS[AI_TUTOR_STATE.edition] || EDITION_SCENARIOS.adult;
+        if (!list.some(s => s.id === AI_TUTOR_STATE.scenario)) {
+          AI_TUTOR_STATE.scenario = list[0].id;
+        }
+        bar.innerHTML = list.map(s =>
+          `<button type="button" class="call-scenario-chip ${s.id === AI_TUTOR_STATE.scenario ? 'active' : ''}" data-call-scenario="${s.id}">${escapeHtml(s.label)}</button>`
+        ).join('');
+
+        bar.querySelectorAll('[data-call-scenario]').forEach(chip => {
+          chip.addEventListener('click', () => {
+            bar.querySelectorAll('[data-call-scenario]').forEach(c => c.classList.toggle('active', c === chip));
+            AI_TUTOR_STATE.scenario = chip.dataset.callScenario;
+            const cfg = getCurrentScenarioConfig();
+            AI_TUTOR_STATE.lastQuestionContext = cfg.context || 'general';
+            AI_TUTOR_STATE.lastTargetPhrase = cfg.context === 'repeat_drill' ? 'I am happy and ready to learn English' : '';
+            renderCallHints(cfg.hints);
+            const opener = cfg.opener(AI_TUTOR_STATE.clientName);
+            if (AI_TUTOR_STATE.callActive) {
+              stopActiveListeningAndMic();
+              appendAiMessage('assistant', `🔄 **${cfg.label}:**\n"${opener}"`, opener);
+              speakTutorTurn(opener, () => {
+                if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
+              });
+            } else {
+              const cap = document.getElementById('callCaptionText');
+              if (cap) cap.textContent = '"' + opener + '"';
+            }
+          });
+        });
+      }
+
+      function setTutorEdition(editionKey, autoStartCall) {
+        const isKids = editionKey === 'kids';
+        AI_TUTOR_STATE.edition = isKids ? 'kids' : 'adult';
+        const lvlSel = document.getElementById('aiLevelSelect');
+        if (isKids) {
+          AI_TUTOR_STATE.savedAdultLevel = AI_TUTOR_STATE.level || 'B1-B2';
+          AI_TUTOR_STATE.level = 'A1-A2';
+          if (lvlSel) lvlSel.value = 'A1-A2';
+        } else if (AI_TUTOR_STATE.savedAdultLevel) {
+          AI_TUTOR_STATE.level = AI_TUTOR_STATE.savedAdultLevel;
+          if (lvlSel) lvlSel.value = AI_TUTOR_STATE.level;
+        }
+        const adultBtn = document.getElementById('tutorEdAdultBtn');
+        const kidsBtn = document.getElementById('tutorEdKidsBtn');
+        if (adultBtn) adultBtn.classList.toggle('active', !isKids);
+        if (kidsBtn) kidsBtn.classList.toggle('active', isKids);
+
+        const stage = document.getElementById('tutorCallStage');
+        if (stage) stage.dataset.tutorEdition = AI_TUTOR_STATE.edition;
+
+        const nameEl = document.getElementById('callPersonaName');
+        const roleEl = document.getElementById('callPersonaRole');
+        const badgeEl = document.getElementById('callLevelBadge');
+        if (nameEl) nameEl.textContent = isKids ? '🌟 Tutor IA — Mundo Kids' : '💼 Tutor IA — Adultos y Empresas';
+        if (roleEl) roleEl.textContent = isKids
+          ? 'Teacher Alegre y Súper Didáctica • Responde al Instante sin Botones ★'
+          : 'Coach Femenina Alegre y Didáctica • Conversación Manos Libres en Tiempo Real';
+        if (badgeEl) badgeEl.textContent = isKids ? `⭐ ${AI_TUTOR_STATE.kidsCallStars} Stars • Pre-A1–A2` : `CEFR ${AI_TUTOR_STATE.level}`;
+
+        const list = EDITION_SCENARIOS[AI_TUTOR_STATE.edition];
+        AI_TUTOR_STATE.scenario = list[0].id;
+        renderEditionScenarios();
+
+        const cfg = getCurrentScenarioConfig();
+        AI_TUTOR_STATE.lastQuestionContext = cfg.context;
+        renderCallHints(cfg.hints);
+        const opener = cfg.opener(AI_TUTOR_STATE.clientName);
+
+        if (AI_TUTOR_STATE.callActive) {
+          stopActiveListeningAndMic();
+          appendAiMessage('assistant', `${isKids ? '🌟' : '💼'} **Modo ${isKids ? 'Kids' : 'Adultos y Empresas'} Activado:**\n"${opener}"`, opener);
+          speakTutorTurn(opener, () => {
+            if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
+          });
+        } else {
+          const cap = document.getElementById('callCaptionText');
+          if (cap) cap.textContent = '"' + opener + '"';
+          if (autoStartCall) startLiveVoiceCall();
+        }
+      }
 
       function loadAllAiProfiles() {
         try { return JSON.parse(localStorage.getItem('tk_ai_profiles') || '{}') || {}; }
@@ -7900,8 +8178,9 @@
           name: AI_TUTOR_STATE.clientName,
           goal: AI_TUTOR_STATE.clientGoal,
           level: AI_TUTOR_STATE.level,
-          weaknesses: AI_TUTOR_STATE.weaknesses.slice(-6),
-          history: AI_TUTOR_STATE.history.slice(-18),
+          facts: AI_TUTOR_STATE.facts,
+          weaknesses: AI_TUTOR_STATE.weaknesses.slice(-8),
+          history: AI_TUTOR_STATE.history.slice(-20),
           updatedAt: new Date().toISOString()
         };
         try { localStorage.setItem('tk_ai_profiles', JSON.stringify(profiles)); } catch (e) {}
@@ -7913,9 +8192,13 @@
         const who = AI_TUTOR_STATE.clientName || 'Estudiante';
         const turns = AI_TUTOR_STATE.history.filter(m => m.role === 'user').length;
         const weak = AI_TUTOR_STATE.weaknesses.length ? ` • Refuerzo: ${AI_TUTOR_STATE.weaknesses.slice(-2).join(', ')}` : '';
-        el.textContent = `🧠 Memoria (${who}): ${AI_TUTOR_STATE.level} • ${AI_TUTOR_STATE.clientGoal} • ${turns} intervenciones${weak}`;
+        el.textContent = `🧠 Memoria (${who}): ${AI_TUTOR_STATE.level} • ${AI_TUTOR_STATE.clientGoal} • ${turns} turnos${weak}`;
         const badge = document.getElementById('callLevelBadge');
-        if (badge) badge.textContent = 'CEFR ' + AI_TUTOR_STATE.level;
+        if (badge) {
+          badge.textContent = AI_TUTOR_STATE.edition === 'kids'
+            ? `⭐ ${AI_TUTOR_STATE.kidsCallStars} Stars • Pre-A1–A2`
+            : 'CEFR ' + AI_TUTOR_STATE.level;
+        }
       }
 
       function setCallStageState(state, turnBannerText, captionSpeaker, captionText) {
@@ -7952,6 +8235,8 @@
       }
 
       function stopActiveListeningAndMic() {
+        if (srAutoSendTimer) { clearTimeout(srAutoSendTimer); srAutoSendTimer = null; }
+        if (vadIntervalTimer) { clearInterval(vadIntervalTimer); vadIntervalTimer = null; }
         if (aiActiveRec) {
           const r = aiActiveRec;
           aiActiveRec = null;
@@ -7979,23 +8264,29 @@
           aiMicStream.getTracks().forEach(t => t.stop());
           aiMicStream = null;
         }
-        const micBtn = document.getElementById('aiMicBtn');
-        if (micBtn) { micBtn.classList.remove('listening'); micBtn.textContent = '🎙️'; }
       }
 
+      // Cheerful, Warm, Didactic Female Voice Delivery (Sentence-chunked to avoid TTS clipping)
       function speakTutorTurn(textToSpeak, onFinished) {
         if (speechWatchdogTimer) { clearTimeout(speechWatchdogTimer); speechWatchdogTimer = null; }
-        const cleanSpeech = String(textToSpeak || '').replace(/\*\*/g, '').replace(/[✓💡🎯📚💬📝✨📊🎙️🧠📞🗣️💼✈️]/g, '').trim();
+        const cleanSpeech = String(textToSpeak || '')
+          .replace(/\*\*/g, '')
+          .replace(/[✓💡🎯📚💬📝✨📊🎙️🧠📞🗣️💼✈️🌟🦁🍕👨‍👩‍👧🦸⭐🔄]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
         AI_TUTOR_STATE.lastSpokenReply = cleanSpeech || AI_TUTOR_STATE.lastSpokenReply;
 
         setCallStageState(
           'speaking',
-          '🔊 Tutor IA hablando contigo...',
+          AI_TUTOR_STATE.edition === 'kids' ? '🌟 Teacher hablando contigo...' : '🔊 Tutor IA respondiéndote en vivo...',
           'TUTOR IA • VOZ EN VIVO',
           '"' + cleanSpeech + '"'
         );
 
-        const rate = AI_TUTOR_STATE.slowSpeech ? 0.82 : 0.97;
+        const isKids = AI_TUTOR_STATE.edition === 'kids';
+        const rate = AI_TUTOR_STATE.slowSpeech ? 0.80 : (isKids ? 0.92 : 0.98);
+        const pitch = isKids ? 1.18 : 1.13;
+
         let doneCalled = false;
         const finishOnce = () => {
           if (doneCalled) return;
@@ -8004,8 +8295,7 @@
           if (typeof onFinished === 'function') onFinished();
         };
 
-        // Safety watchdog so call turn-taking never hangs if browser TTS skips onend
-        const estMs = Math.min(16000, Math.max(3200, cleanSpeech.length * 72));
+        const estMs = Math.min(18000, Math.max(3000, cleanSpeech.length * 74));
         speechWatchdogTimer = setTimeout(finishOnce, estMs);
 
         if (!AI_TUTOR_STATE.autoVoice && !AI_TUTOR_STATE.callActive) {
@@ -8016,117 +8306,264 @@
         if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
           try {
             window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(cleanSpeech);
-            u.lang = 'en-US';
-            u.rate = rate;
-            u.pitch = 1.06;
-            const fem = selectFemaleVoice('en');
-            if (fem) u.voice = fem;
-            u.onend = finishOnce;
-            u.onerror = finishOnce;
-            window.speechSynthesis.speak(u);
+            // Split into crisp sentences so prosody stays upbeat & Chrome never hits the 15s TTS cutoff
+            const sentences = cleanSpeech.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [cleanSpeech];
+            const femVoice = selectFemaleVoice('en');
+            let idx = 0;
+            const speakNextChunk = () => {
+              if (!AI_TUTOR_STATE.callActive && idx > 0 && !AI_TUTOR_STATE.autoVoice) {
+                finishOnce();
+                return;
+              }
+              if (idx >= sentences.length) {
+                finishOnce();
+                return;
+              }
+              const chunk = sentences[idx++].trim();
+              if (!chunk) { speakNextChunk(); return; }
+              const u = new SpeechSynthesisUtterance(chunk);
+              u.lang = 'en-US';
+              u.rate = rate;
+              u.pitch = pitch;
+              if (femVoice) u.voice = femVoice;
+              u.onend = speakNextChunk;
+              u.onerror = speakNextChunk;
+              window.speechSynthesis.speak(u);
+            };
+            speakNextChunk();
             return;
           } catch (e) {}
         }
-        setTimeout(finishOnce, 1200);
+        setTimeout(finishOnce, 1000);
       }
 
-      function attachLiveMicVisualizer(stream) {
+      // Hands-Free Automatic Voice Activity Detection (VAD) + Local Whisper STT (No buttons needed!)
+      async function startHandsFreeWhisperVadTurn() {
+        if (!AI_TUTOR_STATE.callActive || AI_TUTOR_STATE.callMuted) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+          setCallStageState('idle', '🎙️ Activa el permiso de micrófono en tu navegador para hablar manos libres', 'PERMISO DE MICRÓFONO', null);
+          return;
+        }
+
+        if (!whisperReady) {
+          setCallStageState('connecting', '⚡ Activando motor de voz inteligente manos libres (1 seg)...', 'PREPARANDO VOZ HD', 'Preparing instant hands-free voice recognition...');
+          await ensureLocalWhisperReady();
+          if (!AI_TUTOR_STATE.callActive || AI_TUTOR_STATE.callMuted) return;
+        }
+
         try {
+          aiMicStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          });
+          if (!AI_TUTOR_STATE.callActive || AI_TUTOR_STATE.callMuted) {
+            stopActiveListeningAndMic();
+            return;
+          }
+
           const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
           micAudioCtx = new Ctx();
-          const src = micAudioCtx.createMediaStreamSource(stream);
+          const source = micAudioCtx.createMediaStreamSource(aiMicStream);
           const analyser = micAudioCtx.createAnalyser();
-          analyser.fftSize = 64;
-          src.connect(analyser);
-          const data = new Uint8Array(analyser.frequencyBinCount);
+          analyser.fftSize = 512;
+          source.connect(analyser);
+          const timeData = new Float32Array(analyser.fftSize);
+          const freqData = new Uint8Array(analyser.frequencyBinCount);
           const bars = document.querySelectorAll('#callWaveBars .call-wave-bar');
-          const tick = () => {
-            if (!micAudioCtx) return;
-            analyser.getByteFrequencyData(data);
-            bars.forEach((bar, idx) => {
-              const val = data[idx % data.length] || 0;
-              const h = Math.max(6, Math.min(30, Math.round((val / 255) * 30)));
-              bar.style.height = h + 'px';
-            });
-            micAnalyserFrame = requestAnimationFrame(tick);
+
+          aiAudioChunks = [];
+          const mr = new MediaRecorder(aiMicStream);
+          aiMediaRecorder = mr;
+          mr.ondataavailable = (e) => {
+            if (e.data && e.data.size > 0) aiAudioChunks.push(e.data);
           };
-          tick();
-        } catch (e) {}
+
+          let userHasSpoken = false;
+          let voiceFrames = 0;
+          let noiseFloor = 0.012;
+          let calibSamples = [];
+          let lastSpeechTime = Date.now();
+          const turnStartTime = Date.now();
+
+          setCallStageState(
+            'listening',
+            '🎙️ Te escucho • Habla normal (te responderé al instante cuando hagas una pausa)',
+            'TÚ • MICRÓFONO ABIERTO MANOS LIBRES',
+            'Speak naturally in English... I will reply automatically right after you finish speaking!'
+          );
+
+          mr.onstop = async () => {
+            if (vadIntervalTimer) { clearInterval(vadIntervalTimer); vadIntervalTimer = null; }
+            const capturedChunks = aiAudioChunks.slice();
+            aiAudioChunks = [];
+            const mime = mr.mimeType || 'audio/webm';
+            if (micAudioCtx) { try { micAudioCtx.close(); } catch (e) {} micAudioCtx = null; }
+            if (aiMicStream) { aiMicStream.getTracks().forEach(t => t.stop()); aiMicStream = null; }
+
+            if (!AI_TUTOR_STATE.callActive || !userHasSpoken || !capturedChunks.length) {
+              if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
+                setTimeout(() => startHandsFreeWhisperVadTurn(), 200);
+              }
+              return;
+            }
+
+            setCallStageState('connecting', '✨ Escuché tu frase • Respondiéndote...', 'PROCESANDO TU VOZ...', 'Understanding what you said...');
+            const blob = new Blob(capturedChunks, { type: mime });
+            const transcript = await transcribeAudioBlobLocally(blob);
+
+            if (!AI_TUTOR_STATE.callActive) return;
+            if (transcript && transcript.length >= 2) {
+              handleAiTutorSend(transcript, true);
+            } else if (!AI_TUTOR_STATE.callMuted) {
+              // Ambient noise only — immediately keep listening hands-free!
+              startHandsFreeWhisperVadTurn();
+            }
+          };
+
+          mr.start();
+
+          vadIntervalTimer = setInterval(() => {
+            if (!micAudioCtx || !aiMediaRecorder || aiMediaRecorder.state !== 'recording') return;
+            analyser.getFloatTimeDomainData(timeData);
+            let sumSq = 0;
+            for (let i = 0; i < timeData.length; i++) sumSq += timeData[i] * timeData[i];
+            const rms = Math.sqrt(sumSq / timeData.length);
+
+            // Live equalizer visualization
+            analyser.getByteFrequencyData(freqData);
+            bars.forEach((bar, idx) => {
+              const val = freqData[idx % freqData.length] || 0;
+              bar.style.height = Math.max(6, Math.min(30, Math.round((val / 255) * 30))) + 'px';
+            });
+
+            if (calibSamples.length < 5) {
+              calibSamples.push(rms);
+              const avg = calibSamples.reduce((a, b) => a + b, 0) / calibSamples.length;
+              noiseFloor = Math.min(0.032, Math.max(0.009, avg * 1.55));
+            }
+
+            const threshold = Math.max(0.019, noiseFloor + 0.011);
+            const now = Date.now();
+
+            if (rms > threshold) {
+              voiceFrames++;
+              lastSpeechTime = now;
+              if (voiceFrames >= 4 && !userHasSpoken) {
+                userHasSpoken = true;
+                setCallStageState(
+                  'listening',
+                  '🎙️ ¡Te estoy escuchando! Sigue hablando con confianza...',
+                  'TÚ • HABLANDO EN VIVO',
+                  'Listening to your voice... pause for 1 second when you finish your thought!'
+                );
+              }
+            } else if (userHasSpoken && (now - lastSpeechTime >= 1050)) {
+              // 1.05s pause detected after speaking -> AUTO-SEND immediately without touching any button!
+              clearInterval(vadIntervalTimer);
+              vadIntervalTimer = null;
+              try { aiMediaRecorder.stop(); } catch (e) {}
+            } else if (userHasSpoken && (now - turnStartTime >= 18000)) {
+              clearInterval(vadIntervalTimer);
+              vadIntervalTimer = null;
+              try { aiMediaRecorder.stop(); } catch (e) {}
+            }
+          }, 45);
+        } catch (err) {
+          setCallStageState('idle', '🎙️ Permite el acceso al micrófono en el navegador para hablar manos libres', 'PERMISO DE MICRÓFONO', null);
+        }
       }
 
       function listenForCallerTurn() {
         if (!AI_TUTOR_STATE.callActive || AI_TUTOR_STATE.callMuted) {
-          setCallStageState('idle', '🔇 Micrófono en pausa • Toca 🎙️ para reactivar', 'LLAMADA EN PAUSA', null);
+          setCallStageState('idle', '🔇 Micrófono silenciado • Toca 🔇 para reactivar tu voz', 'MICRÓFONO EN PAUSA', null);
           return;
         }
 
         stopActiveListeningAndMic();
-        playCallChime('listen');
-        setCallStageState(
-          'listening',
-          '🎙️ Tu turno • Habla naturalmente en inglés...',
-          'TÚ • ESCUCHANDO TU VOZ...',
-          'Listening to you... speak in English (or tap a suggested phrase below).'
-        );
+
+        if (useLocalWhisperVad) {
+          startHandsFreeWhisperVadTurn();
+          return;
+        }
 
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SR) {
-          startVoiceNoteFallback(true);
+          useLocalWhisperVad = true;
+          startHandsFreeWhisperVadTurn();
           return;
         }
+
+        setCallStageState(
+          'listening',
+          '🎙️ Tu turno • Solo habla (te responderé al instante cuando dejes de hablar)',
+          'TÚ • ESCUCHANDO MANOS LIBRES',
+          'Listening hands-free... just speak naturally!'
+        );
 
         const rec = new SR();
         aiActiveRec = rec;
         rec.lang = 'en-US';
         rec.interimResults = true;
-        rec.continuous = false;
+        rec.continuous = true;
         rec.maxAlternatives = 1;
 
-        let finalTranscript = '';
-        let interimTranscript = '';
+        let capturedText = '';
+        let submittedTurn = false;
+
+        const submitCapturedNow = () => {
+          if (submittedTurn) return;
+          const clean = capturedText.trim();
+          if (!clean) return;
+          submittedTurn = true;
+          if (srAutoSendTimer) { clearTimeout(srAutoSendTimer); srAutoSendTimer = null; }
+          stopActiveListeningAndMic();
+          handleAiTutorSend(clean, true);
+        };
 
         rec.onresult = (ev) => {
-          interimTranscript = '';
-          for (let i = ev.resultIndex; i < ev.results.length; i++) {
-            const txt = ev.results[i][0].transcript;
-            if (ev.results[i].isFinal) finalTranscript += txt + ' ';
-            else interimTranscript += txt;
+          let full = '';
+          for (let i = 0; i < ev.results.length; i++) {
+            full += ev.results[i][0].transcript + ' ';
           }
-          const preview = (finalTranscript + interimTranscript).trim();
-          if (preview) {
+          capturedText = full.trim();
+          if (capturedText) {
             const cap = document.getElementById('callCaptionText');
-            if (cap) cap.textContent = '🗣️ "' + preview + '..."';
+            if (cap) cap.textContent = '🗣️ "' + capturedText + '..."';
+            if (srAutoSendTimer) clearTimeout(srAutoSendTimer);
+            // Auto-respond 1.05 seconds right after the user stops speaking!
+            srAutoSendTimer = setTimeout(submitCapturedNow, 1050);
           }
         };
 
         rec.onerror = (ev) => {
           const code = ev && ev.error ? ev.error : '';
+          if (srAutoSendTimer) { clearTimeout(srAutoSendTimer); srAutoSendTimer = null; }
           aiActiveRec = null;
-          if (!AI_TUTOR_STATE.callActive) return;
-          if (code === 'no-speech') {
-            callSilenceRetries++;
-            if (callSilenceRetries <= 2 && AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
-              setTimeout(() => { if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn(); }, 450);
-            } else {
-              setCallStageState('listening', '🎙️ Sigo en línea • Toca 🎙️ para hablar o elige una respuesta sugerida', 'TUTOR IA • EN ESPERA DE TU VOZ', null);
+          if (!AI_TUTOR_STATE.callActive || submittedTurn) return;
+          if (code === 'network' || code === 'service-not-allowed') {
+            // Switch permanently in this session to Local Whisper + Web Audio VAD!
+            useLocalWhisperVad = true;
+            startHandsFreeWhisperVadTurn();
+          } else if (code === 'no-speech' || code === 'aborted') {
+            if (capturedText.trim()) {
+              submitCapturedNow();
+            } else if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
+              setTimeout(() => { if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn(); }, 220);
             }
-          } else if (code === 'network' || code === 'service-not-allowed') {
-            startVoiceNoteFallback(true);
           } else if (code === 'not-allowed' || code === 'audio-capture') {
-            setCallStageState('idle', '🎙️ Activa el permiso de micrófono en tu navegador o usa las respuestas en pantalla', 'AVISO DE MICRÓFONO', null);
+            setCallStageState('idle', '🎙️ Permite el micrófono en la barra del navegador para conversar por voz', 'PERMISO DE MICRÓFONO', null);
           }
         };
 
         rec.onend = () => {
           aiActiveRec = null;
-          const said = (finalTranscript || interimTranscript).trim();
-          if (said) {
-            callSilenceRetries = 0;
-            handleAiTutorSend(said, true);
-          } else if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted && callSilenceRetries <= 2) {
-            // Wait gently if onerror didn't handle it
+          if (submittedTurn || !AI_TUTOR_STATE.callActive || AI_TUTOR_STATE.callMuted) return;
+          if (capturedText.trim()) {
+            submitCapturedNow();
+          } else {
+            // Keep microphone continuously open while call is live!
+            setTimeout(() => {
+              if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted && !submittedTurn) listenForCallerTurn();
+            }, 220);
           }
         };
 
@@ -8134,7 +8571,8 @@
           rec.start();
         } catch (e) {
           aiActiveRec = null;
-          startVoiceNoteFallback(true);
+          useLocalWhisperVad = true;
+          startHandsFreeWhisperVadTurn();
         }
       }
 
@@ -8145,8 +8583,7 @@
         AI_TUTOR_STATE.callSeconds = 0;
         AI_TUTOR_STATE.callTurns = 0;
         AI_TUTOR_STATE.callCorrections = 0;
-        AI_TUTOR_STATE.scenarioStep = 0;
-        callSilenceRetries = 0;
+        AI_TUTOR_STATE.askedFollowUps = [];
 
         const sumCard = document.getElementById('callSummaryCard');
         if (sumCard) sumCard.style.display = 'none';
@@ -8158,9 +8595,9 @@
         const muteBtn = document.getElementById('callMicTurnBtn');
         if (mainBtn) mainBtn.classList.add('in-call');
         if (mainTxt) mainTxt.textContent = appState.uiLang === 'es' ? 'Finalizar Llamada' : 'End Call';
-        if (statusLbl) statusLbl.textContent = appState.uiLang === 'es' ? 'EN LLAMADA • VOZ HD' : 'IN CALL • HD VOICE';
+        if (statusLbl) statusLbl.textContent = appState.uiLang === 'es' ? 'EN LLAMADA • MANOS LIBRES' : 'LIVE CALL • HANDS-FREE';
         if (timerEl) timerEl.textContent = '00:00';
-        if (muteBtn) muteBtn.classList.remove('muted');
+        if (muteBtn) { muteBtn.classList.remove('muted'); muteBtn.textContent = '🔇'; }
 
         if (callTimerInterval) clearInterval(callTimerInterval);
         callTimerInterval = setInterval(() => {
@@ -8168,22 +8605,23 @@
           if (timerEl) timerEl.textContent = formatCallTime(AI_TUTOR_STATE.callSeconds);
         }, 1000);
 
-        setCallStageState('connecting', '📞 Conectando llamada en vivo con Tutor IA...', 'CONECTANDO...', 'Connecting live English voice session...');
+        setCallStageState('connecting', '📞 Conectando llamada manos libres con Tutor IA...', 'CONECTANDO...', 'Connecting hands-free live voice call...');
         playCallChime('connect');
 
-        const flow = SCENARIO_FLOWS[AI_TUTOR_STATE.scenario] || SCENARIO_FLOWS.free_talk;
-        const openerText = flow.opener(AI_TUTOR_STATE.clientName);
-        renderCallHints(flow.initialHints);
+        const cfg = getCurrentScenarioConfig();
+        AI_TUTOR_STATE.lastQuestionContext = cfg.context || 'general';
+        const openerText = cfg.opener(AI_TUTOR_STATE.clientName);
+        renderCallHints(cfg.hints);
 
         setTimeout(() => {
           if (!AI_TUTOR_STATE.callActive) return;
-          appendAiMessage('assistant', `📞 **Live Call Started (${flow.label})**\n"${openerText}"`, openerText);
+          appendAiMessage('assistant', `📞 **Llamada en Vivo (${cfg.label})**\n"${openerText}"`, openerText);
           speakTutorTurn(openerText, () => {
             if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
               listenForCallerTurn();
             }
           });
-        }, 550);
+        }, 480);
       }
 
       function endLiveVoiceCall(silentExit) {
@@ -8200,29 +8638,30 @@
         const statusLbl = document.getElementById('callStatusLabel');
         if (mainBtn) mainBtn.classList.remove('in-call');
         if (mainTxt) mainTxt.textContent = appState.uiLang === 'es' ? 'Iniciar Llamada' : 'Start Voice Call';
-        if (statusLbl) statusLbl.textContent = appState.uiLang === 'es' ? 'DISPONIBLE • VOZ HD' : 'READY • HD VOICE';
+        if (statusLbl) statusLbl.textContent = appState.uiLang === 'es' ? 'DISPONIBLE • MANOS LIBRES' : 'READY • HANDS-FREE';
 
         setCallStageState(
           'idle',
-          '📞 Llamada finalizada • Toca «Iniciar Llamada» cuando quieras seguir practicando',
+          '📞 Llamada finalizada • Toca «Iniciar Llamada» cuando quieras seguir conversando',
           'TUTOR IA • RESUMEN LISTO',
-          '"Great session! Check your live fluency summary on the right panel, or call me again anytime."'
+          '"Awesome practice! Check your fluency summary on the right, or call me back anytime!"'
         );
 
         const sumCard = document.getElementById('callSummaryCard');
         if (sumCard && !silentExit) {
           const dur = formatCallTime(AI_TUTOR_STATE.callSeconds);
-          const flow = SCENARIO_FLOWS[AI_TUTOR_STATE.scenario] || SCENARIO_FLOWS.free_talk;
-          const fluencyPct = Math.min(98, 78 + (AI_TUTOR_STATE.callTurns * 4));
+          const cfg = getCurrentScenarioConfig();
+          const fluencyPct = Math.min(99, 80 + (AI_TUTOR_STATE.callTurns * 4));
+          const isKids = AI_TUTOR_STATE.edition === 'kids';
           sumCard.style.display = 'block';
           sumCard.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-              <strong style="color:#065f46;font-size:0.88rem">📊 Resumen de tu Llamada en Inglés</strong>
-              <span style="background:#10b981;color:#fff;padding:2px 9px;border-radius:999px;font-weight:800;font-size:0.74rem">Fluidez: ${fluencyPct}%</span>
+              <strong style="color:#065f46;font-size:0.88rem">${isKids ? '🌟 ¡Súper Resumen Kids!' : '📊 Resumen de tu Llamada en Inglés'}</strong>
+              <span style="background:#10b981;color:#fff;padding:2px 9px;border-radius:999px;font-weight:800;font-size:0.74rem">${isKids ? `⭐ ${AI_TUTOR_STATE.kidsCallStars} Estrellas` : `Fluidez: ${fluencyPct}%`}</span>
             </div>
             <div style="color:#334155;line-height:1.5">
-              • <strong>Duración:</strong> ${dur} &nbsp;|&nbsp; <strong>Intervenciones:</strong> ${AI_TUTOR_STATE.callTurns} &nbsp;|&nbsp; <strong>Escenario:</strong> ${escapeHtml(flow.label)}<br>
-              • <strong>Nivel practicado:</strong> CEFR ${escapeHtml(AI_TUTOR_STATE.level)} ${AI_TUTOR_STATE.weaknesses.length ? `• <strong>Puntos reforzados:</strong> ${escapeHtml(AI_TUTOR_STATE.weaknesses.slice(-2).join(', '))}` : '• ¡Excelente claridad comunicativa!'}
+              • <strong>Duración:</strong> ${dur} &nbsp;|&nbsp; <strong>Frases habladas:</strong> ${AI_TUTOR_STATE.callTurns} &nbsp;|&nbsp; <strong>Modo:</strong> ${escapeHtml(cfg.label)}<br>
+              • <strong>Nivel:</strong> ${isKids ? 'Kids Pre-A1–A2' : 'CEFR ' + escapeHtml(AI_TUTOR_STATE.level)} ${AI_TUTOR_STATE.weaknesses.length ? `• <strong>Aprendido hoy:</strong> ${escapeHtml(AI_TUTOR_STATE.weaknesses.slice(-2).join(', '))}` : '• ¡Muy buena pronunciación y secuencia!'}
             </div>`;
         }
       }
@@ -8241,6 +8680,7 @@
         if (prof) {
           AI_TUTOR_STATE.clientGoal = prof.goal || 'Conversational Fluency';
           AI_TUTOR_STATE.level = prof.level || 'B1-B2';
+          AI_TUTOR_STATE.facts = prof.facts || {};
           AI_TUTOR_STATE.weaknesses = Array.isArray(prof.weaknesses) ? prof.weaknesses : [];
           AI_TUTOR_STATE.history = Array.isArray(prof.history) ? prof.history : [];
           const lvlSel = document.getElementById('aiLevelSelect');
@@ -8248,6 +8688,7 @@
           if (lvlSel) lvlSel.value = AI_TUTOR_STATE.level;
           if (goalSel) goalSel.value = AI_TUTOR_STATE.clientGoal;
         } else {
+          AI_TUTOR_STATE.facts = {};
           AI_TUTOR_STATE.weaknesses = [];
           AI_TUTOR_STATE.history = [];
         }
@@ -8259,34 +8700,13 @@
           const helloName = AI_TUTOR_STATE.clientName ? `, **${AI_TUTOR_STATE.clientName}**` : '';
           appendAiMessage(
             'assistant',
-            `📞 **Welcome${helloName}! Soy tu Tutor IA de Inglés en Vivo.**\n\nPresiona **«Iniciar Llamada»** a la izquierda para conversar conmigo por voz como en una llamada telefónica real (${AI_TUTOR_STATE.level} • ${AI_TUTOR_STATE.clientGoal}).\n• Habla en inglés y te responderé al instante con **voz femenina natural**\n• Verás subtítulos en tiempo real y correcciones automáticas aquí mismo.`,
-            `Welcome${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! Tap Start Voice Call to practice speaking English with me live.`,
+            `📞 **¡Hola${helloName}! Soy tu Tutor IA con Voz Alegre y Didáctica.**\n\nElige arriba **💼 Adultos y Empresarial** o **🌟 Versión Kids**, presiona **«Iniciar Llamada»** una sola vez y habla con total naturalidad:\n• **Sin presionar botones al terminar de hablar:** te respondo al instante apenas haces una pausa\n• **Sigo el hilo exacto de lo que me cuentes** para practicar tu inglés de verdad.`,
+            `Hi${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! Tap Start Voice Call once, speak naturally, and I will follow everything you say!`,
             true
           );
         }
         updateAiMemoryBadge();
       }
-
-      const AI_SAMPLE_TASKS = [
-        {
-          title: 'Task 1: Past Simple vs Present Perfect (Business Update)',
-          prompt: 'Say or write the corrected sentence: "Yesterday I finish the report and I already send it to the client."',
-          answer: 'Yesterday I finished the report, and I have already sent it to the client.',
-          tip: 'Usa Past Simple ("finished") con tiempos cerrados como "yesterday", y Present Perfect ("have already sent") con "already".'
-        },
-        {
-          title: 'Task 2: Executive Email & Meeting Request',
-          prompt: 'Ask a client politely in English to confirm a meeting for Thursday at 10:00 AM.',
-          answer: 'Could you please confirm if Thursday at 10:00 AM works for our project review meeting?',
-          tip: '"Could you please confirm..." suena natural, ejecutivo y cortés.'
-        },
-        {
-          title: 'Task 3: Job Interview — Key Strength',
-          prompt: 'Answer in English: "What is your greatest professional strength?"',
-          answer: 'My greatest strength is leading cross-functional teams under tight deadlines while keeping clear communication.',
-          tip: 'Combina tu fortaleza principal con un impacto concreto en el trabajo.'
-        }
-      ];
 
       function formatAiHtml(text) {
         return escapeHtml(text)
@@ -8300,9 +8720,9 @@
         const hws = appState.studentHomeworks || [];
         if (hws.length > 0) {
           const latest = hws[0];
-          pill.innerHTML = `📚 <strong>${hws.length} tarea(s) activa(s)</strong> en tu portal (<em>${escapeHtml(latest.title || latest.skill || 'English Task')}</em>). Inicia una llamada en modo «Tareas de Inglés» para resolverla hablando.`;
+          pill.innerHTML = `📚 <strong>${hws.length} tarea(s) activa(s)</strong> (<em>${escapeHtml(latest.title || latest.skill || 'English Task')}</em>). Inicia llamada para practicarla hablando.`;
         } else {
-          pill.textContent = 'Listo para practicar tus tareas asignadas, gramática, vocabulario o preparación de reuniones por llamada de voz.';
+          pill.textContent = 'Listo para practicar tus tareas asignadas, gramática, vocabulario o preparación de reuniones por llamada manos libres.';
         }
       }
 
@@ -8316,22 +8736,23 @@
         bubble.innerHTML = formatAiHtml(text);
         msg.appendChild(bubble);
 
-        const speechSource = speakableText || text.replace(/\*\*/g, '').replace(/[✓💡🎯📚💬📝✨📊🎙️🧠📞🗣️💼✈️]/g, '');
+        const speechSource = speakableText || text.replace(/\*\*/g, '').replace(/[✓💡🎯📚💬📝✨📊🎙️🧠📞🗣️💼✈️🌟🦁🍕👨‍👩‍👧🦸⭐🔄]/g, '');
 
         if (role === 'assistant') {
           const actions = document.createElement('div');
           actions.className = 'ai-msg-actions';
+          const isKids = AI_TUTOR_STATE.edition === 'kids';
           const playBtn = document.createElement('button');
           playBtn.type = 'button';
           playBtn.className = 'ai-mini-btn';
           playBtn.textContent = '🔊 Escuchar (1×)';
-          playBtn.addEventListener('click', () => speakText(speechSource, 0.97, 'en-US'));
+          playBtn.addEventListener('click', () => speakText(speechSource, isKids ? 0.92 : 0.98, 'en-US', null, isKids ? 1.18 : 1.13));
 
           const slowBtn = document.createElement('button');
           slowBtn.type = 'button';
           slowBtn.className = 'ai-mini-btn';
-          slowBtn.textContent = '🐢 Lento (0.8×)';
-          slowBtn.addEventListener('click', () => speakText(speechSource, 0.80, 'en-US'));
+          slowBtn.textContent = '🐢 Didáctico (0.8×)';
+          slowBtn.addEventListener('click', () => speakText(speechSource, 0.80, 'en-US', null, isKids ? 1.18 : 1.13));
 
           actions.appendChild(playBtn);
           actions.appendChild(slowBtn);
@@ -8347,30 +8768,50 @@
         }
       }
 
+      // Expanded 35+ Didactic Grammar & Natural Phrasing Detector
       function detectEnglishCorrections(rawInput) {
         let improved = rawInput.replace(/^correct( this sentence)?:\s*/i, '').trim();
         const notes = [];
         const rules = [
-          { re: /\byesterday i go\b/gi, rep: 'Yesterday I went', note: 'go → went (Past Simple con "yesterday")', tag: 'Past Simple' },
-          { re: /\blast week i go\b/gi, rep: 'Last week I went', note: 'go → went (Past Simple con "last week")', tag: 'Past Simple' },
-          { re: /\byesterday i finish\b/gi, rep: 'Yesterday I finished', note: 'finish → finished (acción pasada terminada)', tag: 'Past Simple' },
-          { re: /\bi already send\b/gi, rep: 'I have already sent', note: 'already send → have already sent (Present Perfect)', tag: 'Present Perfect' },
-          { re: /\bi have (\d+) years( old)?\b/gi, rep: 'I am $1 years old', note: 'have X years → am X years old (edad con verbo to be)', tag: 'Verb To Be' },
-          { re: /\bi am agree\b/gi, rep: 'I agree', note: 'I am agree → I agree ("agree" es verbo directo)', tag: 'Verb Usage' },
-          { re: /\b(he|she|it) don't\b/gi, rep: "$1 doesn't", note: "don't → doesn't en 3.ª persona singular", tag: '3rd Person Singular' },
-          { re: /\b(he|she|it) have\b/gi, rep: '$1 has', note: 'have → has con he/she/it', tag: '3rd Person Singular' },
-          { re: /\bpeople is\b/gi, rep: 'people are', note: 'people is → people are ("people" siempre es plural)', tag: 'Plural Nouns' },
-          { re: /\bi have many meeting\b/gi, rep: 'I had several meetings', note: 'many meeting → several meetings (plural)', tag: 'Plural Nouns' },
-          { re: /\bmany information(s)?\b/gi, rep: 'a lot of information', note: '"information" es incontable en inglés', tag: 'Uncountable Nouns' },
-          { re: /\ban advice\b/gi, rep: 'a piece of advice', note: '"advice" es incontable (usa "a piece of advice")', tag: 'Uncountable Nouns' },
-          { re: /\bdepends of\b/gi, rep: 'depends on', note: 'depends of → depends on (preposición correcta)', tag: 'Prepositions' },
-          { re: /\bmarried with\b/gi, rep: 'married to', note: 'married with → married to', tag: 'Prepositions' },
-          { re: /\bexplain me\b/gi, rep: 'explain to me', note: 'explain me → explain to me', tag: 'Verb Patterns' },
-          { re: /\bdiscuss about\b/gi, rep: 'discuss', note: '"discuss" no lleva "about"', tag: 'Verb Patterns' },
-          { re: /\blook forward to meet\b/gi, rep: 'look forward to meeting', note: 'después de "look forward to" el verbo va con -ing', tag: 'Gerunds (-ing)' },
-          { re: /\bi didn't went\b/gi, rep: "I didn't go", note: "después de didn't el verbo va en forma base (go)", tag: 'Past Negatives' },
-          { re: /\bmore better\b/gi, rep: 'much better', note: '"better" ya es comparativo (no usa "more")', tag: 'Comparatives' },
-          { re: /\bsince (\d+) years\b/gi, rep: 'for $1 years', note: 'usa "for" para duración de tiempo y "since" para fecha de inicio', tag: 'For vs Since' }
+          { re: /\b(yesterday) i go\b/gi, rep: (_, y) => y + ' I went', note: 'usa "went" en pasado con yesterday', tag: 'Past Simple' },
+          { re: /\b(last (?:week|night|month|year)) i go\b/gi, rep: (_, l) => l + ' I went', note: 'usa "went" para acciones pasadas', tag: 'Past Simple' },
+          { re: /\b(yesterday) i (eat|have|make|buy|see|take|do|work|cook|play|study|finish|send)\b/gi, rep: (_, y, v) => {
+              const map = { eat:'ate', have:'had', make:'made', buy:'bought', see:'saw', take:'took', do:'did', work:'worked', cook:'cooked', play:'played', study:'studied', finish:'finished', send:'sent' };
+              return y + ' I ' + (map[v.toLowerCase()] || (v + 'ed'));
+            }, note: 'con "yesterday" el verbo siempre va en Past Simple', tag: 'Past Simple' },
+          { re: /\bi already (send|finish|eat|do|make|see)\b/gi, rep: (_, v) => {
+              const map = { send:'sent', finish:'finished', eat:'eaten', do:'done', make:'made', see:'seen' };
+              return 'I have already ' + (map[v.toLowerCase()] || v);
+            }, note: 'con "already" usamos Present Perfect (have + participio)', tag: 'Present Perfect' },
+          { re: /\bi have (\d+) years( old)?\b/gi, rep: 'I am $1 years old', note: 'en inglés la edad usa "I am", nunca "I have"', tag: 'Age with To Be' },
+          { re: /\bi am agree\b/gi, rep: 'I agree', note: '"agree" es un verbo directo, sin "am"', tag: 'I Agree' },
+          { re: /\bare you agree\b/gi, rep: 'Do you agree', note: 'pregunta con "Do you agree?"', tag: 'Do You Agree' },
+          { re: /\b(he|she|it) don't\b/gi, rep: "$1 doesn't", note: "usa doesn't con he, she, it", tag: '3rd Person' },
+          { re: /\b(he|she|it) have\b/gi, rep: '$1 has', note: 'usa "has" con he, she, it', tag: '3rd Person' },
+          { re: /\b(he|she) like (\w+)/gi, rep: '$1 likes $2', note: 'agrega "-s" al verbo con he/she (likes)', tag: '3rd Person -s' },
+          { re: /\b(he|she) work\b/gi, rep: '$1 works', note: 'agrega "-s" al verbo con he/she (works)', tag: '3rd Person -s' },
+          { re: /\bpeople is\b/gi, rep: 'people are', note: '"people" es plural → people are', tag: 'Plural Nouns' },
+          { re: /\bchildrens\b/gi, rep: 'children', note: '"children" ya es el plural de child', tag: 'Irregular Plurals' },
+          { re: /\bi have many meeting\b/gi, rep: 'I had several meetings', note: 'plural "meetings" después de many/several', tag: 'Plural Nouns' },
+          { re: /\bmany (meeting|friend|client|problem|thing|question|book|animal|toy)\b/gi, rep: 'many $1s', note: 'después de "many" el sustantivo va en plural (-s)', tag: 'Plural Nouns' },
+          { re: /\bmany information(s)?\b/gi, rep: 'a lot of information', note: '"information" no se cuenta en plural', tag: 'Uncountable Nouns' },
+          { re: /\ban advice\b/gi, rep: 'a piece of advice', note: 'decimos "some advice" o "a piece of advice"', tag: 'Uncountable Nouns' },
+          { re: /\bdepends of\b/gi, rep: 'depends on', note: 'la preposición correcta es "depends on"', tag: 'Prepositions' },
+          { re: /\bmarried with\b/gi, rep: 'married to', note: 'en inglés decimos "married to"', tag: 'Prepositions' },
+          { re: /\bgood in\b/gi, rep: 'good at', note: 'para habilidades decimos "good at" (ej. good at English)', tag: 'Prepositions' },
+          { re: /\bexplain me\b/gi, rep: 'explain to me', note: 'siempre decimos "explain to me"', tag: 'Verb Patterns' },
+          { re: /\blisten music\b/gi, rep: 'listen to music', note: 'después de "listen" siempre lleva "to"', tag: 'Listen To' },
+          { re: /\bdiscuss about\b/gi, rep: 'discuss', note: '"discuss" va directo sin "about"', tag: 'Verb Patterns' },
+          { re: /\blook forward to (meet|see|hear|talk|work)\b/gi, rep: 'look forward to $1ing', note: 'después de "look forward to" usa verbo con -ing', tag: 'Gerunds (-ing)' },
+          { re: /\bi like (play|cook|read|swim|run|travel|eat|watch|dance)\b/gi, rep: 'I like to $1', note: 'después de "I like" usa "to + verbo" o verbo con "-ing"', tag: 'Like + Verb' },
+          { re: /\bi want (learn|practice|speak|go|eat|work|travel|play)\b/gi, rep: 'I want to $1', note: 'después de "want" siempre va "to" (want to...)', tag: 'Want To' },
+          { re: /\bi need (practice|learn|go|study|speak|work)\b/gi, rep: 'I need to $1', note: 'después de "need" va "to" (need to...)', tag: 'Need To' },
+          { re: /\bi didn't (went|saw|ate|made|had|knew|sent|bought)\b/gi, rep: (_, v) => {
+              const base = { went:'go', saw:'see', ate:'eat', made:'make', had:'have', knew:'know', sent:'send', bought:'buy' };
+              return "I didn't " + (base[v.toLowerCase()] || v);
+            }, note: "después de didn't el verbo vuelve a su forma base", tag: 'Past Negatives' },
+          { re: /\bmore better\b/gi, rep: 'much better', note: '"better" ya significa más bueno (usa much better)', tag: 'Comparatives' },
+          { re: /\bsince (\d+) (years|months|days)\b/gi, rep: 'for $1 $2', note: 'usa "for" para cantidad de tiempo (for 3 years)', tag: 'For vs Since' }
         ];
 
         rules.forEach(r => {
@@ -8392,82 +8833,370 @@
         }
         AI_TUTOR_STATE.callCorrections++;
         box.style.display = 'block';
-        box.innerHTML = `<strong>💡 Corrección en Vivo del Tutor IA:</strong><br>
+        box.innerHTML = `<strong>💡 Tip Didáctico en Vivo:</strong><br>
           • Dijiste: <em>"${escapeHtml(original)}"</em><br>
           • Inglés natural: <strong>"${escapeHtml(improved)}"</strong> <span style="color:#92400e">(${escapeHtml(notes[0])})</span>`;
       }
 
-      function buildLocalTutorReply(userMsg) {
+      // Picks a fresh follow-up from a topic pool so Tutor IA NEVER repeats the same question in a row
+      function pickFreshTopicTurn(pool) {
+        const unused = pool.filter(item => !AI_TUTOR_STATE.askedFollowUps.includes(item.id));
+        const chosen = unused.length ? unused[0] : pool[AI_TUTOR_STATE.callTurns % pool.length];
+        AI_TUTOR_STATE.askedFollowUps.push(chosen.id);
+        if (AI_TUTOR_STATE.askedFollowUps.length > 24) AI_TUTOR_STATE.askedFollowUps.shift();
+        if (chosen.hints) renderCallHints(chosen.hints);
+        AI_TUTOR_STATE.lastQuestionContext = chosen.id;
+        return chosen.q;
+      }
+
+      // Contextual, Sequential, Didactic Dialogue Brain — follows what the student ACTUALLY says!
+      function buildSequentialDidacticReply(userMsg) {
         const raw = userMsg.trim();
         const lower = raw.toLowerCase();
+        const isKids = AI_TUTOR_STATE.edition === 'kids';
         const bilingual = AI_TUTOR_STATE.explainLang === 'bilingual';
 
-        // Strict English Practice & Homework Guardrail
-        if (/\b(calcula|raiz cuadrada|programa en python|codigo html|receta de cocina|quien gano el partido|bitcoin price)\b/i.test(lower)) {
-          const redirectSpeak = "I am your dedicated English voice tutor, so let's keep our call focused on practicing your English! Tell me in English—what topic would you like to talk about today?";
+        // Award a star on every spoken English turn in Kids Mode!
+        if (isKids) {
+          AI_TUTOR_STATE.kidsCallStars++;
+          playCallChime('star');
+          updateAiMemoryBadge();
+        }
+
+        // 0. Guardrail for completely unrelated off-domain requests
+        if (/\b(raiz cuadrada|ecuacion|codigo python|javascript code|bitcoin|apuestas)\b/i.test(lower)) {
+          const msg = isKids
+            ? "Hehe, let's play and practice English together instead! Tell me in English: what is your favorite game or animal?"
+            : "Haha, I'm 100% dedicated to coaching your English fluency! Let's talk about you in English—what are you working on or looking forward to this week?";
+          return { text: `🎯 **Tutor IA:** "${msg}"`, speak: msg };
+        }
+
+        // 1. Capture Student Name if they introduce themselves! ("My name is X", "I'm X", "Me llamo X")
+        const nameMatch = raw.match(/(?:my name is|i am|i'm|me llamo|mi nombre es)\s+([A-ZÁÉÍÓÚÑa-záéíóúñ]{2,18})\b/i);
+        const nonNames = ['good', 'fine', 'great', 'happy', 'tired', 'busy', 'ready', 'working', 'studying', 'learning', 'from', 'here', 'hungry', 'sleepy', 'sorry', 'sure', 'agree', 'flying', 'traveling', 'looking', 'an', 'a', 'the'];
+        if (nameMatch && !nonNames.includes(nameMatch[1].toLowerCase())) {
+          const detectedName = nameMatch[1].charAt(0).toUpperCase() + nameMatch[1].slice(1);
+          AI_TUTOR_STATE.clientName = detectedName;
+          const nameInput = document.getElementById('aiClientNameInput');
+          if (nameInput) nameInput.value = detectedName;
+          saveCurrentAiProfile();
+        }
+
+        // 2. Did the student ask "How do you say X in English?" / "¿Cómo se dice X?" / "¿Qué significa X?"
+        const howSayMatch = raw.match(/(?:how do you say|como se dice|cómo se dice|que significa|qué significa|what does)\s+["'«]?([a-záéíóúñ\s]{2,28}?)["'»?]?(?:\s+in english|\s+en ingles|\s+en inglés|\s+mean|\?|$)/i);
+        if (howSayMatch) {
+          const term = howSayMatch[1].trim().toLowerCase();
+          const entry = DIDACTIC_DICTIONARY[term];
+          if (entry) {
+            AI_TUTOR_STATE.lastQuestionContext = 'repeat_drill';
+            AI_TUTOR_STATE.lastTargetPhrase = entry.ex;
+            renderCallHints([entry.ex, `Can you give me another example with "${entry.en}"?`, `Now let's continue our conversation!`]);
+            const spk = `Ooh, great question! In English, we say "${entry.en}". For example: "${entry.ex}" Now try saying that sentence out loud with me: "${entry.ex}"!`;
+            return {
+              text: `💡 **Vocabulario Didáctico:**\n• **"${term}"** en inglés es **"${entry.en}"**.\n• Ejemplo real: *"${entry.ex}"*\n\n🗣️ **Repítelo conmigo en voz alta:** *"${entry.ex}"*`,
+              speak: spk
+            };
+          }
+          const spkFallback = `Ooh, good vocabulary question! Try describing "${term}" in simple English words—like what it looks like or when you use it—and I'll help you say the exact natural phrase!`;
+          return { text: `💡 **Tutor IA:** "${spkFallback}"`, speak: spkFallback };
+        }
+
+        // 3. Did the student ask to repeat or slow down?
+        if (/\b(repeat|say that again|again please|repite|repetir|mas despacio|más despacio|slower|no entendi|no entendí|pardon)\b/i.test(lower)) {
+          AI_TUTOR_STATE.slowSpeech = true;
+          const spdBtn = document.getElementById('callSpeedBtn');
+          if (spdBtn) { spdBtn.textContent = '0.8×'; spdBtn.classList.add('active-toggle'); }
+          const prev = AI_TUTOR_STATE.lastSpokenReply;
+          const spk = `Of course! Let me say it nice and slowly for you: ${prev}`;
           return {
-            text: `🎯 **Enfoque Exclusivo en Inglés:**\n"${redirectSpeak}"`,
-            speak: redirectSpeak
+            text: `🐢 **Repitiendo más despacio y claro (0.8×):**\n"${prev}"`,
+            speak: spk
           };
         }
 
+        // 4. Did the student ask Tutor IA "How are you?" / "What is your name?"
+        if (/^(hi|hello|hey|good morning|good afternoon|good evening)?[,!\s]*(how are you|how's it going|how are you doing)\??$/i.test(raw)) {
+          const who = AI_TUTOR_STATE.clientName ? `, ${AI_TUTOR_STATE.clientName}` : '';
+          const spk = isKids
+            ? `Yay! I am super happy and full of energy today${who}, thank you for asking! How are you feeling today—happy, excited, or hungry?`
+            : `I'm doing wonderful today${who}, thank you so much for asking! I love practicing English with you. How has your day been going so far, and what did you do today?`;
+          renderCallHints(isKids
+            ? ['I am super happy and excited today!', 'I am feeling great! Let’s play in English!', 'I am a little hungry—I want pizza!']
+            : ['My day has been busy at work, thank you!', 'Today I had meetings in the morning and now I am practicing English.', 'I am doing great! Let’s talk about my job or hobbies.']);
+          return { text: `😊 **Tutor IA:** "${spk}"`, speak: spk };
+        }
+
+        // 5. Check Grammar & Natural Phrasing Didactically
         const corr = detectEnglishCorrections(raw);
         showLiveCorrectionBanner(raw, corr.improved, corr.notes);
 
-        // Homework explicit requests
-        if (AI_TUTOR_STATE.scenario === 'homework' && /(otra tarea|next task|nueva tarea|exercise|homework)/i.test(lower)) {
-          AI_TUTOR_STATE.activeTaskIndex = (AI_TUTOR_STATE.activeTaskIndex + 1) % AI_SAMPLE_TASKS.length;
-          const sample = AI_SAMPLE_TASKS[AI_TUTOR_STATE.activeTaskIndex];
-          renderCallHints([sample.answer, 'Could you give me a quick grammar clue?', 'Please read the sentence slowly for me.']);
+        // Helper to build a cheerful didactic prefix that teaches the correction WITHOUT losing the student's topic!
+        const didacticPrefix = corr.notes.length > 0
+          ? (isKids
+              ? `Ooh, super close! Listen to how we say it in English: "${corr.improved}"! Awesome try! `
+              : `Ooh, love what you're sharing! Just one quick tip to sound super natural: we say "${corr.improved}". `)
+          : '';
+
+        // 6. Check if student just completed a Repeat Drill!
+        if (AI_TUTOR_STATE.lastQuestionContext === 'repeat_drill' && AI_TUTOR_STATE.lastTargetPhrase) {
+          const targetWords = AI_TUTOR_STATE.lastTargetPhrase.toLowerCase().replace(/[^a-z\s]/g, '').split(/\s+/).filter(w => w.length > 2);
+          const matchCount = targetWords.filter(w => lower.includes(w)).length;
+          AI_TUTOR_STATE.lastQuestionContext = 'general';
+          AI_TUTOR_STATE.lastTargetPhrase = '';
+          if (matchCount >= Math.max(1, Math.floor(targetWords.length * 0.45))) {
+            const nextQ = isKids
+              ? 'Woohoo! You said that so clearly! High five! Now tell me, what is something fun you did today?'
+              : 'Yes! You nailed that sentence—your rhythm sounded super natural! Now try creating your own sentence about your day or your work!';
+            return { text: `🌟 **¡Excelente pronunciación!**\n"${nextQ}"`, speak: nextQ };
+          }
+        }
+
+        // 7. KIDS EDITION — Sequential Topic-Following Didactic Engine!
+        if (isKids) {
+          // Animals topic
+          const animalHit = lower.match(/\b(dog|dogs|puppy|cat|cats|kitten|lion|lions|tiger|dinosaur|dinosaurs|dolphin|bird|rabbit|bunny|elephant|monkey|horse|fish|bear|turtle|pet)\b/);
+          if (animalHit) {
+            const anim = animalHit[1];
+            AI_TUTOR_STATE.activeTopic = 'kids_animals';
+            const follow = pickFreshTopicTurn([
+              { id: 'ka_name', q: `What a cool animal! Does the ${anim} run super fast, swim, or jump high? And what sound or color does it have?`, hints: [`The ${anim} runs super fast!`, `It is brown and very cute!`, `I have a pet ${anim} at home!`] },
+              { id: 'ka_pet', q: `I love ${anim}s too! If you had a magic ${anim}, what name would you give it, and where would you take it to play?`, hints: [`I would name it Max and play in the park!`, `I would take it to the beach!`, `Let's talk about another animal!`] },
+              { id: 'ka_repeat', q: `Yay! Can you repeat this fun sentence out loud: "I love playing with happy animals"?`, hints: [`I love playing with happy animals!`, `What is your favorite animal, Teacher?`, `Now let's talk about yummy food!`] }
+            ]);
+            const spk = `${didacticPrefix}Yay, a ${anim}! One shiny star for you! ${follow}`;
+            return { text: `🌟 **Tutor IA Kids (⭐ +1):**\n"${spk}"`, speak: spk };
+          }
+
+          // Colors topic
+          const colorHit = lower.match(/\b(blue|red|yellow|green|pink|purple|orange|black|white|gold|rainbow)\b/);
+          if (colorHit) {
+            const col = colorHit[1];
+            const follow = pickFreshTopicTurn([
+              { id: 'kc_obj', q: `${col.charAt(0).toUpperCase() + col.slice(1)} is such a bright, happy color! Can you name two things around you that are ${col}?`, hints: [`The sky and my shirt are ${col}!`, `My backpack and my toy are ${col}!`, `I also like yellow and green!`] },
+              { id: 'kc_clothes', q: `Awesome! Are you wearing anything ${col} today, or what color is your favorite shirt?`, hints: [`Today I am wearing a ${col} shirt!`, `My favorite shoes are ${col}!`, `Let's talk about food now!`] }
+            ]);
+            const spk = `${didacticPrefix}Ooh, ${col}! Beautiful choice! ${follow}`;
+            return { text: `🎨 **Tutor IA Kids (⭐ +1):**\n"${spk}"`, speak: spk };
+          }
+
+          // Food topic
+          const foodHit = lower.match(/\b(pizza|ice cream|apple|apples|banana|chocolate|chicken|burger|hamburger|pasta|spaghetti|cake|cookie|cookies|pancake|pancakes|juice|milk|fruit|food)\b/);
+          if (foodHit) {
+            const fd = foodHit[1];
+            const follow = pickFreshTopicTurn([
+              { id: 'kf_when', q: `Mmm, ${fd} is so yummy! Do you like eating ${fd} with your family on weekends, and what drink do you like with it?`, hints: [`I eat ${fd} with my family on Sundays!`, `I like drinking orange juice or water with ${fd}!`, `I also love chocolate cake!`] },
+              { id: 'kf_cook', q: `Delicious! Have you ever helped your mom or dad make ${fd} in the kitchen?`, hints: [`Yes! I love helping my mom in the kitchen!`, `No, we usually buy ${fd} at a restaurant!`, `What food do you like, Teacher?`] }
+            ]);
+            const spk = `${didacticPrefix}Yummy, ${fd}! You made me hungry! ${follow}`;
+            return { text: `🍕 **Tutor IA Kids (⭐ +1):**\n"${spk}"`, speak: spk };
+          }
+
+          // Family / School / Friends / Superpowers
+          const famHit = lower.match(/\b(mom|mother|dad|father|brother|sister|family|friend|friends|school|teacher|draw|drawing|play|playing|fly|flying|superhero|game|soccer)\b/);
+          if (famHit) {
+            const word = famHit[1];
+            const follow = pickFreshTopicTurn([
+              { id: 'kfs_1', q: `That sounds super fun! What is your favorite game or activity to do together?`, hints: ['We love playing soccer and board games!', 'We like watching funny movies together!', 'We go to the park and ride bikes!'] },
+              { id: 'kfs_2', q: `You speak English so well! Tell me one thing that made you smile or laugh today!`, hints: ['Playing with my friends made me laugh today!', 'Learning English with you makes me happy!', 'My pet did something super funny today!'] }
+            ]);
+            const spk = `${didacticPrefix}Aww, I love hearing about ${word}! Great English! ${follow}`;
+            return { text: `🌟 **Tutor IA Kids (⭐ +1):**\n"${spk}"`, speak: spk };
+          }
+
+          // Default Kids continuation mirroring their words!
+          const kidEcho = corr.improved || raw;
+          const kidFollow = pickFreshTopicTurn([
+            { id: 'kd_1', q: 'Tell me more! What is your favorite thing to do after school—play games, watch cartoons, or play outside?', hints: ['After school I love playing outside!', 'I like watching cartoons and drawing!', 'I play soccer with my friends!'] },
+            { id: 'kd_2', q: 'You are a superstar! Now tell me: if you could visit any fun place tomorrow—the beach, the zoo, or a theme park—where would you go?', hints: ['I would go to the zoo to see lions!', 'I want to go to the beach and swim!', 'I would love to visit a big theme park!'] }
+          ]);
+          const spkKid = `${didacticPrefix}Woohoo! You said "${kidEcho}"—awesome job! ${kidFollow}`;
+          return { text: `🌟 **Tutor IA Kids (⭐ +1):**\n"${spkKid}"`, speak: spkKid };
+        }
+
+        // 8. ADULTS & CORPORATE EDITION — Deep Topic-Mirroring Sequential Conversation!
+
+        // Topic A: Work, Career, Business, Office, Logistics, Finance, Meetings, Clients
+        const specificWorkMatch = lower.match(/\b(logistics|shipping|finance|accounting|sales|marketing|customer service|operations|bank|banking|hospital|school|university|law|legal|software|technology|engineering|engineer|doctor|lawyer|teacher|developer|manager|meetings|presentations|interviews|clients|projects)\b/);
+        const workMatch = specificWorkMatch || lower.match(/\b(work|working|worked|job|office|company|business|client|customer|meeting|project|boss|team|report|email|emails|presentation|interview|career|salary)\b/);
+        if (workMatch) {
+          const kw = workMatch[1];
+          AI_TUTOR_STATE.activeTopic = 'work';
+          AI_TUTOR_STATE.facts.workKeyword = kw;
+          const follow = pickFreshTopicTurn([
+            {
+              id: 'wk_daily',
+              q: `Speaking of ${kw}, what part of your workday requires the most English—writing emails, speaking with clients, or attending meetings?`,
+              hints: ['Mostly writing emails and status updates to clients.', 'Attending virtual meetings with international colleagues.', 'I want to prepare so I can handle live phone calls in English.']
+            },
+            {
+              id: 'wk_challenge',
+              q: `That's super practical! What is the biggest challenge you face right now when communicating about ${kw} in English?`,
+              hints: ['Sometimes I know what I want to say, but I hesitate searching for the right words.', 'Understanding fast native speakers on calls is my biggest challenge.', 'I want my vocabulary to sound more executive and professional.']
+            },
+            {
+              id: 'wk_roleplay',
+              q: `Let's practice a real situation right now! Imagine I'm an international colleague asking you: "How is your current project progressing this week?" How would you answer me?`,
+              hints: ['Everything is progressing on schedule, and we will share the final draft on Friday.', 'We made solid progress this week, though we are waiting on one client approval.', 'Our team just completed the first phase and results look very promising!']
+            },
+            {
+              id: 'wk_goal',
+              q: `You handled that like a pro! How would improving your spoken English impact your career over the next year?`,
+              hints: ['It would allow me to apply for a regional management position.', 'I could negotiate directly with international partners with full confidence.', 'It will open better job opportunities and higher income for my family.']
+            }
+          ]);
+          const praise = didacticPrefix || `Nice! Talking about your real ${kw} experience is the fastest way to build professional fluency! `;
+          const spk = `${praise}${follow}`;
           return {
-            text: `📚 **${sample.title}**\n${sample.prompt}\n\n${bilingual ? `💡 *Pista:* ${sample.tip}` : ''}`,
-            speak: `${sample.title}. ${sample.prompt}`
+            text: `${corr.notes.length ? `✓ **Inglés Natural:** "${corr.improved}"\n*(${corr.notes.join(' • ')})*\n\n` : ''}💼 **Tutor IA:** "${spk}"`,
+            speak: spk
           };
         }
 
-        if (/ver soluci[oó]n|show solution|give me a.*clue|hint/i.test(lower)) {
-          const sample = AI_SAMPLE_TASKS[AI_TUTOR_STATE.activeTaskIndex];
+        // Topic B: Food, Cooking, Restaurants, Coffee, Meals
+        const foodAdult = lower.match(/\b(cook|cooking|cooked|eat|eating|ate|dinner|lunch|breakfast|coffee|pizza|food|restaurant|meal|chicken|fish|pasta|hungry|drink)\b/);
+        if (foodAdult) {
+          const kw = foodAdult[1];
+          AI_TUTOR_STATE.activeTopic = 'food';
+          const follow = pickFreshTopicTurn([
+            {
+              id: 'fd_1',
+              q: `Ooh, ${kw} is always a great topic! Do you prefer cooking at home during the week, or going out to try new restaurants?`,
+              hints: ['During the week I prefer cooking healthy meals at home.', 'On weekends I love going out to try new restaurants with my family.', 'Honestly, I am pretty busy, so I cook quick and simple dishes!']
+            },
+            {
+              id: 'fd_2',
+              q: `Love that! What is your signature dish—or your all-time favorite meal when you want to celebrate something special?`,
+              hints: ['My favorite celebratory meal is grilled seafood by the beach!', 'I make a really good pasta dish that my family always asks for.', 'I love traditional Panamanian food, especially on Sundays!']
+            }
+          ]);
+          const spk = `${didacticPrefix || `Mmm, talking about ${kw} always puts me in a good mood! `}${follow}`;
+          return { text: `🗣️ **Tutor IA:** "${spk}"`, speak: spk };
+        }
+
+        // Topic C: Sports, Soccer, Gym, Music, Movies, Books, Hobbies
+        const hobbyMatch = lower.match(/\b(soccer|football|baseball|basketball|tennis|volleyball|golf|gym|workout|working out|exercise|exercising|running|swimming|cycling|music|guitar|piano|singing|movies|netflix|series|books|reading|dancing|video games|gaming|photography|painting|drawing)\b/);
+        if (hobbyMatch) {
+          const kw = hobbyMatch[1];
+          AI_TUTOR_STATE.activeTopic = 'hobbies';
+          const follow = pickFreshTopicTurn([
+            {
+              id: 'hb_1',
+              q: `Oh, ${kw}! That's awesome! How often do you get time for ${kw}, and who do you usually enjoy it with?`,
+              hints: [`I usually make time for ${kw} two or three times a week.`, `Every weekend I enjoy ${kw} with my close friends or family.`, `Whenever I finish work early, ${kw} helps me disconnect and relax.`]
+            },
+            {
+              id: 'hb_2',
+              q: `It's so important to have things we enjoy like ${kw}! Tell me about the last time you did that—how did it go?`,
+              hints: ['Last weekend we had a great time and the weather was perfect!', 'Just yesterday evening I spent an hour on it and felt super refreshed.', 'It has been a couple of weeks because of work, so I plan to do it this Saturday!']
+            }
+          ]);
+          const spk = `${didacticPrefix || `Ooh, I love that you brought up ${kw}! `}${follow}`;
+          return { text: `🗣️ **Tutor IA:** "${spk}"`, speak: spk };
+        }
+
+        // Topic D: Travel, Trips, Cities, Countries, Flights, Hotels, Vacation
+        const travelMatch = lower.match(/\b(travel|traveling|trip|vacation|airport|flight|flying|fly|hotel|suitcase|passport|miami|new york|usa|spain|madrid|colombia|panama|europe|country|countries|visit|visited|city)\b/);
+        if (travelMatch) {
+          const kw = travelMatch[1];
+          AI_TUTOR_STATE.activeTopic = 'travel';
+          const follow = pickFreshTopicTurn([
+            {
+              id: 'tr_1',
+              q: `Exciting! When it comes to ${kw}, what do you enjoy most—exploring local food, sightseeing, shopping, or just relaxing?`,
+              hints: ['I love exploring local restaurants and walking around historic neighborhoods.', 'A mix of sightseeing in the morning and relaxing in the evening is ideal for me.', 'When I travel for business, I try to explore the city after my meetings!']
+            },
+            {
+              id: 'tr_2',
+              q: `Sounds wonderful! Let's practice a quick real-life travel situation: imagine you're at the hotel front desk and want a late check-out. How would you ask me politely in English?`,
+              hints: ['Excuse me, would it be possible to request a late check-out tomorrow?', 'Hi! Could we keep our room until 2 PM tomorrow, please?', 'Good morning, I would like to check if late check-out is available for room 402.']
+            }
+          ]);
+          const spk = `${didacticPrefix || `Ooh, ${kw} is one of the best reasons to speak fluent English! `}${follow}`;
+          return { text: `✈️ **Tutor IA:** "${spk}"`, speak: spk };
+        }
+
+        // Topic E: Family, Kids, Partner, Friends, Home
+        const familyAdult = lower.match(/\b(wife|husband|son|daughter|kids|children|mom|mother|dad|father|brother|sister|parents|family|dog|cat|home|house)\b/);
+        if (familyAdult) {
+          const kw = familyAdult[1];
+          AI_TUTOR_STATE.activeTopic = 'family';
+          const follow = pickFreshTopicTurn([
+            {
+              id: 'fm_1',
+              q: `Aww, family time is precious! What do you and your ${kw === 'home' || kw === 'house' ? 'family' : kw} enjoy doing together when you have a free afternoon?`,
+              hints: ['We love having lunch together, talking, and going out for a walk.', 'We usually watch a movie at home or visit relatives on Sundays.', 'We enjoy cooking together and planning weekend outings!']
+            },
+            {
+              id: 'fm_2',
+              q: `That sounds so warm and lovely! Are anyone else in your family also learning or speaking English with you?`,
+              hints: ['Yes! Sometimes I practice short English phrases at home with my kids!', 'Not yet—I am the first one focusing hard on English right now.', 'My family encourages me a lot because they know it helps my career!']
+            }
+          ]);
+          const spk = `${didacticPrefix || `I'm so glad you mentioned your ${kw}! `}${follow}`;
+          return { text: `🗣️ **Tutor IA:** "${spk}"`, speak: spk };
+        }
+
+        // Topic F: Homework, Grammar, English Learning Questions
+        if (/\b(homework|tarea|grammar|gramatica|gramática|present perfect|past simple|verb|verbs|vocabulary|vocabulario|sentence|exercise|ejercicio)\b/i.test(lower)) {
+          AI_TUTOR_STATE.activeTopic = 'homework';
+          const follow = pickFreshTopicTurn([
+            {
+              id: 'hw_1',
+              q: 'Here is a super useful didactic trick: use Past Simple for finished times like "yesterday" ("Yesterday I sent the email"), and Present Perfect with "already" ("I have already sent it"). Try saying one sentence of your own using "Yesterday I..."!',
+              hints: ['Yesterday I finished all my pending tasks at work.', 'Yesterday I practiced my English speaking for twenty minutes.', 'Can you give me a quick quiz question to test my grammar?']
+            },
+            {
+              id: 'hw_2',
+              q: 'Let’s test your ear right now! Which sounds right: "She don’t know the answer" or "She doesn’t know the answer"? Say the correct sentence out loud!',
+              hints: ['She doesn’t know the answer.', 'Why do we use doesn’t instead of don’t there?', 'Give me a harder B2 business grammar challenge!']
+            }
+          ]);
+          const spk = `${didacticPrefix}Ooh, let's make English grammar super easy and fun! ${follow}`;
+          return { text: `📚 **Tutor IA Didáctico:** "${spk}"`, speak: spk };
+        }
+
+        // Topic G: Spanish speaker asking for guidance -> Cheerful didactic bridge!
+        const spanishDetected = (/[áéíóúñ]|\b(hola|quiero|puedo|ayuda|hablar|practicar|entiendo|como|buenos|buenas|gracias)\b/i.test(lower)) && !/\b(the|and|my|work|is|are|have|was|went)\b/i.test(lower);
+        if (spanishDetected) {
+          const spk = `I totally understand you! Let's practice saying your thoughts together in English, step by step. Try telling me in simple English: what did you do this morning, or what kind of work do you do?`;
+          renderCallHints([
+            'This morning I had coffee and started working at eight o’clock.',
+            'I work in an office and I want to speak fluent English.',
+            'How do you say "presupuesto" in English?'
+          ]);
           return {
-            text: `✅ **Recommended English Answer:**\n"${sample.answer}"\n\n${bilingual ? `💡 ${sample.tip}` : ''}`,
-            speak: `Here is a great way to say it: ${sample.answer}. Try repeating it out loud!`
+            text: `😊 **Tutor IA (Puente Didáctico):**\n"${spk}"\n\n💡 *Te escuché perfecto. Intenta responderme en inglés con tus propias palabras (¡no importa si te equivocas, yo te ayudo con cariño!).*`,
+            speak: spk
           };
         }
 
-        // Advance active scenario conversation naturally like a real phone call!
-        const flow = SCENARIO_FLOWS[AI_TUTOR_STATE.scenario] || SCENARIO_FLOWS.free_talk;
-        const stepObj = flow.steps[AI_TUTOR_STATE.scenarioStep % flow.steps.length];
-        AI_TUTOR_STATE.scenarioStep++;
-        if (stepObj && stepObj.hints) renderCallHints(stepObj.hints);
+        // Topic H: Short Yes/No/Sure/Good responses OR general thoughts -> Connect directly to activeTopic & echo what they said!
+        const cleanEcho = (corr.improved || raw).replace(/[.!?]+$/, '');
+        const followGeneral = pickFreshTopicTurn([
+          {
+            id: 'gn_detail',
+            q: `Could you tell me one more detail about that—for instance, why is that important to you right now?`,
+            hints: ['It is important to me because I want to feel confident speaking anywhere.', 'Because communicating clearly helps me connect with more people.', 'I enjoy challenging myself and learning new skills every week!']
+          },
+          {
+            id: 'gn_routine',
+            q: `Love your energy! Tell me, walk me through what a typical morning looks like for you in two or three English sentences!`,
+            hints: ['I usually wake up at six thirty, drink coffee, and head to work.', 'In the morning I check my messages, plan my day, and have breakfast.', 'My mornings are pretty active—I get my kids ready for school and start working!']
+          },
+          {
+            id: 'gn_weekend',
+            q: `You're keeping a really nice flow! Do you have any plans you are looking forward to for this upcoming weekend?`,
+            hints: ['This weekend I plan to rest at home and spend time with my family.', 'I am looking forward to going out for dinner with friends on Saturday.', 'I want to catch up on sleep, exercise, and practice more English!']
+          }
+        ]);
 
-        // If user spoke Spanish, encourage & bridge smoothly into spoken English
-        const mostlySpanish = (/[áéíóúñ]|\b(hola|quiero|puedo|como se dice|ayudame|entiendo|hablar|practicar)\b/i.test(lower)) && !/\b(the|and|work|my|is|are|have|would)\b/i.test(lower);
-        if (mostlySpanish) {
-          const spokenBridge = `No problem at all! Let's try saying it together in English. ${stepObj.q}`;
-          return {
-            text: `🗣️ **Tutor IA:**\n"${spokenBridge}"\n\n💡 *Tip:* Intenta responderme en voz alta en inglés usando una de las frases sugeridas en la pantalla de llamada.`,
-            speak: spokenBridge
-          };
-        }
+        const spkGeneral = didacticPrefix
+          ? `${didacticPrefix}${followGeneral}`
+          : `I hear you—"${cleanEcho}"! You expressed that really clearly! ${followGeneral}`;
 
-        if (corr.notes.length > 0) {
-          const naturalPraise = `Good point! A super natural way to say that is: "${corr.improved}". ${stepObj.q}`;
-          return {
-            text: `✓ **Inglés Natural:** "${corr.improved}"\n*(${corr.notes.join(' • ')})*\n\n🗣️ **Siguiente pregunta:** "${stepObj.q}"`,
-            speak: naturalPraise
-          };
-        }
-
-        const reactions = [
-          'That is really well said!',
-          'I love how clearly you expressed that!',
-          'Great answer—very natural phrasing!',
-          'That makes total sense, thank you for sharing!'
-        ];
-        const pickReaction = reactions[AI_TUTOR_STATE.callTurns % reactions.length];
-        const fullSpoken = `${pickReaction} ${stepObj.q}`;
         return {
-          text: `🗣️ **Tutor IA:**\n"${fullSpoken}"`,
-          speak: fullSpoken
+          text: `${corr.notes.length ? `✓ **Inglés Natural:** "${corr.improved}"\n*(${corr.notes.join(' • ')})*\n\n` : ''}🗣️ **Tutor IA:** "${spkGeneral}"`,
+          speak: spkGeneral
         };
       }
 
@@ -8477,14 +9206,17 @@
           try {
             const corr = detectEnglishCorrections(userMsg);
             showLiveCorrectionBanner(userMsg, corr.improved, corr.notes);
-            const hws = (appState.studentHomeworks || []).slice(0, 2).map(h => `${h.title || h.skill}: ${h.description || ''}`).join(' | ');
-            const flow = SCENARIO_FLOWS[AI_TUTOR_STATE.scenario] || SCENARIO_FLOWS.free_talk;
+            const isKids = AI_TUTOR_STATE.edition === 'kids';
+            if (isKids) { AI_TUTOR_STATE.kidsCallStars++; updateAiMemoryBadge(); }
+            const cfg = getCurrentScenarioConfig();
             const memWho = AI_TUTOR_STATE.clientName ? `Student name: ${AI_TUTOR_STATE.clientName}. ` : '';
-            const recentHist = AI_TUTOR_STATE.history.slice(-6).map(m => ({
+            const recentHist = AI_TUTOR_STATE.history.slice(-8).map(m => ({
               role: m.role === 'assistant' ? 'model' : 'user',
               parts: [{ text: m.text }]
             }));
-            const sysPrompt = `You are an articulate, warm female English Speaking Tutor on a LIVE PHONE CALL with a student. Keep every response SHORT (2 to 3 spoken sentences max, like a real phone conversation), natural, and exclusively focused on practicing English (${flow.label}, CEFR ${AI_TUTOR_STATE.level}). ${memWho}Goal: ${AI_TUTOR_STATE.clientGoal}. ${hws ? 'Homework: ' + hws : ''} Gently recast any grammar mistake naturally and end with ONE engaging spoken follow-up question in English.`;
+            const sysPrompt = isKids
+              ? `You are a cheerful, warm, super didactic female Kids English Teacher on a live voice call with a child (ages 6-12, Pre-A1 to A2). ALWAYS follow the exact topic the child just talked about! Keep responses short (2 simple upbeat sentences), praise them enthusiastically, gently model correct English if they made a slip, and ask ONE fun follow-up question directly connected to what they just said. ${memWho}`
+              : `You are a cheerful, upbeat, warm, and highly didactic female English Speaking Coach on a LIVE PHONE CALL with an adult/corporate learner (${cfg.label}, CEFR ${AI_TUTOR_STATE.level}). CRITICAL RULE: Always follow the exact sequence and topic of what the caller just said—never change the subject randomly! Gently recast any grammar slip didactically in 1 short sentence, respond directly to their point or question, and end with ONE natural follow-up question about what they just told you (max 3 spoken sentences total). ${memWho}Goal: ${AI_TUTOR_STATE.clientGoal}.`;
             const contents = recentHist.concat([{ role: 'user', parts: [{ text: userMsg }] }]);
             const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
               method: 'POST',
@@ -8501,7 +9233,7 @@
             }
           } catch (err) {}
         }
-        return buildLocalTutorReply(userMsg);
+        return buildSequentialDidacticReply(userMsg);
       }
 
       async function handleAiTutorSend(text, fromVoiceCall) {
@@ -8513,7 +9245,7 @@
         const input = document.getElementById('aiComposerInput');
         if (input) input.value = '';
 
-        setCallStageState('connecting', '✨ Tutor IA preparando respuesta...', 'TÚ DIJISTE', '"' + clean + '"');
+        setCallStageState('connecting', '✨ Tutor IA respondiéndote...', 'TÚ DIJISTE', '"' + clean + '"');
         const reply = await askCloudOrLocalTutor(clean);
         appendAiMessage('assistant', reply.text, reply.speak);
 
@@ -8522,7 +9254,7 @@
             if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
               listenForCallerTurn();
             } else if (!AI_TUTOR_STATE.callActive) {
-              setCallStageState('idle', '📞 Toca «Iniciar Llamada» para conversar de corrido manos libres', 'TUTOR IA', '"' + (reply.speak || '') + '"');
+              setCallStageState('idle', '📞 Toca «Iniciar Llamada» para conversar manos libres sin tocar botones', 'TUTOR IA', '"' + (reply.speak || '') + '"');
             }
           });
         }
@@ -8542,12 +9274,28 @@
           const lastName = localStorage.getItem('tk_ai_last_client') || '';
           const nameInput = document.getElementById('aiClientNameInput');
           if (nameInput && lastName) nameInput.value = lastName;
+          setTutorEdition(AI_TUTOR_STATE.edition || 'adult', false);
           switchAiClientProfile(lastName);
-
-          document.querySelectorAll('#callHintsList [data-call-say]').forEach(btn => {
-            btn.addEventListener('click', () => handleAiTutorSend(btn.dataset.callSay, true));
-          });
         }
+      }
+
+      // Edition Switcher Buttons (Inside Tutor IA + Direct Launchers from Kids & Corporate views!)
+      document.querySelectorAll('[data-tutor-ed]').forEach(btn => {
+        btn.addEventListener('click', () => setTutorEdition(btn.dataset.tutorEd, false));
+      });
+      const kidsOpenAiCallBtn = document.getElementById('kidsOpenAiCallBtn');
+      if (kidsOpenAiCallBtn) {
+        kidsOpenAiCallBtn.addEventListener('click', () => {
+          goToView('aitutor');
+          setTutorEdition('kids', false);
+        });
+      }
+      const adultOpenAiCallBtn = document.getElementById('adultOpenAiCallBtn');
+      if (adultOpenAiCallBtn) {
+        adultOpenAiCallBtn.addEventListener('click', () => {
+          goToView('aitutor');
+          setTutorEdition('adult', false);
+        });
       }
 
       // Companion panel tabs (Transcript vs Profile/Settings)
@@ -8578,16 +9326,12 @@
             startLiveVoiceCall();
             return;
           }
-          if (aiMediaRecorder && aiMediaRecorder.state === 'recording') {
-            aiMediaRecorder.stop();
-            return;
-          }
           AI_TUTOR_STATE.callMuted = !AI_TUTOR_STATE.callMuted;
           callMicTurnBtn.classList.toggle('muted', AI_TUTOR_STATE.callMuted);
-          callMicTurnBtn.textContent = AI_TUTOR_STATE.callMuted ? '🔇' : '🎙️';
+          callMicTurnBtn.textContent = AI_TUTOR_STATE.callMuted ? '🎙️' : '🔇';
           if (AI_TUTOR_STATE.callMuted) {
             stopActiveListeningAndMic();
-            setCallStageState('idle', '🔇 Micrófono silenciado • Toca 🔇 para volver a hablar', 'MICRÓFONO EN PAUSA', null);
+            setCallStageState('idle', '🔇 Micrófono en pausa • Toca 🎙️ para reanudar manos libres', 'MICRÓFONO EN PAUSA', null);
           } else {
             if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
             listenForCallerTurn();
@@ -8611,7 +9355,7 @@
           AI_TUTOR_STATE.slowSpeech = !AI_TUTOR_STATE.slowSpeech;
           callSpeedBtn.textContent = AI_TUTOR_STATE.slowSpeech ? '0.8×' : '1×';
           callSpeedBtn.classList.toggle('active-toggle', AI_TUTOR_STATE.slowSpeech);
-          showToast(AI_TUTOR_STATE.slowSpeech ? '🐢 Velocidad clara activada (0.8×)' : '🔊 Velocidad natural activada (1.0×)');
+          showToast(AI_TUTOR_STATE.slowSpeech ? '🐢 Ritmo didáctico pausado (0.8×)' : '🔊 Ritmo natural alegre (1.0×)');
         });
       }
 
@@ -8625,32 +9369,11 @@
         });
       }
 
-      // Scenario Chips on Call Stage
-      document.querySelectorAll('[data-call-scenario]').forEach(chip => {
-        chip.addEventListener('click', () => {
-          document.querySelectorAll('[data-call-scenario]').forEach(c => c.classList.toggle('active', c === chip));
-          AI_TUTOR_STATE.scenario = chip.dataset.callScenario;
-          AI_TUTOR_STATE.scenarioStep = 0;
-          const flow = SCENARIO_FLOWS[AI_TUTOR_STATE.scenario] || SCENARIO_FLOWS.free_talk;
-          renderCallHints(flow.initialHints);
-          if (AI_TUTOR_STATE.callActive) {
-            stopActiveListeningAndMic();
-            const opener = flow.opener(AI_TUTOR_STATE.clientName);
-            appendAiMessage('assistant', `🔄 **Scenario Switched: ${flow.label}**\n"${opener}"`, opener);
-            speakTutorTurn(opener, () => {
-              if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
-            });
-          } else {
-            const cap = document.getElementById('callCaptionText');
-            if (cap) cap.textContent = '"' + flow.opener(AI_TUTOR_STATE.clientName) + '"';
-          }
-        });
-      });
-
       const aiStartHomeworkCallBtn = document.getElementById('aiStartHomeworkCallBtn');
       if (aiStartHomeworkCallBtn) {
         aiStartHomeworkCallBtn.addEventListener('click', () => {
-          const hwChip = document.querySelector('[data-call-scenario="homework"]');
+          const hwId = AI_TUTOR_STATE.edition === 'kids' ? 'kids_homework' : 'homework';
+          const hwChip = document.querySelector(`[data-call-scenario="${hwId}"]`);
           if (hwChip) hwChip.click();
           const transTab = document.querySelector('[data-tutor-tab="transcript"]');
           if (transTab) transTab.click();
@@ -8674,7 +9397,7 @@
           const name = (document.getElementById('aiClientNameInput')?.value || '').trim();
           try { localStorage.setItem('tk_ai_last_client', name); } catch (e) {}
           switchAiClientProfile(name);
-          showToast(name ? `Memoria cargada para ${name}` : 'Perfil actualizado');
+          showToast(name ? `Memoria activa para ${name}` : 'Perfil actualizado');
         });
       }
 
@@ -8724,148 +9447,12 @@
       if (aiClearChatBtn) {
         aiClearChatBtn.addEventListener('click', () => {
           AI_TUTOR_STATE.history = [];
+          AI_TUTOR_STATE.askedFollowUps = [];
           saveCurrentAiProfile();
           const stream = document.getElementById('aiChatStream');
           if (stream) stream.innerHTML = '';
           AI_TUTOR_STATE.booted = false;
           initAiTutorView();
-        });
-      }
-
-      function appendAiAudioMessage(audioUrl) {
-        const stream = document.getElementById('aiChatStream');
-        if (!stream) return;
-        const msg = document.createElement('div');
-        msg.className = 'ai-msg user';
-        const bubble = document.createElement('div');
-        bubble.className = 'ai-msg-bubble';
-        bubble.innerHTML = `<div style="font-size:0.76rem;opacity:0.85;margin-bottom:5px">🎙️ Tu intervención por voz</div><audio controls src="${audioUrl}" style="max-width:230px;height:34px"></audio>`;
-        msg.appendChild(bubble);
-        stream.appendChild(msg);
-        stream.scrollTop = stream.scrollHeight;
-      }
-
-      const aiMicBtn = document.getElementById('aiMicBtn');
-
-      async function startVoiceNoteFallback(fromCallLoop) {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-          if (!fromCallLoop) {
-            appendAiMessage('assistant', '🎙️ Para hablar por micrófono en vivo, abre la página en **Chrome** o **Edge** y activa el permiso de micrófono.');
-          }
-          return;
-        }
-        try {
-          aiMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          attachLiveMicVisualizer(aiMicStream);
-          aiAudioChunks = [];
-          aiMediaRecorder = new MediaRecorder(aiMicStream);
-          aiMediaRecorder.ondataavailable = (e) => {
-            if (e.data && e.data.size > 0) aiAudioChunks.push(e.data);
-          };
-          aiMediaRecorder.onstop = async () => {
-            if (aiMicBtn) { aiMicBtn.classList.remove('listening'); aiMicBtn.textContent = '🎙️'; }
-            const input = document.getElementById('aiComposerInput');
-            if (input) input.placeholder = 'Habla en la llamada o escribe en inglés aquí...';
-            if (micAnalyserFrame) { cancelAnimationFrame(micAnalyserFrame); micAnalyserFrame = null; }
-            if (micAudioCtx) { try { micAudioCtx.close(); } catch (e) {} micAudioCtx = null; }
-            if (aiMicStream) { aiMicStream.getTracks().forEach(t => t.stop()); aiMicStream = null; }
-
-            if (aiAudioChunks.length > 0) {
-              const blob = new Blob(aiAudioChunks, { type: aiMediaRecorder.mimeType || 'audio/webm' });
-              const url = URL.createObjectURL(blob);
-              AI_TUTOR_STATE.callTurns++;
-              appendAiAudioMessage(url);
-              const flow = SCENARIO_FLOWS[AI_TUTOR_STATE.scenario] || SCENARIO_FLOWS.free_talk;
-              const nextObj = flow.steps[AI_TUTOR_STATE.scenarioStep % flow.steps.length];
-              AI_TUTOR_STATE.scenarioStep++;
-              if (nextObj && nextObj.hints) renderCallHints(nextObj.hints);
-              const spokenNext = `Great voice clarity! Let's keep our English conversation flowing. ${nextObj.q}`;
-              appendAiMessage('assistant', `🗣️ **Tutor IA:**\n"${spokenNext}"`, spokenNext);
-              speakTutorTurn(spokenNext, () => {
-                if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
-                  setCallStageState('listening', '🎙️ Tu turno • Toca 🎙️ para enviar tu siguiente respuesta de voz', 'TÚ • LISTO PARA GRABAR', null);
-                }
-              });
-            }
-            aiMediaRecorder = null;
-          };
-          aiMediaRecorder.start();
-          if (aiMicBtn) { aiMicBtn.classList.add('listening'); aiMicBtn.textContent = '⏹️'; }
-          const input = document.getElementById('aiComposerInput');
-          if (input) input.placeholder = '🔴 Grabando tu voz... toca ⏹️ o 🎙️ para responder';
-          setCallStageState('listening', '🔴 Grabando tu voz en vivo • Toca 🎙️ cuando termines tu frase', 'TÚ • HABLANDO EN LLAMADA', 'Speaking live... tap the mic button when you finish your sentence.');
-        } catch (err) {
-          if (aiMicBtn) { aiMicBtn.classList.remove('listening'); aiMicBtn.textContent = '🎙️'; }
-          setCallStageState('idle', '🎙️ Concede permiso de micrófono o usa las frases sugeridas', 'PERMISO DE MICRÓFONO', null);
-        }
-      }
-
-      if (aiMicBtn) {
-        aiMicBtn.addEventListener('click', () => {
-          if (aiMediaRecorder && aiMediaRecorder.state === 'recording') {
-            aiMediaRecorder.stop();
-            return;
-          }
-          if (aiActiveRec) {
-            try { aiActiveRec.stop(); } catch (e) {}
-            return;
-          }
-
-          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (!SR) {
-            startVoiceNoteFallback(false);
-            return;
-          }
-
-          const rec = new SR();
-          aiActiveRec = rec;
-          rec.lang = 'en-US';
-          rec.interimResults = true;
-          rec.maxAlternatives = 1;
-
-          const input = document.getElementById('aiComposerInput');
-          aiMicBtn.classList.add('listening');
-          aiMicBtn.textContent = '⏹️';
-          if (input) input.placeholder = '🎙️ Escuchando tu inglés... habla ahora';
-          setCallStageState('listening', '🎙️ Escuchando tu inglés...', 'TÚ • HABLANDO', 'Listening...');
-
-          let transcriptText = '';
-          rec.onresult = (ev) => {
-            let live = '';
-            for (let i = ev.resultIndex; i < ev.results.length; i++) {
-              live += ev.results[i][0].transcript;
-            }
-            transcriptText = live.trim();
-            if (input && transcriptText) input.value = transcriptText;
-          };
-          rec.onerror = (ev) => {
-            const errCode = ev && ev.error ? ev.error : 'unknown';
-            aiActiveRec = null;
-            aiMicBtn.classList.remove('listening');
-            aiMicBtn.textContent = '🎙️';
-            if (input) input.placeholder = 'Habla en la llamada o escribe en inglés aquí...';
-            if (errCode === 'network' || errCode === 'service-not-allowed') {
-              startVoiceNoteFallback(false);
-            } else if (errCode === 'not-allowed' || errCode === 'audio-capture') {
-              appendAiMessage('assistant', '🎙️ **Micrófono bloqueado o no detectado.** Permite el acceso al micrófono en tu navegador para conversar por voz.');
-            }
-          };
-          rec.onend = () => {
-            aiActiveRec = null;
-            aiMicBtn.classList.remove('listening');
-            aiMicBtn.textContent = '🎙️';
-            if (input) input.placeholder = 'Habla en la llamada o escribe en inglés aquí...';
-            if (transcriptText) handleAiTutorSend(transcriptText, true);
-          };
-
-          try {
-            rec.start();
-          } catch (e) {
-            aiActiveRec = null;
-            aiMicBtn.classList.remove('listening');
-            aiMicBtn.textContent = '🎙️';
-            startVoiceNoteFallback(false);
-          }
         });
       }
 
