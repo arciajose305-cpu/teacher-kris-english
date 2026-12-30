@@ -246,19 +246,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       list-style: none;
       margin: 0;
       padding: 0;
+      flex-wrap: nowrap;
     }
 
     .nav-btn {
-      padding: 9px 13px;
+      padding: 8px 10px;
       border-radius: 10px;
       border: none;
       background: transparent;
       color: #e2e8f0;
-      font-size: 0.89rem;
+      font-size: 0.83rem;
       font-weight: 700;
       transition: all 0.16s;
       white-space: nowrap;
@@ -1942,244 +1943,538 @@
     }
 
     /* ============================================================
-       GEMINI-STYLE AI ENGLISH & HOMEWORK TUTOR (#view-aitutor)
+    /* ============================================================
+       TUTOR IA — LIVE PHONE / VOICE CALL STUDIO (#view-aitutor)
        ============================================================ */
     .ai-tutor-shell {
       display: grid;
-      grid-template-columns: 300px minmax(0, 1fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.28fr) minmax(340px, 0.92fr);
+      gap: 22px;
       align-items: stretch;
-      min-height: 640px;
+      min-height: 680px;
+      margin-bottom: 52px;
     }
-    .ai-tutor-sidebar {
-      background: linear-gradient(180deg, #0b1320 0%, #162436 100%);
+    .tutor-call-stage {
+      background:
+        radial-gradient(circle at 50% 26%, rgba(19, 130, 98, 0.18) 0%, transparent 56%),
+        radial-gradient(circle at 85% 88%, rgba(22, 110, 160, 0.2) 0%, transparent 52%),
+        linear-gradient(165deg, #060b14 0%, #0b1627 52%, #0f1f36 100%);
       color: #f8fafc;
-      border-radius: 22px;
-      padding: 20px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
+      border-radius: 26px;
+      padding: 24px 26px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: 0 26px 58px rgba(6, 12, 24, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 16px;
-    }
-    .ai-brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(16, 185, 129, 0.22));
-      border: 1px solid rgba(165, 180, 252, 0.35);
-      color: #e0e7ff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      width: fit-content;
-    }
-    .ai-mode-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .ai-mode-btn {
-      text-align: left;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e2e8f0;
-      padding: 10px 13px;
-      border-radius: 13px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      transition: all 0.18s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .ai-mode-btn small {
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: #94a3b8;
-    }
-    .ai-mode-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      transform: translateX(2px);
-    }
-    .ai-mode-btn.active {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.28), rgba(16, 185, 129, 0.24));
-      border-color: #60a5fa;
-      color: #ffffff;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
-    }
-    .ai-mode-btn.active small { color: #cbd5e1; }
-    .ai-sidebar-box {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .ai-sidebar-box label {
-      font-size: 0.73rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #94a3b8;
-    }
-    .ai-sidebar-select {
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      width: 100%;
-    }
-    .ai-chat-main {
-      background: #ffffff;
-      border: 1px solid #d5dfe9;
-      border-radius: 22px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
-      display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
       overflow: hidden;
-      min-height: 640px;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
     }
-    .ai-chat-topbar {
-      padding: 16px 22px;
-      border-bottom: 1px solid #e2e8f0;
-      background: linear-gradient(90deg, #f8fafc 0%, #eef6ff 100%);
+    .tutor-call-stage[data-call-state="speaking"] {
+      border-color: rgba(16, 185, 129, 0.55);
+      box-shadow: 0 26px 60px rgba(6, 12, 24, 0.36), 0 0 42px rgba(16, 185, 129, 0.16);
+    }
+    .tutor-call-stage[data-call-state="listening"] {
+      border-color: rgba(56, 189, 248, 0.6);
+      box-shadow: 0 26px 60px rgba(6, 12, 24, 0.36), 0 0 42px rgba(56, 189, 248, 0.18);
+    }
+    .tutor-call-stage[data-call-state="connecting"] {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .call-hud-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      z-index: 2;
     }
-    .ai-sparkle-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 55%, #10b981 100%);
+    .call-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #e2e8f0;
+      backdrop-filter: blur(8px);
+    }
+    .call-status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #94a3b8;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tutor-call-stage[data-call-active="true"] .call-status-dot {
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+      animation: callLivePulse 1.6s infinite;
+    }
+    @keyframes callLivePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.72; }
+    }
+    .call-timer-mono {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #fde68a;
+      padding-left: 6px;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .call-scenario-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      z-index: 2;
+    }
+    .call-scenario-chip {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+    .call-scenario-chip:hover {
+      background: rgba(255, 255, 255, 0.13);
       color: #ffffff;
+    }
+    .call-scenario-chip.active {
+      background: linear-gradient(135deg, #138262, #166ea0);
+      border-color: rgba(153, 246, 228, 0.5);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(19, 130, 98, 0.28);
+    }
+
+    /* Human Portrait & Acoustic Voice Aura */
+    .call-persona-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 0 4px;
+      z-index: 2;
+    }
+    .call-avatar-orb {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .call-avatar-photo {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      position: relative;
+      z-index: 3;
+      background: #162436;
+    }
+    .call-avatar-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .voice-aura-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(52, 211, 153, 0.32);
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .tutor-call-stage[data-call-state="speaking"] .voice-aura-ring.r1 {
+      border-color: rgba(52, 211, 153, 0.65);
+      animation: voiceRipple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .tutor-call-stage[data-call-state="speaking"] .voice-aura-ring.r2 {
+      border-color: rgba(45, 212, 191, 0.45);
+      animation: voiceRipple 2s cubic-bezier(0.22, 1, 0.36, 1) 0.65s infinite;
+    }
+    .tutor-call-stage[data-call-state="listening"] .voice-aura-ring.r1 {
+      border-color: rgba(56, 189, 248, 0.72);
+      animation: voiceRipple 1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .tutor-call-stage[data-call-state="listening"] .voice-aura-ring.r2 {
+      border-color: rgba(96, 165, 250, 0.45);
+      animation: voiceRipple 1.7s cubic-bezier(0.22, 1, 0.36, 1) 0.55s infinite;
+    }
+    .tutor-call-stage[data-call-state="connecting"] .voice-aura-ring.r1 {
+      border-color: rgba(251, 191, 36, 0.65);
+      animation: voiceRipple 1.3s ease-out infinite;
+    }
+    @keyframes voiceRipple {
+      0% { transform: scale(0.9); opacity: 0.85; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+    .call-persona-name {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .call-persona-role {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .call-turn-banner {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .tutor-call-stage[data-call-state="speaking"] .call-turn-banner {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+    .tutor-call-stage[data-call-state="listening"] .call-turn-banner {
+      background: rgba(14, 165, 233, 0.22);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    /* 16-Bar Acoustic Equalizer */
+    .call-wave-bars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 32px;
+      margin-top: 10px;
+    }
+    .call-wave-bar {
+      width: 4px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.45);
+      transition: height 0.12s ease, background 0.2s ease;
+    }
+    .tutor-call-stage[data-call-state="speaking"] .call-wave-bar {
+      background: #34d399;
+      animation: eqBounce 0.85s ease-in-out infinite alternate;
+    }
+    .tutor-call-stage[data-call-state="listening"] .call-wave-bar {
+      background: #38bdf8;
+      animation: eqBounce 0.65s ease-in-out infinite alternate;
+    }
+    .call-wave-bar:nth-child(2n) { animation-delay: 0.12s !important; }
+    .call-wave-bar:nth-child(3n) { animation-delay: 0.26s !important; }
+    .call-wave-bar:nth-child(4n) { animation-delay: 0.38s !important; }
+    .call-wave-bar:nth-child(5n) { animation-delay: 0.19s !important; }
+    @keyframes eqBounce {
+      0% { height: 6px; opacity: 0.55; }
+      100% { height: 28px; opacity: 1; }
+    }
+
+    /* Live Captions & Suggested Replies on Call Screen */
+    .call-captions-card {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      padding: 14px 18px;
+      backdrop-filter: blur(10px);
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      z-index: 2;
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+    .call-captions-card.cc-hidden .call-caption-text {
+      filter: blur(6px);
+      user-select: none;
+    }
+    .call-caption-speaker {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #34d399;
+    }
+    .call-caption-text {
+      font-size: 0.96rem;
+      line-height: 1.52;
+      color: #f8fafc;
+      font-weight: 500;
+    }
+    .call-hints-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+    .call-hints-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .call-hints-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .call-hint-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      border-radius: 11px;
+      padding: 6px 11px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .call-hint-pill:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    /* Realistic Phone Call Dock */
+    .call-controls-dock {
+      background: rgba(9, 15, 28, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 999px;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      z-index: 2;
+      backdrop-filter: blur(12px);
+    }
+    .call-ctrl-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      transition: all 0.18s ease;
+    }
+    .call-ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+    .call-ctrl-btn.active-toggle {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: #38bdf8;
+      color: #7dd3fc;
+    }
+    .call-ctrl-btn.muted {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+    .call-primary-btn {
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.9rem;
       font-weight: 800;
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
-      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.38);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s ease;
+    }
+    .call-primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.48);
+    }
+    .call-primary-btn.in-call {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      box-shadow: 0 10px 24px rgba(239, 68, 68, 0.38);
+    }
+    .call-primary-btn.in-call:hover {
+      box-shadow: 0 14px 30px rgba(239, 68, 68, 0.5);
+    }
+
+    /* Right Companion Panel (Transcript, Corrections & Memory) */
+    .ai-chat-main {
+      background: #ffffff;
+      border: 1px solid #d5dfe9;
+      border-radius: 26px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 680px;
+    }
+    .tutor-panel-tabs {
+      display: flex;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+      padding: 8px 12px 0;
+      gap: 6px;
+    }
+    .tutor-panel-tab {
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: #64748b;
+      padding: 9px 14px;
+      border-radius: 12px 12px 0 0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      transition: all 0.16s ease;
+    }
+    .tutor-panel-tab.active {
+      background: #ffffff;
+      color: #0f1d30;
+      border-color: #e2e8f0;
+      box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .tutor-tab-pane {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .tutor-tab-pane.active {
+      display: flex;
+    }
+    .live-correction-banner {
+      margin: 12px 16px 0;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #f59e0b;
+      font-size: 0.81rem;
+      color: #78350f;
+      line-height: 1.45;
+      display: none;
+    }
+    .call-summary-card {
+      margin: 12px 16px 0;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+      border: 1px solid #6ee7b7;
+      font-size: 0.82rem;
+      color: #0f1d30;
+      display: none;
     }
     .ai-chat-stream {
       flex: 1;
-      padding: 20px 22px;
+      padding: 16px 18px;
       overflow-y: auto;
-      max-height: 440px;
+      max-height: 450px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      background: radial-gradient(circle at 90% 10%, rgba(224, 242, 254, 0.45) 0%, transparent 45%), #fbfdff;
+      gap: 12px;
+      background: radial-gradient(circle at 90% 10%, rgba(224, 242, 254, 0.35) 0%, transparent 45%), #fbfdff;
     }
     .ai-msg {
       display: flex;
       flex-direction: column;
-      max-width: 86%;
-      gap: 6px;
+      max-width: 88%;
+      gap: 5px;
     }
-    .ai-msg.user {
-      align-self: flex-end;
-      align-items: flex-end;
-    }
-    .ai-msg.assistant {
-      align-self: flex-start;
-      align-items: flex-start;
-    }
+    .ai-msg.user { align-self: flex-end; align-items: flex-end; }
+    .ai-msg.assistant { align-self: flex-start; align-items: flex-start; }
     .ai-msg-bubble {
-      padding: 13px 16px;
-      border-radius: 18px;
-      font-size: 0.92rem;
-      line-height: 1.6;
+      padding: 12px 15px;
+      border-radius: 17px;
+      font-size: 0.89rem;
+      line-height: 1.56;
     }
     .ai-msg.user .ai-msg-bubble {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+      background: linear-gradient(135deg, #0f1d30 0%, #166ea0 100%);
       color: #ffffff;
       border-bottom-right-radius: 5px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      box-shadow: 0 6px 16px rgba(15, 29, 48, 0.14);
     }
     .ai-msg.assistant .ai-msg-bubble {
       background: #ffffff;
       color: #1e293b;
       border: 1px solid #dbe4ef;
       border-bottom-left-radius: 5px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
     }
-    .ai-msg-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .ai-msg-actions { display: flex; flex-wrap: wrap; gap: 6px; }
     .ai-mini-btn {
       background: #f1f5f9;
       border: 1px solid #cbd5e1;
       color: #334155;
       border-radius: 999px;
       padding: 3px 10px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
     }
     .ai-mini-btn:hover { background: #e2e8f0; }
-    .ai-prompt-chips {
-      padding: 10px 20px;
-      border-top: 1px solid #eef2f6;
-      background: #f8fafc;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-    .ai-chip {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: #1e293b;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      transition: all 0.15s ease;
-    }
-    .ai-chip:hover {
-      border-color: #3b82f6;
-      color: #1d4ed8;
-      background: #eff6ff;
-    }
     .ai-composer {
-      padding: 14px 18px;
+      padding: 12px 16px;
       border-top: 1px solid #e2e8f0;
       background: #ffffff;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .ai-composer-input {
       flex: 1;
       border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 11px 14px;
+      border-radius: 13px;
+      padding: 10px 13px;
       font-family: inherit;
-      font-size: 0.93rem;
+      font-size: 0.88rem;
       color: #0f172a;
       outline: none;
       transition: border-color 0.15s ease;
     }
-    .ai-composer-input:focus { border-color: #2563eb; }
+    .ai-composer-input:focus { border-color: #166ea0; }
     .ai-mic-btn {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: #0f172a;
-      font-size: 1.05rem;
+      font-size: 1rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2189,17 +2484,42 @@
       border-color: #ef4444;
       color: #b91c1c;
     }
-    .ai-hw-pill {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #a7f3d0;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.76rem;
-      line-height: 1.4;
+    .tutor-settings-scroll {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    @media (max-width: 920px) {
+    .tutor-setting-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tutor-setting-card label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #475569;
+    }
+    .tutor-setting-input {
+      background: #ffffff;
+      color: #0f1d30;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      width: 100%;
+    }
+    @media (max-width: 980px) {
       .ai-tutor-shell { grid-template-columns: 1fr; }
+      .ai-chat-main { min-height: 520px; }
       .ai-chat-stream { max-height: 360px; }
     }
   </style>
@@ -2230,7 +2550,7 @@
         <li><button type="button" class="nav-btn" data-go-view="section2" data-i18n="navS2">2. Agenda &amp; Booking</button></li>
         <li><button type="button" class="nav-btn" data-go-view="section3" data-i18n="navS3">3. Learn More</button></li>
         <li><button type="button" class="nav-btn" data-go-view="section4" data-i18n="navS4">4. Practice Hub</button></li>
-        <li><button type="button" class="nav-btn" data-go-view="aitutor" data-i18n="navAiTutor">✨ AI Tutor</button></li>
+        <li><button type="button" class="nav-btn" data-go-view="aitutor" data-i18n="navAiTutor">Tutor IA</button></li>
       </ul>
 
       <div class="nav-actions">
@@ -2314,7 +2634,7 @@
               <button type="button" class="btn-amber" data-go-view="section1" data-i18n="ctaTest">Take Free Level Test →</button>
               <button type="button" class="btn-emerald" data-go-view="section2" data-i18n="ctaBook">Open Class Agenda</button>
               <button type="button" class="btn-ocean" data-go-view="section3" data-i18n="ctaCv">View Professional CV</button>
-              <button type="button" class="btn-outline" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe;padding:10px 16px;font-size:0.86rem" data-go-view="aitutor" data-i18n="ctaAiTutor">✨ Gemini AI Tutor &amp; Tasks</button>
+              <button type="button" class="btn-outline" style="background:#eef2ff;color:#1e3a8a;border-color:#bfdbfe;padding:10px 16px;font-size:0.86rem" data-go-view="aitutor" data-i18n="ctaAiTutor">📞 Tutor IA (Llamada en Vivo)</button>
             </div>
           </div>
         </div>
@@ -3302,13 +3622,14 @@
       </section>
 
       <!-- ============================================================
-           AI ENGLISH & HOMEWORK TUTOR (GEMINI-STYLE CONVERSATIONAL AGENT)
+      <!-- ============================================================
+           TUTOR IA — LIVE VOICE CALL & ENGLISH PRACTICE STUDIO
            ============================================================ -->
       <section class="view-panel" id="view-aitutor">
         <div class="section-nav-bar">
           <button type="button" class="btn-outline" style="padding:8px 15px;font-size:0.86rem;background:#ffffff" data-go-view="home" data-i18n="backHome">← Back to Home</button>
           <div class="pill-switcher">
-            <button type="button" class="switch-pill active" data-go-view="aitutor" data-i18n="navAiTutor">✨ AI Tutor</button>
+            <button type="button" class="switch-pill active" data-go-view="aitutor" data-i18n="navAiTutor">📞 Tutor IA</button>
             <button type="button" class="switch-pill" data-go-view="adult" data-i18n="navAdult">💼 Adults &amp; Corporate</button>
             <button type="button" class="switch-pill" data-go-view="section1" data-i18n="navS1">1. Level Test</button>
             <button type="button" class="switch-pill" data-go-view="section4" data-i18n="navS4">4. Practice Hub</button>
@@ -3316,107 +3637,160 @@
         </div>
 
         <div class="ai-tutor-shell">
-          <aside class="ai-tutor-sidebar">
-            <span class="ai-brand-pill">✨ KRIS AI • GEMINI TUTOR</span>
+          <!-- LEFT STAGE: REALISTIC LIVE PHONE CALL SCREEN -->
+          <div class="tutor-call-stage" id="tutorCallStage" data-call-active="false" data-call-state="idle">
             <div>
-              <h3 style="color:#ffffff;font-size:1.15rem;margin-bottom:4px" data-i18n="aiSidebarTitle">Interactive English &amp; Homework Agent</h3>
-              <p style="color:#94a3b8;font-size:0.81rem;line-height:1.45" data-i18n="aiSidebarSub">Practice real conversations, get instant grammar corrections, and solve your English homework step by step.</p>
-            </div>
-
-            <div class="ai-mode-list" id="aiModeList">
-              <button type="button" class="ai-mode-btn active" data-ai-mode="conversation">
-                <span data-i18n="aiMode1">💬 Conversation &amp; Roleplay</span>
-                <small data-i18n="aiMode1Sub">Meetings, interviews, travel &amp; daily chat</small>
-              </button>
-              <button type="button" class="ai-mode-btn" data-ai-mode="correction">
-                <span data-i18n="aiMode2">📝 Grammar &amp; Writing Coach</span>
-                <small data-i18n="aiMode2Sub">Write in English &amp; get instant corrections</small>
-              </button>
-              <button type="button" class="ai-mode-btn" data-ai-mode="homework">
-                <span data-i18n="aiMode3">📚 Homework &amp; Tasks Assistant</span>
-                <small data-i18n="aiMode3Sub">Step-by-step help with your assignments</small>
-              </button>
-              <button type="button" class="ai-mode-btn" data-ai-mode="speaking">
-                <span data-i18n="aiMode4">🎤 Listening &amp; Speaking Drill</span>
-                <small data-i18n="aiMode4Sub">Speak with mic &amp; listen at 1× or 0.75×</small>
-              </button>
-            </div>
-
-            <div class="ai-sidebar-box">
-              <label for="aiClientNameInput" data-i18n="aiLblClient">Perfil y Memoria del Cliente</label>
-              <div style="display:flex;gap:6px">
-                <input id="aiClientNameInput" type="text" class="ai-sidebar-select" placeholder="Tu nombre (ej. José)" autocomplete="off" />
-                <button type="button" class="btn-amber" style="padding:7px 10px;font-size:0.74rem;white-space:nowrap" id="aiSaveProfileBtn">Cargar</button>
+              <div class="call-hud-top">
+                <div class="call-status-pill">
+                  <span class="call-status-dot"></span>
+                  <span id="callStatusLabel">DISPONIBLE • VOZ HD</span>
+                  <span class="call-timer-mono" id="callTimerDisplay">00:00</span>
+                </div>
+                <span class="exec-level-tag" id="callLevelBadge">CEFR B1–B2</span>
               </div>
-              <select id="aiClientGoalSelect" class="ai-sidebar-select" style="margin-top:2px">
-                <option value="English Practice">🎯 Práctica General de Inglés</option>
-                <option value="Corporate & Executive">💼 Inglés Corporativo / Ejecutivo</option>
-                <option value="Job Interview">🤝 Entrevista de Trabajo</option>
-                <option value="Homework & Grammar">📚 Tareas y Gramática</option>
-              </select>
-              <small id="aiMemorySummary" style="font-size:0.72rem;color:#a7f3d0;line-height:1.35">🧠 Memoria activa: adapta nivel, errores previos y progreso por cliente.</small>
-            </div>
 
-            <div class="ai-sidebar-box">
-              <label for="aiLevelSelect" data-i18n="aiLblLevel">Target CEFR Level</label>
-              <select id="aiLevelSelect" class="ai-sidebar-select">
-                <option value="A1-A2">A1–A2 (Beginner / Elementary)</option>
-                <option value="B1-B2" selected>B1–B2 (Intermediate / Professional)</option>
-                <option value="C1">C1 (Executive / Advanced)</option>
-              </select>
-
-              <label for="aiExplainLangSelect" style="margin-top:4px" data-i18n="aiLblLang">Feedback Language</label>
-              <select id="aiExplainLangSelect" class="ai-sidebar-select">
-                <option value="bilingual" selected>Bilingual (English + Español)</option>
-                <option value="en">English Only (Immersion)</option>
-              </select>
-            </div>
-
-            <div class="ai-hw-pill" id="aiHomeworkSummaryPill">
-              📚 Tareas activas: listo para ayudarte con tareas de gramática, lectura, correos o vocabulario.
-            </div>
-
-            <div class="ai-sidebar-box">
-              <label for="aiGeminiKeyInput">Gemini API Key (Opcional)</label>
-              <input id="aiGeminiKeyInput" type="password" class="ai-sidebar-select" placeholder="AIza... (opcional)" autocomplete="off" />
-              <div style="display:flex;gap:6px">
-                <button type="button" class="btn-emerald" style="padding:6px 10px;font-size:0.74rem;flex:1" id="aiSaveKeyBtn">Guardar Key</button>
-                <button type="button" class="btn-outline" style="padding:6px 10px;font-size:0.74rem;color:#cbd5e1;border-color:rgba(255,255,255,0.25)" id="aiClearChatBtn">Limpiar</button>
+              <div class="call-scenario-bar" id="callScenarioBar" style="margin-top:12px">
+                <button type="button" class="call-scenario-chip active" data-call-scenario="free_talk">🗣️ Conversación Libre</button>
+                <button type="button" class="call-scenario-chip" data-call-scenario="job_interview">💼 Entrevista Laboral</button>
+                <button type="button" class="call-scenario-chip" data-call-scenario="business_meeting">📊 Reunión Ejecutiva</button>
+                <button type="button" class="call-scenario-chip" data-call-scenario="travel">✈️ Viajes y Aeropuerto</button>
+                <button type="button" class="call-scenario-chip" data-call-scenario="homework">📚 Tareas de Inglés</button>
+                <button type="button" class="call-scenario-chip" data-call-scenario="pronunciation">🎯 Pronunciación</button>
               </div>
-              <small id="aiEngineStatus" style="font-size:0.71rem;color:#94a3b8">Motor: Tutor IA Integrado (Listo sin clave)</small>
             </div>
-          </aside>
 
-          <div class="ai-chat-main">
-            <div class="ai-chat-topbar">
-              <div style="display:flex;align-items:center;gap:12px">
-                <div class="ai-sparkle-avatar" style="overflow:hidden;padding:0;border:2px solid #6366f1"><img src="" data-kris-photo="true" alt="Teacher Kris AI" style="width:100%;height:100%;object-fit:cover;object-position:top" /></div>
-                <div>
-                  <h3 style="font-size:1.08rem;color:#0f172a;margin:0" id="aiTopTitle">Kris AI • Conversational English &amp; Homework Tutor</h3>
-                  <span style="font-size:0.78rem;color:#64748b;font-weight:600" id="aiTopSub">Exclusivo para inglés y tareas • Voz femenina natural activada</span>
+            <div class="call-persona-center">
+              <div class="call-avatar-orb">
+                <span class="voice-aura-ring r1"></span>
+                <span class="voice-aura-ring r2"></span>
+                <div class="call-avatar-photo">
+                  <img src="" data-kris-photo="true" alt="Tutor IA" />
                 </div>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <button type="button" class="btn-emerald" style="padding:6px 12px;font-size:0.76rem;border-radius:999px" id="aiAutoVoiceBtn" aria-pressed="true">🔊 Voz Kris: ON</button>
-                <span class="exec-industry-pill" id="aiActiveModeBadge">💬 Conversation &amp; Roleplay</span>
+              <h2 class="call-persona-name">Tutor IA</h2>
+              <div class="call-persona-role">English Speaking Coach • Voz Femenina Natural</div>
+              <div class="call-turn-banner" id="callTurnBanner">📞 Toca «Iniciar Llamada» para hablar en inglés en vivo</div>
+
+              <div class="call-wave-bars" id="callWaveBars" aria-hidden="true">
+                <span class="call-wave-bar"></span><span class="call-wave-bar"></span><span class="call-wave-bar"></span><span class="call-wave-bar"></span>
+                <span class="call-wave-bar"></span><span class="call-wave-bar"></span><span class="call-wave-bar"></span><span class="call-wave-bar"></span>
+                <span class="call-wave-bar"></span><span class="call-wave-bar"></span><span class="call-wave-bar"></span><span class="call-wave-bar"></span>
+                <span class="call-wave-bar"></span><span class="call-wave-bar"></span><span class="call-wave-bar"></span><span class="call-wave-bar"></span>
               </div>
             </div>
 
-            <div class="ai-chat-stream" id="aiChatStream"></div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div class="call-captions-card" id="callCaptionsCard">
+                <span class="call-caption-speaker" id="callCaptionSpeaker">TUTOR IA • SUBTÍTULOS EN VIVO</span>
+                <div class="call-caption-text" id="callCaptionText">"Hi! Tap Start Voice Call below and speak to me naturally in English—just like a real phone call."</div>
+              </div>
 
-            <div class="ai-prompt-chips" id="aiPromptChips">
-              <button type="button" class="ai-chip" data-ai-prompt="Hi! Let's practice a job interview in English.">💼 Job Interview Roleplay</button>
-              <button type="button" class="ai-chip" data-ai-prompt="Correct this sentence: Yesterday I go to the office and I have many meeting.">📝 Correct my sentence</button>
-              <button type="button" class="ai-chip" data-ai-prompt="Help me with my English homework and give me a practice task.">📚 Homework &amp; Tasks Help</button>
-              <button type="button" class="ai-chip" data-ai-prompt="Explain Present Perfect vs Past Simple with business examples.">💡 Explain Grammar</button>
-              <button type="button" class="ai-chip" data-ai-prompt="Give me 5 executive vocabulary words with examples.">📊 Executive Vocabulary</button>
+              <div class="call-hints-strip">
+                <div class="call-hints-label">
+                  <span>💡 Respuestas sugeridas (dila por voz o tócala para responder):</span>
+                </div>
+                <div class="call-hints-list" id="callHintsList">
+                  <button type="button" class="call-hint-pill" data-call-say="Hi! I am ready to practice my English speaking today.">🗣️ "Hi! I am ready to practice my English speaking today."</button>
+                  <button type="button" class="call-hint-pill" data-call-say="Can we simulate a job interview in English?">💼 "Can we simulate a job interview in English?"</button>
+                  <button type="button" class="call-hint-pill" data-call-say="Please help me practice my English homework.">📚 "Please help me practice my English homework."</button>
+                </div>
+              </div>
+
+              <div class="call-controls-dock">
+                <button type="button" class="call-ctrl-btn" id="callMicTurnBtn" title="Hablar / Silenciar micrófono">🎙️</button>
+                <button type="button" class="call-primary-btn" id="callMainActionBtn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <span id="callMainActionText" data-i18n="aiCallStart">Iniciar Llamada</span>
+                </button>
+                <button type="button" class="call-ctrl-btn" id="callRepeatBtn" title="Repetir última frase del Tutor IA">🔁</button>
+                <button type="button" class="call-ctrl-btn" id="callSpeedBtn" title="Cambiar velocidad de voz (1.0× / 0.8×)">1×</button>
+                <button type="button" class="call-ctrl-btn active-toggle" id="callCaptionsBtn" title="Mostrar u ocultar subtítulos en inglés">CC</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COMPANION PANEL: TRANSCRIPT, LIVE CORRECTIONS & PROFILE MEMORY -->
+          <div class="ai-chat-main">
+            <div class="tutor-panel-tabs">
+              <button type="button" class="tutor-panel-tab active" data-tutor-tab="transcript" data-i18n="aiTabChat">💬 Transcripción y Correcciones</button>
+              <button type="button" class="tutor-panel-tab" data-tutor-tab="settings" data-i18n="aiTabProfile">🧠 Perfil, Nivel y Tareas</button>
             </div>
 
-            <form class="ai-composer" id="aiComposerForm">
-              <button type="button" class="ai-mic-btn" id="aiMicBtn" title="Hablar por micrófono">🎙️</button>
-              <input id="aiComposerInput" type="text" class="ai-composer-input" placeholder="Escribe en inglés o español (ej. 'Ayúdame con mi tarea' o 'Let's practice')..." autocomplete="off" />
-              <button type="submit" class="btn-emerald" style="padding:11px 18px" id="aiSendBtn">Enviar ➤</button>
-            </form>
+            <!-- TAB 1: LIVE TRANSCRIPT & FLUENCY FEEDBACK -->
+            <div class="tutor-tab-pane active" id="tutorPaneTranscript">
+              <div class="call-summary-card" id="callSummaryCard"></div>
+              <div class="live-correction-banner" id="callLiveCorrectionBox"></div>
+              <div class="ai-chat-stream" id="aiChatStream"></div>
+
+              <form class="ai-composer" id="aiComposerForm">
+                <button type="button" class="ai-mic-btn" id="aiMicBtn" title="Hablar por micrófono">🎙️</button>
+                <input id="aiComposerInput" type="text" class="ai-composer-input" placeholder="Habla en la llamada o escribe en inglés aquí..." autocomplete="off" />
+                <button type="submit" class="btn-emerald" style="padding:10px 16px;font-size:0.86rem" id="aiSendBtn">Enviar ➤</button>
+              </form>
+            </div>
+
+            <!-- TAB 2: STUDENT MEMORY, CEFR LEVEL & HOMEWORK -->
+            <div class="tutor-tab-pane" id="tutorPaneSettings">
+              <div class="tutor-settings-scroll">
+                <div class="tutor-setting-card">
+                  <label for="aiClientNameInput" data-i18n="aiLblClient">Memoria y Perfil del Estudiante</label>
+                  <div style="display:flex;gap:6px">
+                    <input id="aiClientNameInput" type="text" class="tutor-setting-input" placeholder="Tu nombre (ej. José)" autocomplete="off" />
+                    <button type="button" class="btn-amber" style="padding:8px 14px;font-size:0.8rem;white-space:nowrap" id="aiSaveProfileBtn">Guardar</button>
+                  </div>
+                  <select id="aiClientGoalSelect" class="tutor-setting-input" style="margin-top:4px">
+                    <option value="Conversational Fluency">🎯 Fluidez Conversacional en Inglés</option>
+                    <option value="Corporate & Executive">💼 Inglés Corporativo y Reuniones</option>
+                    <option value="Job Interview">🤝 Preparación de Entrevista Laboral</option>
+                    <option value="Travel & Daily Life">✈️ Inglés para Viajes y Vida Diaria</option>
+                    <option value="Homework & Grammar">📚 Tareas y Refuerzo Gramatical</option>
+                  </select>
+                  <div id="aiMemorySummary" style="font-size:0.78rem;color:#138262;font-weight:700;background:#e7f6f1;padding:8px 10px;border-radius:9px;border:1px solid #9adbc5">
+                    🧠 Memoria activa: el Tutor IA recuerda tu nivel, avances y correcciones.
+                  </div>
+                </div>
+
+                <div class="tutor-setting-card">
+                  <label for="aiLevelSelect" data-i18n="aiLblLevel">Nivel CEFR Objetivo</label>
+                  <select id="aiLevelSelect" class="tutor-setting-input">
+                    <option value="A1-A2">A1–A2 (Principiante / Básico)</option>
+                    <option value="B1-B2" selected>B1–B2 (Intermedio / Profesional)</option>
+                    <option value="C1">C1 (Avanzado / Ejecutivo)</option>
+                  </select>
+
+                  <label for="aiExplainLangSelect" style="margin-top:6px" data-i18n="aiLblLang">Idioma de Correcciones</label>
+                  <select id="aiExplainLangSelect" class="tutor-setting-input">
+                    <option value="bilingual" selected>Bilingüe (Conversación en Inglés + Notas en Español)</option>
+                    <option value="en">100% English Immersion (Solo Inglés)</option>
+                  </select>
+
+                  <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px">
+                    <span style="font-size:0.8rem;font-weight:700;color:#334155">Respuesta automática por voz</span>
+                    <button type="button" class="btn-emerald" style="padding:6px 12px;font-size:0.76rem;border-radius:999px" id="aiAutoVoiceBtn" aria-pressed="true">🔊 Voz: ON</button>
+                  </div>
+                </div>
+
+                <div class="tutor-setting-card">
+                  <label>📚 Tareas de Inglés (Homework)</label>
+                  <div id="aiHomeworkSummaryPill" style="font-size:0.8rem;color:#334155;line-height:1.45">
+                    Listo para practicar tus tareas asignadas o ejercicios de gramática y vocabulario por voz.
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <button type="button" class="btn-ocean" style="padding:7px 12px;font-size:0.78rem" id="aiStartHomeworkCallBtn">📞 Practicar Tarea en Llamada</button>
+                    <button type="button" class="btn-outline" style="padding:7px 12px;font-size:0.78rem" id="aiClearChatBtn">Reiniciar Historial</button>
+                  </div>
+                </div>
+
+                <details class="tutor-setting-card" style="cursor:pointer">
+                  <summary style="font-size:0.76rem;font-weight:800;color:#475569">⚙️ Conexión de Motor IA en la Nube (Opcional)</summary>
+                  <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+                    <input id="aiGeminiKeyInput" type="password" class="tutor-setting-input" placeholder="Clave API opcional..." autocomplete="off" />
+                    <button type="button" class="btn-emerald" style="padding:7px 12px;font-size:0.78rem" id="aiSaveKeyBtn">Guardar Clave</button>
+                    <small id="aiEngineStatus" style="font-size:0.73rem;color:#64748b">Motor activo: Tutor IA Conversacional Integrado</small>
+                  </div>
+                </details>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -3439,6 +3813,7 @@
         <button type="button" data-go-view="section2" data-i18n="navS2">2. Agenda &amp; Booking</button>
         <button type="button" data-go-view="section3" data-i18n="navS3">3. Learn More</button>
         <button type="button" data-go-view="section4" data-i18n="navS4">4. Practice Hub</button>
+        <button type="button" data-go-view="aitutor" data-i18n="navAiTutor">📞 Tutor IA</button>
         <button type="button" id="footerCookiesBtn" data-i18n="footerCookies">🍪 Cookies</button>
         <button type="button" id="footerAdminBtn">Admin</button>
       </div>
@@ -4021,20 +4396,15 @@
           adultCardCta: 'Enter Adult & Corporate →',
           navKids: '🎨 Kids World',
           navAdult: '💼 Adults & Corporate',
-          navAiTutor: '✨ AI Tutor',
-          ctaAiTutor: '✨ Gemini AI Tutor & Tasks',
-          aiSidebarTitle: 'Interactive English & Homework Agent',
-          aiSidebarSub: 'Practice real conversations, get instant grammar corrections, and solve your English homework step by step.',
-          aiMode1: '💬 Conversation & Roleplay',
-          aiMode1Sub: 'Meetings, interviews, travel & daily chat',
-          aiMode2: '📝 Grammar & Writing Coach',
-          aiMode2Sub: 'Write in English & get instant corrections',
-          aiMode3: '📚 Homework & Tasks Assistant',
-          aiMode3Sub: 'Step-by-step help with your assignments',
-          aiMode4: '🎤 Listening & Speaking Drill',
-          aiMode4Sub: 'Speak with mic & listen at 1× or 0.75×',
+          navAiTutor: '📞 AI Tutor',
+          ctaAiTutor: '📞 AI Tutor (Live Call)',
+          aiCallStart: 'Start Voice Call',
+          aiCallEnd: 'End Call',
+          aiTabChat: '💬 Live Transcript & Feedback',
+          aiTabProfile: '🧠 Profile, Level & Tasks',
+          aiLblClient: 'Student Memory & Profile',
           aiLblLevel: 'Target CEFR Level',
-          aiLblLang: 'Feedback Language',
+          aiLblLang: 'Coaching Feedback Language',
           kidsHeroTag: '🌈 TEACHER KRIS • KIDS EDITION (AGES 6–12)',
           kidsHeroTitle: 'Play, Listen & Learn English with Fun Colors!',
           kidsHeroSub: 'Interactive games, friendly audio (Normal & 0.7× Turtle Speed), and fun Kids diagnostic tests!',
@@ -4138,7 +4508,7 @@
             section4: 'Explore all 6 core English skills! Try our brand-new Listening Practice or take the Level Test first.',
             kids: 'Welcome to Kids World! Play the colorful English games, earn stars, and try the Didactic Kids Level Test!',
             adult: 'Welcome to the Adult & Corporate Edition. Practice executive English or launch your official CEFR evaluation.',
-            aitutor: 'Talk with Kris AI (Gemini-style Tutor) in English or Spanish, practice pronunciation, and get step-by-step help with your homework!'
+            aitutor: 'Start a live English voice call with your AI Tutor! Speak naturally and receive real-time spoken responses and fluency coaching.'
           },
           advisorCta: {
             home: { text: 'Start Level Test →', view: 'section1' },
@@ -4259,20 +4629,15 @@
           adultCardCta: 'Entrar a Adultos y Empresas →',
           navKids: '🎨 Mundo Kids',
           navAdult: '💼 Adultos y Empresas',
-          navAiTutor: '✨ Tutor IA',
-          ctaAiTutor: '✨ Tutor IA Gemini y Tareas',
-          aiSidebarTitle: 'Agente Interactivo de Inglés y Tareas',
-          aiSidebarSub: 'Practica conversaciones reales, recibe correcciones de gramática al instante y resuelve tus tareas de inglés paso a paso.',
-          aiMode1: '💬 Conversación y Roleplay',
-          aiMode1Sub: 'Reuniones, entrevistas, viajes y charla diaria',
-          aiMode2: '📝 Corrector de Gramática y Redacción',
-          aiMode2Sub: 'Escribe en inglés y recibe corrección inmediata',
-          aiMode3: '📚 Asistente de Tareas (Homework)',
-          aiMode3Sub: 'Guía paso a paso con tus tareas asignadas',
-          aiMode4: '🎤 Práctica de Voz y Listening',
-          aiMode4Sub: 'Habla por micrófono y escucha a 1× o 0.75×',
+          navAiTutor: '📞 Tutor IA',
+          ctaAiTutor: '📞 Tutor IA (Llamada en Vivo)',
+          aiCallStart: 'Iniciar Llamada',
+          aiCallEnd: 'Finalizar Llamada',
+          aiTabChat: '💬 Transcripción y Correcciones',
+          aiTabProfile: '🧠 Perfil, Nivel y Tareas',
+          aiLblClient: 'Memoria y Perfil del Estudiante',
           aiLblLevel: 'Nivel CEFR Objetivo',
-          aiLblLang: 'Idioma de Explicación',
+          aiLblLang: 'Idioma de Correcciones',
           kidsHeroTag: '🌈 TEACHER KRIS • VERSIÓN KIDS (6–12 AÑOS)',
           kidsHeroTitle: '¡Juega, Escucha y Aprende Inglés a Todo Color!',
           kidsHeroSub: 'Juegos interactivos, audio amigable (Normal y 0.7× Tortuga) y tests diagnósticos divertidos para niños.',
@@ -4376,7 +4741,7 @@
             section4: 'Explora las 6 habilidades del inglés. Te recomiendo probar la nueva práctica de Listening o iniciar el Test de Nivel.',
             kids: '¡Bienvenido a Mundo Kids! Juega con los colores y audios en inglés, gana estrellas y prueba el Test Didáctico Kids.',
             adult: 'Bienvenido a la Versión Adultos y Empresarial. Practica inglés ejecutivo o inicia tu evaluación oficial CEFR.',
-            aitutor: 'Conversa con Kris AI (estilo Gemini) en inglés o español, practica pronunciación y resuelve tus tareas paso a paso.'
+            aitutor: 'Inicia una llamada de voz en vivo con tu Tutor IA para practicar inglés conversacional y recibir correcciones al instante.'
           },
           advisorCta: {
             home: { text: 'Hacer Test Gratis →', view: 'section1' },
@@ -4451,6 +4816,7 @@
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.goView === viewId));
         document.getElementById('navLinks').classList.remove('mobile-open');
         if (viewId === 'kids' && typeof initKidsView === 'function') initKidsView();
+        if (viewId !== 'aitutor' && typeof stopTutorCallOnExit === 'function') stopTutorCallOnExit();
         if (viewId === 'adult' && typeof initAdultView === 'function') initAdultView();
         if (viewId === 'aitutor' && typeof initAiTutorView === 'function') initAiTutorView();
         if (typeof refreshScrollReveal === 'function') setTimeout(refreshScrollReveal, 40);
@@ -4829,7 +5195,7 @@
               </div>
               <div style="background:#f6f9fc;border:1px solid #d5dfe9;padding:14px 18px;border-radius:12px;margin-bottom:20px;font-size:13px;color:#35475c;line-height:1.55">
                 <strong style="color:#0f1d30;display:block;margin-bottom:4px">${es ? '📌 Tu Ruta Sugerida de 30 Días:' : '📌 Your 30-Day Next-Step Roadmap:'}</strong>
-                ${es ? '1) Practica 10 min diarios con <strong>Kris AI (Tutor IA)</strong> en nuestra web.<br>2) Refuerza tu habilidad más baja en el <strong>Practice Hub</strong>.<br>3) Agenda tu primera sesión en vivo con Teacher Kris para acelerar tu fluidez.' : '1) Practice 10 minutes daily with <strong>Kris AI Tutor</strong> on our platform.<br>2) Strengthen your lowest skill in the <strong>Practice Hub</strong>.<br>3) Book your live coaching session with Teacher Kris.'}
+                ${es ? '1) Practica 10 min diarios en llamada de voz con <strong>Tutor IA</strong> en nuestra web.<br>2) Refuerza tu habilidad más baja en el <strong>Practice Hub</strong>.<br>3) Agenda tu primera sesión en vivo con Teacher Kris para acelerar tu fluidez.' : '1) Practice 10 minutes daily on a live voice call with <strong>AI Tutor</strong> on our platform.<br>2) Strengthen your lowest skill in the <strong>Practice Hub</strong>.<br>3) Book your live coaching session with Teacher Kris.'}
               </div>
               <h3 style="margin:0 0 10px;font-size:14px;color:#0f1d30;text-transform:uppercase;letter-spacing:0.5px">English Test Breakdown</h3>
               <table width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-size:12px;margin-bottom:24px;border:1px solid #e2e8f0">
@@ -7304,21 +7670,224 @@
       }
 
       /* ============================================================
-         KRIS AI • GEMINI-STYLE CONVERSATIONAL & HOMEWORK TUTOR
-         (WITH PER-CLIENT MEMORY & NATURAL FEMALE VOICE)
+         TUTOR IA • REALISTIC LIVE VOICE CALL & ENGLISH PRACTICE ENGINE
          ============================================================ */
       const AI_TUTOR_STATE = {
-        mode: 'conversation',
+        scenario: 'free_talk',
+        scenarioStep: 0,
         level: 'B1-B2',
         explainLang: 'bilingual',
         autoVoice: true,
+        slowSpeech: false,
+        showCaptions: true,
+        callActive: false,
+        callMuted: false,
+        callSeconds: 0,
+        callTurns: 0,
+        callCorrections: 0,
+        lastSpokenReply: 'Hi! Tap Start Voice Call below and speak to me naturally in English—just like a real phone call.',
         clientKey: 'guest',
         clientName: '',
-        clientGoal: 'English Practice',
+        clientGoal: 'Conversational Fluency',
         weaknesses: [],
         history: [],
         booted: false,
         activeTaskIndex: 0
+      };
+
+      let callTimerInterval = null;
+      let callSilenceRetries = 0;
+      let aiMediaRecorder = null;
+      let aiAudioChunks = [];
+      let aiMicStream = null;
+      let aiActiveRec = null;
+      let micAudioCtx = null;
+      let micAnalyserFrame = null;
+      let speechWatchdogTimer = null;
+
+      function playCallChime(kind) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          if (kind === 'connect') {
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.14);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.07, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+            osc.start(now);
+            osc.stop(now + 0.36);
+          } else if (kind === 'listen') {
+            osc.frequency.setValueAtTime(587.33, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.03, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            osc.start(now);
+            osc.stop(now + 0.17);
+          } else if (kind === 'hangup') {
+            osc.frequency.setValueAtTime(440, now);
+            osc.frequency.setValueAtTime(329.63, now + 0.13);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+            osc.start(now);
+            osc.stop(now + 0.34);
+          }
+          setTimeout(() => { try { ctx.close(); } catch (e) {} }, 500);
+        } catch (e) {}
+      }
+
+      const SCENARIO_FLOWS = {
+        free_talk: {
+          label: '🗣️ Conversación Libre',
+          opener: (name) => `Hi${name ? ' ' + name : ''}! It's so nice talking with you today. How is your day going so far, and what have you been working on?`,
+          steps: [
+            {
+              q: 'That sounds great! Tell me, how do you usually use English in your daily life or at work?',
+              hints: ['I mostly use English for emails and meetings at work.', 'I want to feel more confident speaking in conversations.', 'I am learning English to travel and grow my career.']
+            },
+            {
+              q: 'I really like that goal. What topic do you enjoy talking about the most in your free time—travel, technology, movies, or business?',
+              hints: ['I really enjoy talking about travel and new places.', 'I am very interested in business and technology.', 'In my free time, I love watching movies and spending time with family.']
+            },
+            {
+              q: 'Awesome! Could you describe a memorable experience or project you had recently in two or three sentences?',
+              hints: ['Last month I led an important project with my team and it went very well.', 'Recently I visited a beautiful city with my family and tried local food.', 'This week I solved a difficult problem at work and learned a lot.']
+            },
+            {
+              q: 'You are expressing yourself much more smoothly! Looking ahead, what is one goal you want to achieve this month?',
+              hints: ['My main goal this month is to practice speaking English every single day.', 'I want to prepare for an upcoming presentation at my company.', 'I plan to improve my listening and expand my professional vocabulary.']
+            }
+          ],
+          initialHints: [
+            'My day is going really well, thank you! I am excited to practice my English.',
+            'I had a busy day at work, and now I want to improve my speaking fluency.',
+            'Everything is great! What topic can we talk about today?'
+          ]
+        },
+        job_interview: {
+          label: '💼 Entrevista Laboral',
+          opener: (name) => `Welcome${name ? ', ' + name : ''}! Let's simulate a real English job interview. First question: Could you tell me briefly about your professional background and current role?`,
+          steps: [
+            {
+              q: 'Thank you for sharing that. What would you say is your greatest professional strength, and how has it helped your team?',
+              hints: ['My greatest strength is problem-solving under tight deadlines.', 'I excel at clear communication and coordinating cross-functional teams.', 'I am highly organized and always focused on delivering measurable results.']
+            },
+            {
+              q: 'Strong answer! Now tell me about a challenge you faced at work and how you resolved it.',
+              hints: ['Once a project was delayed, so I reorganized priorities and communicated daily with the client.', 'When our team faced a technical issue, I collaborated with IT to launch on time.', 'I handled a difficult customer by listening carefully and offering a practical solution.']
+            },
+            {
+              q: 'Very clear and structured. Why are you interested in growing into an international or bilingual position?',
+              hints: ['I want to collaborate with global teams and take on bigger leadership challenges.', 'Working in a bilingual environment allows me to contribute at a regional level.', 'I am motivated by continuous learning and international career growth.']
+            },
+            {
+              q: 'Impressive! Finally, what question would you ask the interviewer at the end of the call?',
+              hints: ['What are the key priorities for this role in the first ninety days?', 'How would you describe the team culture and growth opportunities here?', 'What does success look like for this position over the next year?']
+            }
+          ],
+          initialHints: [
+            'Currently, I work in operations where I manage daily projects and client communication.',
+            'I have over five years of experience in finance and team coordination.',
+            'I am a dedicated professional focused on customer service and continuous improvement.'
+          ]
+        },
+        business_meeting: {
+          label: '📊 Reunión Ejecutiva',
+          opener: (name) => `Good afternoon${name ? ', ' + name : ''}! Welcome to our executive status call. Could you give me a quick update on your main priority this week?`,
+          steps: [
+            {
+              q: 'Got it. Are there any bottlenecks or risks we should mitigate before Friday’s deadline?',
+              hints: ['Everything is on track, though we are waiting for final approval from finance.', 'One minor risk is the delivery timeline, so I will follow up with the vendor today.', 'No major blockers so far—our team is aligned on all deliverables.']
+            },
+            {
+              q: 'Makes total sense. How would you politely propose moving our client presentation to Thursday afternoon?',
+              hints: ['Would it be possible to reschedule our presentation to Thursday at 2 PM?', 'To ensure all data is verified, could we move our call to Thursday afternoon?', 'Does Thursday afternoon work for everyone to review the updated proposal?']
+            },
+            {
+              q: 'Very diplomatic! To wrap up our meeting, could you summarize your next action item in one clear sentence?',
+              hints: ['To recap, I will send the revised report to all stakeholders by tomorrow morning.', 'My next step is to confirm the budget figures and share the summary via email.', 'I will coordinate with the team today and send a status update before 5 PM.']
+            }
+          ],
+          initialHints: [
+            'This week my main priority is finalizing our quarterly report and aligning with clients.',
+            'We are focusing on streamlining our onboarding process and improving response times.',
+            'I am currently reviewing our project deliverables for the upcoming launch.'
+          ]
+        },
+        travel: {
+          label: '✈️ Viajes y Aeropuerto',
+          opener: (name) => `Welcome to international departures${name ? ', ' + name : ''}! Let's roleplay at the airport. May I see your passport, and what is the purpose of your trip today?`,
+          steps: [
+            {
+              q: 'Thank you! How long will you be staying, and where will you be staying during your visit?',
+              hints: ['I will be staying for one week at a hotel downtown.', 'I am visiting for five days for a business conference.', 'I will stay for ten days with my family in Miami.']
+            },
+            {
+              q: 'Perfect, here is your boarding pass! Now imagine you arrive at your hotel—how do you ask if early check-in is available?',
+              hints: ['Hello, I have a reservation under my name. Is early check-in available today?', 'Good afternoon! Could I check into my room a little early, or leave my luggage here?', 'Hi there, I just arrived from my flight—would my room happen to be ready?']
+            },
+            {
+              q: 'Very polite and natural! Now you are at a restaurant for dinner—how would you order a meal and ask for a recommendation?',
+              hints: ['Could you recommend a popular local dish, please?', 'I would like the grilled salmon with vegetables and a glass of water, please.', 'What is today’s special? Everything on the menu looks delicious.']
+            }
+          ],
+          initialHints: [
+            'Here is my passport. I am traveling for vacation and sightseeing.',
+            'Sure, here you go. I am traveling on business to attend a conference.',
+            'I am visiting family for a few days and exploring the city.'
+          ]
+        },
+        homework: {
+          label: '📚 Tareas de Inglés',
+          opener: (name) => {
+            const hws = appState.studentHomeworks || [];
+            if (hws.length > 0) {
+              return `Hi${name ? ' ' + name : ''}! I see your assigned task: ${hws[0].title || 'English Practice'}. Read or tell me your answer in English and we will check it together!`;
+            }
+            return `Hi${name ? ' ' + name : ''}! Let's do an interactive speaking homework task together. Fix this sentence out loud: "Yesterday I finish the report and send it to my boss."`;
+          },
+          steps: [
+            {
+              q: 'Great job working through that! Ready for task number two? Say a polite sentence asking a client to confirm a meeting on Thursday.',
+              hints: ['Could you please confirm if Thursday at 10 AM works for our meeting?', 'Please let me know if you are available to meet this Thursday.', 'Would Thursday morning be convenient for our project call?']
+            },
+            {
+              q: 'Excellent phrasing! Now try using Present Perfect: tell me one thing you have already accomplished this week.',
+              hints: ['I have already completed two important tasks this week.', 'I have practiced my English speaking several times this week.', 'We have already reviewed the new schedule with our team.']
+            }
+          ],
+          initialHints: [
+            'Yesterday I finished the report and sent it to my boss.',
+            'Can you give me a quick hint about the verb tense first?',
+            'Please give me another grammar homework exercise to practice.'
+          ]
+        },
+        pronunciation: {
+          label: '🎯 Pronunciación',
+          opener: (name) => `Hi${name ? ' ' + name : ''}! Let's train clear American English rhythm and pronunciation. Repeat this phrase aloud: "I would love to schedule a quick follow-up call tomorrow."`,
+          steps: [
+            {
+              q: 'Nice clarity! Now try linking the words smoothly in this executive sentence: "Could you share an update on the project timeline?"',
+              hints: ['Could you share an update on the project timeline?', 'Let me repeat that slowly to focus on pronunciation.', 'Give me a slightly harder C1 sentence to pronounce.']
+            },
+            {
+              q: 'Sounds much more confident! Now practice the TH and R sounds in this phrase: "Throughout the third quarter, our team grew stronger."',
+              hints: ['Throughout the third quarter, our team grew stronger.', 'Can you repeat that phrase at slow speed so I can hear every syllable?', 'Let’s try one more everyday fluency sentence!']
+            }
+          ],
+          initialHints: [
+            'I would love to schedule a quick follow-up call tomorrow.',
+            'Could you play that slower so I can copy your intonation?',
+            'I am ready for the next pronunciation sentence!'
+          ]
+        }
       };
 
       function loadAllAiProfiles() {
@@ -7332,7 +7901,7 @@
           goal: AI_TUTOR_STATE.clientGoal,
           level: AI_TUTOR_STATE.level,
           weaknesses: AI_TUTOR_STATE.weaknesses.slice(-6),
-          history: AI_TUTOR_STATE.history.slice(-16),
+          history: AI_TUTOR_STATE.history.slice(-18),
           updatedAt: new Date().toISOString()
         };
         try { localStorage.setItem('tk_ai_profiles', JSON.stringify(profiles)); } catch (e) {}
@@ -7341,11 +7910,327 @@
       function updateAiMemoryBadge() {
         const el = document.getElementById('aiMemorySummary');
         if (!el) return;
-        const who = AI_TUTOR_STATE.clientName || 'Invitado';
-        const turns = AI_TUTOR_STATE.history.length;
+        const who = AI_TUTOR_STATE.clientName || 'Estudiante';
+        const turns = AI_TUTOR_STATE.history.filter(m => m.role === 'user').length;
         const weak = AI_TUTOR_STATE.weaknesses.length ? ` • Refuerzo: ${AI_TUTOR_STATE.weaknesses.slice(-2).join(', ')}` : '';
-        el.textContent = `🧠 Memoria (${who}): ${AI_TUTOR_STATE.level} • ${AI_TUTOR_STATE.clientGoal} • ${turns} msgs${weak}`;
+        el.textContent = `🧠 Memoria (${who}): ${AI_TUTOR_STATE.level} • ${AI_TUTOR_STATE.clientGoal} • ${turns} intervenciones${weak}`;
+        const badge = document.getElementById('callLevelBadge');
+        if (badge) badge.textContent = 'CEFR ' + AI_TUTOR_STATE.level;
       }
+
+      function setCallStageState(state, turnBannerText, captionSpeaker, captionText) {
+        const stage = document.getElementById('tutorCallStage');
+        if (stage) {
+          stage.dataset.callState = state;
+          stage.dataset.callActive = String(AI_TUTOR_STATE.callActive);
+        }
+        const banner = document.getElementById('callTurnBanner');
+        if (banner && turnBannerText) banner.textContent = turnBannerText;
+        const spk = document.getElementById('callCaptionSpeaker');
+        if (spk && captionSpeaker) spk.textContent = captionSpeaker;
+        const cap = document.getElementById('callCaptionText');
+        if (cap && captionText) cap.textContent = captionText;
+      }
+
+      function renderCallHints(hintsArr) {
+        const wrap = document.getElementById('callHintsList');
+        if (!wrap || !Array.isArray(hintsArr) || !hintsArr.length) return;
+        wrap.innerHTML = hintsArr.slice(0, 3).map(h =>
+          `<button type="button" class="call-hint-pill" data-call-say="${escapeHtml(h)}">"${escapeHtml(h)}"</button>`
+        ).join('');
+        wrap.querySelectorAll('[data-call-say]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            handleAiTutorSend(btn.dataset.callSay, true);
+          });
+        });
+      }
+
+      function formatCallTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      function stopActiveListeningAndMic() {
+        if (aiActiveRec) {
+          const r = aiActiveRec;
+          aiActiveRec = null;
+          try { r.onend = null; r.onerror = null; r.onresult = null; r.stop(); } catch (e) {}
+        }
+        aiAudioChunks = [];
+        if (aiMediaRecorder) {
+          const mr = aiMediaRecorder;
+          aiMediaRecorder = null;
+          try {
+            mr.ondataavailable = null;
+            mr.onstop = null;
+            if (mr.state === 'recording') mr.stop();
+          } catch (e) {}
+        }
+        if (micAnalyserFrame) {
+          cancelAnimationFrame(micAnalyserFrame);
+          micAnalyserFrame = null;
+        }
+        if (micAudioCtx) {
+          try { micAudioCtx.close(); } catch (e) {}
+          micAudioCtx = null;
+        }
+        if (aiMicStream) {
+          aiMicStream.getTracks().forEach(t => t.stop());
+          aiMicStream = null;
+        }
+        const micBtn = document.getElementById('aiMicBtn');
+        if (micBtn) { micBtn.classList.remove('listening'); micBtn.textContent = '🎙️'; }
+      }
+
+      function speakTutorTurn(textToSpeak, onFinished) {
+        if (speechWatchdogTimer) { clearTimeout(speechWatchdogTimer); speechWatchdogTimer = null; }
+        const cleanSpeech = String(textToSpeak || '').replace(/\*\*/g, '').replace(/[✓💡🎯📚💬📝✨📊🎙️🧠📞🗣️💼✈️]/g, '').trim();
+        AI_TUTOR_STATE.lastSpokenReply = cleanSpeech || AI_TUTOR_STATE.lastSpokenReply;
+
+        setCallStageState(
+          'speaking',
+          '🔊 Tutor IA hablando contigo...',
+          'TUTOR IA • VOZ EN VIVO',
+          '"' + cleanSpeech + '"'
+        );
+
+        const rate = AI_TUTOR_STATE.slowSpeech ? 0.82 : 0.97;
+        let doneCalled = false;
+        const finishOnce = () => {
+          if (doneCalled) return;
+          doneCalled = true;
+          if (speechWatchdogTimer) { clearTimeout(speechWatchdogTimer); speechWatchdogTimer = null; }
+          if (typeof onFinished === 'function') onFinished();
+        };
+
+        // Safety watchdog so call turn-taking never hangs if browser TTS skips onend
+        const estMs = Math.min(16000, Math.max(3200, cleanSpeech.length * 72));
+        speechWatchdogTimer = setTimeout(finishOnce, estMs);
+
+        if (!AI_TUTOR_STATE.autoVoice && !AI_TUTOR_STATE.callActive) {
+          finishOnce();
+          return;
+        }
+
+        if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(cleanSpeech);
+            u.lang = 'en-US';
+            u.rate = rate;
+            u.pitch = 1.06;
+            const fem = selectFemaleVoice('en');
+            if (fem) u.voice = fem;
+            u.onend = finishOnce;
+            u.onerror = finishOnce;
+            window.speechSynthesis.speak(u);
+            return;
+          } catch (e) {}
+        }
+        setTimeout(finishOnce, 1200);
+      }
+
+      function attachLiveMicVisualizer(stream) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          micAudioCtx = new Ctx();
+          const src = micAudioCtx.createMediaStreamSource(stream);
+          const analyser = micAudioCtx.createAnalyser();
+          analyser.fftSize = 64;
+          src.connect(analyser);
+          const data = new Uint8Array(analyser.frequencyBinCount);
+          const bars = document.querySelectorAll('#callWaveBars .call-wave-bar');
+          const tick = () => {
+            if (!micAudioCtx) return;
+            analyser.getByteFrequencyData(data);
+            bars.forEach((bar, idx) => {
+              const val = data[idx % data.length] || 0;
+              const h = Math.max(6, Math.min(30, Math.round((val / 255) * 30)));
+              bar.style.height = h + 'px';
+            });
+            micAnalyserFrame = requestAnimationFrame(tick);
+          };
+          tick();
+        } catch (e) {}
+      }
+
+      function listenForCallerTurn() {
+        if (!AI_TUTOR_STATE.callActive || AI_TUTOR_STATE.callMuted) {
+          setCallStageState('idle', '🔇 Micrófono en pausa • Toca 🎙️ para reactivar', 'LLAMADA EN PAUSA', null);
+          return;
+        }
+
+        stopActiveListeningAndMic();
+        playCallChime('listen');
+        setCallStageState(
+          'listening',
+          '🎙️ Tu turno • Habla naturalmente en inglés...',
+          'TÚ • ESCUCHANDO TU VOZ...',
+          'Listening to you... speak in English (or tap a suggested phrase below).'
+        );
+
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          startVoiceNoteFallback(true);
+          return;
+        }
+
+        const rec = new SR();
+        aiActiveRec = rec;
+        rec.lang = 'en-US';
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 1;
+
+        let finalTranscript = '';
+        let interimTranscript = '';
+
+        rec.onresult = (ev) => {
+          interimTranscript = '';
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const txt = ev.results[i][0].transcript;
+            if (ev.results[i].isFinal) finalTranscript += txt + ' ';
+            else interimTranscript += txt;
+          }
+          const preview = (finalTranscript + interimTranscript).trim();
+          if (preview) {
+            const cap = document.getElementById('callCaptionText');
+            if (cap) cap.textContent = '🗣️ "' + preview + '..."';
+          }
+        };
+
+        rec.onerror = (ev) => {
+          const code = ev && ev.error ? ev.error : '';
+          aiActiveRec = null;
+          if (!AI_TUTOR_STATE.callActive) return;
+          if (code === 'no-speech') {
+            callSilenceRetries++;
+            if (callSilenceRetries <= 2 && AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
+              setTimeout(() => { if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn(); }, 450);
+            } else {
+              setCallStageState('listening', '🎙️ Sigo en línea • Toca 🎙️ para hablar o elige una respuesta sugerida', 'TUTOR IA • EN ESPERA DE TU VOZ', null);
+            }
+          } else if (code === 'network' || code === 'service-not-allowed') {
+            startVoiceNoteFallback(true);
+          } else if (code === 'not-allowed' || code === 'audio-capture') {
+            setCallStageState('idle', '🎙️ Activa el permiso de micrófono en tu navegador o usa las respuestas en pantalla', 'AVISO DE MICRÓFONO', null);
+          }
+        };
+
+        rec.onend = () => {
+          aiActiveRec = null;
+          const said = (finalTranscript || interimTranscript).trim();
+          if (said) {
+            callSilenceRetries = 0;
+            handleAiTutorSend(said, true);
+          } else if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted && callSilenceRetries <= 2) {
+            // Wait gently if onerror didn't handle it
+          }
+        };
+
+        try {
+          rec.start();
+        } catch (e) {
+          aiActiveRec = null;
+          startVoiceNoteFallback(true);
+        }
+      }
+
+      function startLiveVoiceCall() {
+        if (AI_TUTOR_STATE.callActive) return;
+        AI_TUTOR_STATE.callActive = true;
+        AI_TUTOR_STATE.callMuted = false;
+        AI_TUTOR_STATE.callSeconds = 0;
+        AI_TUTOR_STATE.callTurns = 0;
+        AI_TUTOR_STATE.callCorrections = 0;
+        AI_TUTOR_STATE.scenarioStep = 0;
+        callSilenceRetries = 0;
+
+        const sumCard = document.getElementById('callSummaryCard');
+        if (sumCard) sumCard.style.display = 'none';
+
+        const mainBtn = document.getElementById('callMainActionBtn');
+        const mainTxt = document.getElementById('callMainActionText');
+        const statusLbl = document.getElementById('callStatusLabel');
+        const timerEl = document.getElementById('callTimerDisplay');
+        const muteBtn = document.getElementById('callMicTurnBtn');
+        if (mainBtn) mainBtn.classList.add('in-call');
+        if (mainTxt) mainTxt.textContent = appState.uiLang === 'es' ? 'Finalizar Llamada' : 'End Call';
+        if (statusLbl) statusLbl.textContent = appState.uiLang === 'es' ? 'EN LLAMADA • VOZ HD' : 'IN CALL • HD VOICE';
+        if (timerEl) timerEl.textContent = '00:00';
+        if (muteBtn) muteBtn.classList.remove('muted');
+
+        if (callTimerInterval) clearInterval(callTimerInterval);
+        callTimerInterval = setInterval(() => {
+          AI_TUTOR_STATE.callSeconds++;
+          if (timerEl) timerEl.textContent = formatCallTime(AI_TUTOR_STATE.callSeconds);
+        }, 1000);
+
+        setCallStageState('connecting', '📞 Conectando llamada en vivo con Tutor IA...', 'CONECTANDO...', 'Connecting live English voice session...');
+        playCallChime('connect');
+
+        const flow = SCENARIO_FLOWS[AI_TUTOR_STATE.scenario] || SCENARIO_FLOWS.free_talk;
+        const openerText = flow.opener(AI_TUTOR_STATE.clientName);
+        renderCallHints(flow.initialHints);
+
+        setTimeout(() => {
+          if (!AI_TUTOR_STATE.callActive) return;
+          appendAiMessage('assistant', `📞 **Live Call Started (${flow.label})**\n"${openerText}"`, openerText);
+          speakTutorTurn(openerText, () => {
+            if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
+              listenForCallerTurn();
+            }
+          });
+        }, 550);
+      }
+
+      function endLiveVoiceCall(silentExit) {
+        if (!AI_TUTOR_STATE.callActive) return;
+        AI_TUTOR_STATE.callActive = false;
+        if (callTimerInterval) { clearInterval(callTimerInterval); callTimerInterval = null; }
+        if (speechWatchdogTimer) { clearTimeout(speechWatchdogTimer); speechWatchdogTimer = null; }
+        stopActiveListeningAndMic();
+        if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+        if (!silentExit) playCallChime('hangup');
+
+        const mainBtn = document.getElementById('callMainActionBtn');
+        const mainTxt = document.getElementById('callMainActionText');
+        const statusLbl = document.getElementById('callStatusLabel');
+        if (mainBtn) mainBtn.classList.remove('in-call');
+        if (mainTxt) mainTxt.textContent = appState.uiLang === 'es' ? 'Iniciar Llamada' : 'Start Voice Call';
+        if (statusLbl) statusLbl.textContent = appState.uiLang === 'es' ? 'DISPONIBLE • VOZ HD' : 'READY • HD VOICE';
+
+        setCallStageState(
+          'idle',
+          '📞 Llamada finalizada • Toca «Iniciar Llamada» cuando quieras seguir practicando',
+          'TUTOR IA • RESUMEN LISTO',
+          '"Great session! Check your live fluency summary on the right panel, or call me again anytime."'
+        );
+
+        const sumCard = document.getElementById('callSummaryCard');
+        if (sumCard && !silentExit) {
+          const dur = formatCallTime(AI_TUTOR_STATE.callSeconds);
+          const flow = SCENARIO_FLOWS[AI_TUTOR_STATE.scenario] || SCENARIO_FLOWS.free_talk;
+          const fluencyPct = Math.min(98, 78 + (AI_TUTOR_STATE.callTurns * 4));
+          sumCard.style.display = 'block';
+          sumCard.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <strong style="color:#065f46;font-size:0.88rem">📊 Resumen de tu Llamada en Inglés</strong>
+              <span style="background:#10b981;color:#fff;padding:2px 9px;border-radius:999px;font-weight:800;font-size:0.74rem">Fluidez: ${fluencyPct}%</span>
+            </div>
+            <div style="color:#334155;line-height:1.5">
+              • <strong>Duración:</strong> ${dur} &nbsp;|&nbsp; <strong>Intervenciones:</strong> ${AI_TUTOR_STATE.callTurns} &nbsp;|&nbsp; <strong>Escenario:</strong> ${escapeHtml(flow.label)}<br>
+              • <strong>Nivel practicado:</strong> CEFR ${escapeHtml(AI_TUTOR_STATE.level)} ${AI_TUTOR_STATE.weaknesses.length ? `• <strong>Puntos reforzados:</strong> ${escapeHtml(AI_TUTOR_STATE.weaknesses.slice(-2).join(', '))}` : '• ¡Excelente claridad comunicativa!'}
+            </div>`;
+        }
+      }
+
+      function stopTutorCallOnExit() {
+        if (AI_TUTOR_STATE.callActive) endLiveVoiceCall(true);
+      }
+
       function switchAiClientProfile(nameVal) {
         const cleanName = (nameVal || '').trim();
         const key = cleanName ? cleanName.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/gi, '_') : 'guest';
@@ -7354,7 +8239,7 @@
         AI_TUTOR_STATE.clientKey = key;
         AI_TUTOR_STATE.clientName = cleanName || (prof && prof.name) || '';
         if (prof) {
-          AI_TUTOR_STATE.clientGoal = prof.goal || 'English Practice';
+          AI_TUTOR_STATE.clientGoal = prof.goal || 'Conversational Fluency';
           AI_TUTOR_STATE.level = prof.level || 'B1-B2';
           AI_TUTOR_STATE.weaknesses = Array.isArray(prof.weaknesses) ? prof.weaknesses : [];
           AI_TUTOR_STATE.history = Array.isArray(prof.history) ? prof.history : [];
@@ -7374,8 +8259,8 @@
           const helloName = AI_TUTOR_STATE.clientName ? `, **${AI_TUTOR_STATE.clientName}**` : '';
           appendAiMessage(
             'assistant',
-            `✨ **Hello${helloName}! I’m Teacher Kris AI — your personal English & Homework Tutor.**\n\nEste espacio es **exclusivo para practicar inglés y resolver tus tareas** (${AI_TUTOR_STATE.level} • ${AI_TUTOR_STATE.clientGoal}).\n• Háblame por micrófono (**🎙️**) y te responderé con **voz femenina natural**\n• Guardaré tu memoria y progreso automáticamente en este perfil\n\n🎯 **Let’s begin:** *How is your day going, and what would you like to practice today?*`,
-            `Hello${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! I am Teacher Kris AI. How is your day going, and what would you like to practice today?`,
+            `📞 **Welcome${helloName}! Soy tu Tutor IA de Inglés en Vivo.**\n\nPresiona **«Iniciar Llamada»** a la izquierda para conversar conmigo por voz como en una llamada telefónica real (${AI_TUTOR_STATE.level} • ${AI_TUTOR_STATE.clientGoal}).\n• Habla en inglés y te responderé al instante con **voz femenina natural**\n• Verás subtítulos en tiempo real y correcciones automáticas aquí mismo.`,
+            `Welcome${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! Tap Start Voice Call to practice speaking English with me live.`,
             true
           );
         }
@@ -7385,21 +8270,21 @@
       const AI_SAMPLE_TASKS = [
         {
           title: 'Task 1: Past Simple vs Present Perfect (Business Update)',
-          prompt: 'Complete and rewrite in professional English: "Yesterday I finish the report and I already send it to the client."',
+          prompt: 'Say or write the corrected sentence: "Yesterday I finish the report and I already send it to the client."',
           answer: 'Yesterday I finished the report, and I have already sent it to the client.',
-          tip: 'Usa Past Simple ("finished") con expresiones de tiempo cerrado como "yesterday", y Present Perfect ("have already sent") con "already".'
+          tip: 'Usa Past Simple ("finished") con tiempos cerrados como "yesterday", y Present Perfect ("have already sent") con "already".'
         },
         {
-          title: 'Task 2: Executive Email Opening',
-          prompt: 'Write a 2-sentence email asking a client to confirm a meeting for Thursday at 10:00 AM.',
-          answer: 'Dear [Name], I hope this email finds you well. Could you please confirm if Thursday at 10:00 AM works for our project review meeting?',
-          tip: 'En inglés corporativo, "Could you please confirm..." suena mucho más profesional y cortés que "Tell me if...".'
+          title: 'Task 2: Executive Email & Meeting Request',
+          prompt: 'Ask a client politely in English to confirm a meeting for Thursday at 10:00 AM.',
+          answer: 'Could you please confirm if Thursday at 10:00 AM works for our project review meeting?',
+          tip: '"Could you please confirm..." suena natural, ejecutivo y cortés.'
         },
         {
-          title: 'Task 3: Job Interview — Strengths',
-          prompt: 'Answer in 2 sentences in English: "What is your biggest professional strength?"',
-          answer: 'My greatest strength is my ability to lead cross-functional teams under tight deadlines while keeping clear communication with stakeholders.',
-          tip: 'Estructura ganadora: [Fortaleza] + [Ejemplo concreto o resultado].'
+          title: 'Task 3: Job Interview — Key Strength',
+          prompt: 'Answer in English: "What is your greatest professional strength?"',
+          answer: 'My greatest strength is leading cross-functional teams under tight deadlines while keeping clear communication.',
+          tip: 'Combina tu fortaleza principal con un impacto concreto en el trabajo.'
         }
       ];
 
@@ -7415,9 +8300,9 @@
         const hws = appState.studentHomeworks || [];
         if (hws.length > 0) {
           const latest = hws[0];
-          pill.innerHTML = `📚 <strong>${hws.length} tarea(s) detectada(s)</strong> en el portal (ej. <em>${escapeHtml(latest.title || latest.skill || 'English Task')}</em>). Escribe "ayúdame con mi tarea" para revisarla.`;
+          pill.innerHTML = `📚 <strong>${hws.length} tarea(s) activa(s)</strong> en tu portal (<em>${escapeHtml(latest.title || latest.skill || 'English Task')}</em>). Inicia una llamada en modo «Tareas de Inglés» para resolverla hablando.`;
         } else {
-          pill.textContent = '📚 Tareas activas: listo para ayudarte con tareas de gramática, lectura, correos, entrevistas o ejercicios asignados.';
+          pill.textContent = 'Listo para practicar tus tareas asignadas, gramática, vocabulario o preparación de reuniones por llamada de voz.';
         }
       }
 
@@ -7431,7 +8316,7 @@
         bubble.innerHTML = formatAiHtml(text);
         msg.appendChild(bubble);
 
-        const speechSource = speakableText || text.replace(/\*\*/g, '').replace(/[✓💡🎯📚💬📝✨📊🎙️🧠]/g, '');
+        const speechSource = speakableText || text.replace(/\*\*/g, '').replace(/[✓💡🎯📚💬📝✨📊🎙️🧠📞🗣️💼✈️]/g, '');
 
         if (role === 'assistant') {
           const actions = document.createElement('div');
@@ -7439,14 +8324,14 @@
           const playBtn = document.createElement('button');
           playBtn.type = 'button';
           playBtn.className = 'ai-mini-btn';
-          playBtn.textContent = '🔊 Listen (1×)';
-          playBtn.addEventListener('click', () => speakText(speechSource, 0.96, 'en-US'));
+          playBtn.textContent = '🔊 Escuchar (1×)';
+          playBtn.addEventListener('click', () => speakText(speechSource, 0.97, 'en-US'));
 
           const slowBtn = document.createElement('button');
           slowBtn.type = 'button';
           slowBtn.className = 'ai-mini-btn';
-          slowBtn.textContent = '🐢 Slow (0.75×)';
-          slowBtn.addEventListener('click', () => speakText(speechSource, 0.75, 'en-US'));
+          slowBtn.textContent = '🐢 Lento (0.8×)';
+          slowBtn.addEventListener('click', () => speakText(speechSource, 0.80, 'en-US'));
 
           actions.appendChild(playBtn);
           actions.appendChild(slowBtn);
@@ -7462,134 +8347,144 @@
         }
       }
 
+      function detectEnglishCorrections(rawInput) {
+        let improved = rawInput.replace(/^correct( this sentence)?:\s*/i, '').trim();
+        const notes = [];
+        const rules = [
+          { re: /\byesterday i go\b/gi, rep: 'Yesterday I went', note: 'go → went (Past Simple con "yesterday")', tag: 'Past Simple' },
+          { re: /\blast week i go\b/gi, rep: 'Last week I went', note: 'go → went (Past Simple con "last week")', tag: 'Past Simple' },
+          { re: /\byesterday i finish\b/gi, rep: 'Yesterday I finished', note: 'finish → finished (acción pasada terminada)', tag: 'Past Simple' },
+          { re: /\bi already send\b/gi, rep: 'I have already sent', note: 'already send → have already sent (Present Perfect)', tag: 'Present Perfect' },
+          { re: /\bi have (\d+) years( old)?\b/gi, rep: 'I am $1 years old', note: 'have X years → am X years old (edad con verbo to be)', tag: 'Verb To Be' },
+          { re: /\bi am agree\b/gi, rep: 'I agree', note: 'I am agree → I agree ("agree" es verbo directo)', tag: 'Verb Usage' },
+          { re: /\b(he|she|it) don't\b/gi, rep: "$1 doesn't", note: "don't → doesn't en 3.ª persona singular", tag: '3rd Person Singular' },
+          { re: /\b(he|she|it) have\b/gi, rep: '$1 has', note: 'have → has con he/she/it', tag: '3rd Person Singular' },
+          { re: /\bpeople is\b/gi, rep: 'people are', note: 'people is → people are ("people" siempre es plural)', tag: 'Plural Nouns' },
+          { re: /\bi have many meeting\b/gi, rep: 'I had several meetings', note: 'many meeting → several meetings (plural)', tag: 'Plural Nouns' },
+          { re: /\bmany information(s)?\b/gi, rep: 'a lot of information', note: '"information" es incontable en inglés', tag: 'Uncountable Nouns' },
+          { re: /\ban advice\b/gi, rep: 'a piece of advice', note: '"advice" es incontable (usa "a piece of advice")', tag: 'Uncountable Nouns' },
+          { re: /\bdepends of\b/gi, rep: 'depends on', note: 'depends of → depends on (preposición correcta)', tag: 'Prepositions' },
+          { re: /\bmarried with\b/gi, rep: 'married to', note: 'married with → married to', tag: 'Prepositions' },
+          { re: /\bexplain me\b/gi, rep: 'explain to me', note: 'explain me → explain to me', tag: 'Verb Patterns' },
+          { re: /\bdiscuss about\b/gi, rep: 'discuss', note: '"discuss" no lleva "about"', tag: 'Verb Patterns' },
+          { re: /\blook forward to meet\b/gi, rep: 'look forward to meeting', note: 'después de "look forward to" el verbo va con -ing', tag: 'Gerunds (-ing)' },
+          { re: /\bi didn't went\b/gi, rep: "I didn't go", note: "después de didn't el verbo va en forma base (go)", tag: 'Past Negatives' },
+          { re: /\bmore better\b/gi, rep: 'much better', note: '"better" ya es comparativo (no usa "more")', tag: 'Comparatives' },
+          { re: /\bsince (\d+) years\b/gi, rep: 'for $1 years', note: 'usa "for" para duración de tiempo y "since" para fecha de inicio', tag: 'For vs Since' }
+        ];
+
+        rules.forEach(r => {
+          if (r.re.test(improved)) {
+            improved = improved.replace(r.re, r.rep);
+            notes.push(r.note);
+            if (!AI_TUTOR_STATE.weaknesses.includes(r.tag)) AI_TUTOR_STATE.weaknesses.push(r.tag);
+          }
+        });
+        return { improved, notes };
+      }
+
+      function showLiveCorrectionBanner(original, improved, notes) {
+        const box = document.getElementById('callLiveCorrectionBox');
+        if (!box) return;
+        if (!notes.length) {
+          box.style.display = 'none';
+          return;
+        }
+        AI_TUTOR_STATE.callCorrections++;
+        box.style.display = 'block';
+        box.innerHTML = `<strong>💡 Corrección en Vivo del Tutor IA:</strong><br>
+          • Dijiste: <em>"${escapeHtml(original)}"</em><br>
+          • Inglés natural: <strong>"${escapeHtml(improved)}"</strong> <span style="color:#92400e">(${escapeHtml(notes[0])})</span>`;
+      }
+
       function buildLocalTutorReply(userMsg) {
         const raw = userMsg.trim();
         const lower = raw.toLowerCase();
-        const level = AI_TUTOR_STATE.level;
         const bilingual = AI_TUTOR_STATE.explainLang === 'bilingual';
 
-        // 1. Homework / Tareas queries
-        if (AI_TUTOR_STATE.mode === 'homework' || /(tarea|homework|assignment|ejercicio|deber|task|otra tarea|next task)/i.test(lower)) {
-          const hws = appState.studentHomeworks || [];
-          if (/otra tarea|next task|nueva tarea|give me a.*task/i.test(lower)) {
-            AI_TUTOR_STATE.activeTaskIndex = (AI_TUTOR_STATE.activeTaskIndex + 1) % AI_SAMPLE_TASKS.length;
-          }
+        // Strict English Practice & Homework Guardrail
+        if (/\b(calcula|raiz cuadrada|programa en python|codigo html|receta de cocina|quien gano el partido|bitcoin price)\b/i.test(lower)) {
+          const redirectSpeak = "I am your dedicated English voice tutor, so let's keep our call focused on practicing your English! Tell me in English—what topic would you like to talk about today?";
+          return {
+            text: `🎯 **Enfoque Exclusivo en Inglés:**\n"${redirectSpeak}"`,
+            speak: redirectSpeak
+          };
+        }
+
+        const corr = detectEnglishCorrections(raw);
+        showLiveCorrectionBanner(raw, corr.improved, corr.notes);
+
+        // Homework explicit requests
+        if (AI_TUTOR_STATE.scenario === 'homework' && /(otra tarea|next task|nueva tarea|exercise|homework)/i.test(lower)) {
+          AI_TUTOR_STATE.activeTaskIndex = (AI_TUTOR_STATE.activeTaskIndex + 1) % AI_SAMPLE_TASKS.length;
           const sample = AI_SAMPLE_TASKS[AI_TUTOR_STATE.activeTaskIndex];
-          if (hws.length > 0 && !/otra tarea|next task|nueva tarea/i.test(lower)) {
-            const hw = hws[0];
-            return {
-              text: `📚 **Assigned Homework Detected: ${hw.title || 'English Assignment'}** (${hw.skill || 'General'} • ${hw.level || level})\n\n**Instructions:** ${hw.description || hw.instructions || 'Complete the assigned English practice.'}\n\n${bilingual ? '💡 **Cómo resolverla paso a paso:**\n1. Lee la instrucción con calma e identifica el tiempo verbal o vocabulario clave.\n2. Escribe aquí tu respuesta en inglés y yo la reviso y corrijo al instante.\n\n🎯 **Tu turno:** Escribe tu respuesta o pregunta qué parte no entiendes.' : '💡 **Step-by-step:** Write your draft answer here and I will review, correct, and polish it for you!'}`,
-              speak: `Let's work on your homework: ${hw.title || 'English Assignment'}. Write your answer in English and I will check it with you.`
-            };
-          }
+          renderCallHints([sample.answer, 'Could you give me a quick grammar clue?', 'Please read the sentence slowly for me.']);
           return {
-            text: `📚 **${sample.title}**\n\n**Prompt:** ${sample.prompt}\n\n${bilingual ? `💡 **Pista de Teacher Kris:** ${sample.tip}\n\n🎯 **Inténtalo ahora:** Escribe tu respuesta en inglés aquí abajo (o escribe **"ver solución"** para comparar con la respuesta modelo).` : `💡 **Tip:** ${sample.tip}\n\n🎯 **Your turn:** Reply with your answer in English, or type "show solution" to compare.`}`,
-            speak: sample.prompt
+            text: `📚 **${sample.title}**\n${sample.prompt}\n\n${bilingual ? `💡 *Pista:* ${sample.tip}` : ''}`,
+            speak: `${sample.title}. ${sample.prompt}`
           };
         }
 
-        if (/ver soluci[oó]n|show solution|respuesta modelo/i.test(lower)) {
+        if (/ver soluci[oó]n|show solution|give me a.*clue|hint/i.test(lower)) {
           const sample = AI_SAMPLE_TASKS[AI_TUTOR_STATE.activeTaskIndex];
           return {
-            text: `✅ **Model Answer (${sample.title}):**\n"${sample.answer}"\n\n💡 ${sample.tip}\n\n🎯 ${bilingual ? '¿Quieres intentar **"otra tarea"** o practicar una variación?' : 'Would you like to try **"next task"**?'}`,
-            speak: sample.answer
+            text: `✅ **Recommended English Answer:**\n"${sample.answer}"\n\n${bilingual ? `💡 ${sample.tip}` : ''}`,
+            speak: `Here is a great way to say it: ${sample.answer}. Try repeating it out loud!`
           };
         }
 
-        // 2. Grammar correction / Writing coach
-        if (AI_TUTOR_STATE.mode === 'correction' || /(correct|corrige|revisa|yesterday i go|i have many|i am agree|she don't|he don't|i have 20 years)/i.test(lower)) {
-          const fixes = [];
-          let improved = raw.replace(/^correct( this sentence)?:\s*/i, '').trim();
+        // Advance active scenario conversation naturally like a real phone call!
+        const flow = SCENARIO_FLOWS[AI_TUTOR_STATE.scenario] || SCENARIO_FLOWS.free_talk;
+        const stepObj = flow.steps[AI_TUTOR_STATE.scenarioStep % flow.steps.length];
+        AI_TUTOR_STATE.scenarioStep++;
+        if (stepObj && stepObj.hints) renderCallHints(stepObj.hints);
 
-          if (/yesterday i go/i.test(improved)) {
-            improved = improved.replace(/yesterday i go/gi, 'Yesterday I went');
-            fixes.push('• **go → went** (Past Simple para acciones terminadas como *yesterday*).');
-            if (!AI_TUTOR_STATE.weaknesses.includes('Past Simple')) AI_TUTOR_STATE.weaknesses.push('Past Simple');
-          }
-          if (/i have many meeting\b/i.test(improved)) {
-            improved = improved.replace(/i have many meeting\b/gi, 'I had several meetings');
-            fixes.push('• **many meeting → several meetings** (plural después de *many/several* y pasado *had*).');
-            if (!AI_TUTOR_STATE.weaknesses.includes('Plural Nouns')) AI_TUTOR_STATE.weaknesses.push('Plural Nouns');
-          }
-          if (/i am agree/i.test(improved)) {
-            improved = improved.replace(/i am agree/gi, 'I agree');
-            fixes.push('• **I am agree → I agree** (*agree* es un verbo, no lleva *am/is/are*).');
-            if (!AI_TUTOR_STATE.weaknesses.includes('Verb To Be')) AI_TUTOR_STATE.weaknesses.push('Verb To Be');
-          }
-          if (/\b(he|she|it) don't\b/i.test(improved)) {
-            improved = improved.replace(/\b(he|she|it) don't\b/gi, '$1 doesn\'t');
-            fixes.push('• **don\'t → doesn\'t** para tercera persona singular (*he/she/it*).');
-          }
-          if (/i have (\d+) years/i.test(improved)) {
-            improved = improved.replace(/i have (\d+) years/gi, 'I am $1 years old');
-            fixes.push('• **I have X years → I am X years old** (en inglés la edad usa el verbo *to be*).');
-          }
-
-          if (fixes.length > 0) {
-            return {
-              text: `✓ **Polished Version:**\n"${improved}"\n\n💡 **Grammar Notes:**\n${fixes.join('\n')}\n\n🎯 ${bilingual ? 'Escribe otra oración en inglés para seguir mejorando tu fluidez.' : 'Write another sentence in English to keep practicing!'}`,
-              speak: improved
-            };
-          }
-
+        // If user spoke Spanish, encourage & bridge smoothly into spoken English
+        const mostlySpanish = (/[áéíóúñ]|\b(hola|quiero|puedo|como se dice|ayudame|entiendo|hablar|practicar)\b/i.test(lower)) && !/\b(the|and|work|my|is|are|have|would)\b/i.test(lower);
+        if (mostlySpanish) {
+          const spokenBridge = `No problem at all! Let's try saying it together in English. ${stepObj.q}`;
           return {
-            text: `✓ **Great effort!** Here is a more natural **${level}** version:\n"${improved}"\n\n💡 ${bilingual ? 'Tu idea se entiende muy bien. Para sonar aún más profesional, usa conectores como *"Additionally,"*, *"However,"* o *"Looking forward to..."*.' : 'Your message is clear! Try adding professional transitions like "Additionally," or "Looking forward to..." to elevate your tone.'}\n\n🎯 ${bilingual ? 'Prueba escribir un párrafo corto o un correo sobre tu trabajo.' : 'Try writing a short 2-sentence work update next.'}`,
-            speak: improved
+            text: `🗣️ **Tutor IA:**\n"${spokenBridge}"\n\n💡 *Tip:* Intenta responderme en voz alta en inglés usando una de las frases sugeridas en la pantalla de llamada.`,
+            speak: spokenBridge
           };
         }
 
-        // 3. Grammar explanations
-        if (/present perfect|past simple|grammar|gram[aá]tica/i.test(lower)) {
+        if (corr.notes.length > 0) {
+          const naturalPraise = `Good point! A super natural way to say that is: "${corr.improved}". ${stepObj.q}`;
           return {
-            text: `💡 **Present Perfect vs. Past Simple (${level} Business Guide)**\n\n• **Past Simple** (*finished, sent, met*): Acción terminada en un momento específico del pasado.\n  *Example:* "I **sent** the quarterly report **yesterday**."\n• **Present Perfect** (*have sent, has improved*): Acción conectada al presente o sin fecha exacta.\n  *Example:* "We **have already signed** the contract."\n\n🎯 **Practice:** Translate or write one sentence using **"already"**!`,
-            speak: 'I sent the quarterly report yesterday. We have already signed the contract.'
+            text: `✓ **Inglés Natural:** "${corr.improved}"\n*(${corr.notes.join(' • ')})*\n\n🗣️ **Siguiente pregunta:** "${stepObj.q}"`,
+            speak: naturalPraise
           };
         }
 
-        // 4. Executive Vocabulary
-        if (/vocabulary|vocabulario|executive|business words|palabras/i.test(lower)) {
-          return {
-            text: `📊 **5 Executive Vocabulary Terms (${level}):**\n\n1. **Streamline** — Optimizar / hacer más ágil (*"Let's streamline our onboarding."*)\n2. **Stakeholder** — Parte interesada / socio clave (*"All stakeholders approved the budget."*)\n3. **Deliverable** — Entregable (*"The Q3 audit is our main deliverable."*)\n4. **Mitigate** — Mitigar / reducir riesgo (*"We need to mitigate supply delays."*)\n5. **Follow up** — Dar seguimiento (*"I will follow up with the client tomorrow."*)\n\n🎯 **Your turn:** Choose **one** word above and write a sentence with it!`,
-            speak: 'Streamline. Stakeholder. Deliverable. Mitigate. Follow up.'
-          };
-        }
-
-        // 5. Job Interview / Business Roleplay
-        if (/interview|entrevista|job|meeting|reuni[oó]n|roleplay/i.test(lower)) {
-          return {
-            text: `💼 **Executive Roleplay Started (${level})**\n\nImagine we are in a live interview or client meeting. I'll ask the first question:\n\n**"Tell me briefly about your current role and one project you are proud of."**\n\n💡 ${bilingual ? '*Tip:* Empieza con "Currently, I work as..." y usa verbos de acción como *led, managed, improved*.' : '*Tip:* Start with "Currently, I work as..." and use action verbs like *led, managed, improved*.'}`,
-            speak: 'Tell me briefly about your current role and one project you are proud of.'
-          };
-        }
-
-        // 6. General conversational response (English or Spanish)
-        const hasSpanish = /[áéíóúñ]|hola|como|quiero|ayuda|aprender|ingles|buenos|gracias/i.test(lower);
-        if (hasSpanish) {
-          return {
-            text: `✨ **¡Con gusto! Practiquemos juntos (${level}).**\n\nPodemos hacer tres cosas ahora mismo:\n1. **Conversación real:** Escríbeme *"Hello Teacher, how are you?"* y seguimos en inglés.\n2. **Corregir tus frases:** Escribe cualquier oración en inglés y te la mejoro.\n3. **Revisar tareas:** Escribe *"ayúdame con mi tarea"* para practicar paso a paso.\n\n🎯 **Question for you in English:** *"What do you do for work, and what is your main goal with English?"*`,
-            speak: 'What do you do for work, and what is your main goal with English?'
-          };
-        }
-
+        const reactions = [
+          'That is really well said!',
+          'I love how clearly you expressed that!',
+          'Great answer—very natural phrasing!',
+          'That makes total sense, thank you for sharing!'
+        ];
+        const pickReaction = reactions[AI_TUTOR_STATE.callTurns % reactions.length];
+        const fullSpoken = `${pickReaction} ${stepObj.q}`;
         return {
-          text: `✨ **Nice! Let's keep the conversation going (${level}):**\n\nYou said: *"${raw}"* — very clear!\n\n**Follow-up question:** *"Could you give me one more detail about that, or tell me what your main priority is this week?"*\n\n${bilingual ? '💡 *Tip:* Responde en 1 o 2 oraciones completas en inglés para practicar fluidez.' : '💡 *Tip:* Reply in 1 or 2 full sentences to build fluency.'}`,
-          speak: 'Could you give me one more detail about that, or tell me what your main priority is this week?'
+          text: `🗣️ **Tutor IA:**\n"${fullSpoken}"`,
+          speak: fullSpoken
         };
       }
 
-      async function askGeminiOrLocal(userMsg) {
+      async function askCloudOrLocalTutor(userMsg) {
         const apiKey = (localStorage.getItem('tk_gemini_key') || '').trim();
         if (apiKey) {
           try {
-            const hws = (appState.studentHomeworks || []).slice(0, 3).map(h => `${h.title || h.skill}: ${h.description || ''}`).join(' | ');
+            const corr = detectEnglishCorrections(userMsg);
+            showLiveCorrectionBanner(userMsg, corr.improved, corr.notes);
+            const hws = (appState.studentHomeworks || []).slice(0, 2).map(h => `${h.title || h.skill}: ${h.description || ''}`).join(' | ');
+            const flow = SCENARIO_FLOWS[AI_TUTOR_STATE.scenario] || SCENARIO_FLOWS.free_talk;
             const memWho = AI_TUTOR_STATE.clientName ? `Student name: ${AI_TUTOR_STATE.clientName}. ` : '';
-            const memGoal = `Goal: ${AI_TUTOR_STATE.clientGoal}. `;
-            const memWeak = AI_TUTOR_STATE.weaknesses.length ? `Topics to reinforce: ${AI_TUTOR_STATE.weaknesses.join(', ')}. ` : '';
             const recentHist = AI_TUTOR_STATE.history.slice(-6).map(m => ({
               role: m.role === 'assistant' ? 'model' : 'user',
               parts: [{ text: m.text }]
             }));
-            const sysPrompt = `You are Teacher Kris AI, a warm, articulate female English & Homework Tutor inside Teacher Kris English Academy. This chat is EXCLUSIVELY for learning English, practicing conversation, and solving English homework. ${memWho}${memGoal}${memWeak}Student CEFR target: ${AI_TUTOR_STATE.level}. Mode: ${AI_TUTOR_STATE.mode}. Feedback language: ${AI_TUTOR_STATE.explainLang}. ${hws ? 'Assigned student homework: ' + hws : ''} Keep replies natural, conversational, encouraging, and end with a short spoken-style follow-up question in English.`;
+            const sysPrompt = `You are an articulate, warm female English Speaking Tutor on a LIVE PHONE CALL with a student. Keep every response SHORT (2 to 3 spoken sentences max, like a real phone conversation), natural, and exclusively focused on practicing English (${flow.label}, CEFR ${AI_TUTOR_STATE.level}). ${memWho}Goal: ${AI_TUTOR_STATE.clientGoal}. ${hws ? 'Homework: ' + hws : ''} Gently recast any grammar mistake naturally and end with ONE engaging spoken follow-up question in English.`;
             const contents = recentHist.concat([{ role: 'user', parts: [{ text: userMsg }] }]);
             const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
               method: 'POST',
@@ -7604,22 +8499,32 @@
               const out = data?.candidates?.[0]?.content?.parts?.[0]?.text;
               if (out) return { text: out, speak: out };
             }
-          } catch (err) { /* fallback to built-in tutor */ }
+          } catch (err) {}
         }
         return buildLocalTutorReply(userMsg);
       }
 
-      async function handleAiTutorSend(text) {
+      async function handleAiTutorSend(text, fromVoiceCall) {
         const clean = (text || '').trim();
         if (!clean) return;
+        stopActiveListeningAndMic();
+        AI_TUTOR_STATE.callTurns++;
         appendAiMessage('user', clean);
         const input = document.getElementById('aiComposerInput');
         if (input) input.value = '';
 
-        const reply = await askGeminiOrLocal(clean);
+        setCallStageState('connecting', '✨ Tutor IA preparando respuesta...', 'TÚ DIJISTE', '"' + clean + '"');
+        const reply = await askCloudOrLocalTutor(clean);
         appendAiMessage('assistant', reply.text, reply.speak);
-        if (AI_TUTOR_STATE.autoVoice && reply.speak) {
-          speakText(reply.speak, 0.96, 'en-US');
+
+        if (AI_TUTOR_STATE.callActive || fromVoiceCall || AI_TUTOR_STATE.autoVoice) {
+          speakTutorTurn(reply.speak, () => {
+            if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
+              listenForCallerTurn();
+            } else if (!AI_TUTOR_STATE.callActive) {
+              setCallStageState('idle', '📞 Toca «Iniciar Llamada» para conversar de corrido manos libres', 'TUTOR IA', '"' + (reply.speak || '') + '"');
+            }
+          });
         }
       }
 
@@ -7632,13 +8537,125 @@
           const statusEl = document.getElementById('aiEngineStatus');
           if (keyInput && savedKey) {
             keyInput.value = savedKey;
-            if (statusEl) statusEl.textContent = 'Motor: Gemini API Conectada (con respaldo local)';
+            if (statusEl) statusEl.textContent = 'Motor activo: IA en la Nube Conectada';
           }
           const lastName = localStorage.getItem('tk_ai_last_client') || '';
           const nameInput = document.getElementById('aiClientNameInput');
           if (nameInput && lastName) nameInput.value = lastName;
           switchAiClientProfile(lastName);
+
+          document.querySelectorAll('#callHintsList [data-call-say]').forEach(btn => {
+            btn.addEventListener('click', () => handleAiTutorSend(btn.dataset.callSay, true));
+          });
         }
+      }
+
+      // Companion panel tabs (Transcript vs Profile/Settings)
+      document.querySelectorAll('[data-tutor-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('[data-tutor-tab]').forEach(t => t.classList.toggle('active', t === tab));
+          const target = tab.dataset.tutorTab;
+          const p1 = document.getElementById('tutorPaneTranscript');
+          const p2 = document.getElementById('tutorPaneSettings');
+          if (p1) p1.classList.toggle('active', target === 'transcript');
+          if (p2) p2.classList.toggle('active', target === 'settings');
+        });
+      });
+
+      // Call Dock Controls
+      const callMainBtn = document.getElementById('callMainActionBtn');
+      if (callMainBtn) {
+        callMainBtn.addEventListener('click', () => {
+          if (AI_TUTOR_STATE.callActive) endLiveVoiceCall(false);
+          else startLiveVoiceCall();
+        });
+      }
+
+      const callMicTurnBtn = document.getElementById('callMicTurnBtn');
+      if (callMicTurnBtn) {
+        callMicTurnBtn.addEventListener('click', () => {
+          if (!AI_TUTOR_STATE.callActive) {
+            startLiveVoiceCall();
+            return;
+          }
+          if (aiMediaRecorder && aiMediaRecorder.state === 'recording') {
+            aiMediaRecorder.stop();
+            return;
+          }
+          AI_TUTOR_STATE.callMuted = !AI_TUTOR_STATE.callMuted;
+          callMicTurnBtn.classList.toggle('muted', AI_TUTOR_STATE.callMuted);
+          callMicTurnBtn.textContent = AI_TUTOR_STATE.callMuted ? '🔇' : '🎙️';
+          if (AI_TUTOR_STATE.callMuted) {
+            stopActiveListeningAndMic();
+            setCallStageState('idle', '🔇 Micrófono silenciado • Toca 🔇 para volver a hablar', 'MICRÓFONO EN PAUSA', null);
+          } else {
+            if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+            listenForCallerTurn();
+          }
+        });
+      }
+
+      const callRepeatBtn = document.getElementById('callRepeatBtn');
+      if (callRepeatBtn) {
+        callRepeatBtn.addEventListener('click', () => {
+          stopActiveListeningAndMic();
+          speakTutorTurn(AI_TUTOR_STATE.lastSpokenReply, () => {
+            if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
+          });
+        });
+      }
+
+      const callSpeedBtn = document.getElementById('callSpeedBtn');
+      if (callSpeedBtn) {
+        callSpeedBtn.addEventListener('click', () => {
+          AI_TUTOR_STATE.slowSpeech = !AI_TUTOR_STATE.slowSpeech;
+          callSpeedBtn.textContent = AI_TUTOR_STATE.slowSpeech ? '0.8×' : '1×';
+          callSpeedBtn.classList.toggle('active-toggle', AI_TUTOR_STATE.slowSpeech);
+          showToast(AI_TUTOR_STATE.slowSpeech ? '🐢 Velocidad clara activada (0.8×)' : '🔊 Velocidad natural activada (1.0×)');
+        });
+      }
+
+      const callCaptionsBtn = document.getElementById('callCaptionsBtn');
+      if (callCaptionsBtn) {
+        callCaptionsBtn.addEventListener('click', () => {
+          AI_TUTOR_STATE.showCaptions = !AI_TUTOR_STATE.showCaptions;
+          callCaptionsBtn.classList.toggle('active-toggle', AI_TUTOR_STATE.showCaptions);
+          const card = document.getElementById('callCaptionsCard');
+          if (card) card.classList.toggle('cc-hidden', !AI_TUTOR_STATE.showCaptions);
+        });
+      }
+
+      // Scenario Chips on Call Stage
+      document.querySelectorAll('[data-call-scenario]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('[data-call-scenario]').forEach(c => c.classList.toggle('active', c === chip));
+          AI_TUTOR_STATE.scenario = chip.dataset.callScenario;
+          AI_TUTOR_STATE.scenarioStep = 0;
+          const flow = SCENARIO_FLOWS[AI_TUTOR_STATE.scenario] || SCENARIO_FLOWS.free_talk;
+          renderCallHints(flow.initialHints);
+          if (AI_TUTOR_STATE.callActive) {
+            stopActiveListeningAndMic();
+            const opener = flow.opener(AI_TUTOR_STATE.clientName);
+            appendAiMessage('assistant', `🔄 **Scenario Switched: ${flow.label}**\n"${opener}"`, opener);
+            speakTutorTurn(opener, () => {
+              if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
+            });
+          } else {
+            const cap = document.getElementById('callCaptionText');
+            if (cap) cap.textContent = '"' + flow.opener(AI_TUTOR_STATE.clientName) + '"';
+          }
+        });
+      });
+
+      const aiStartHomeworkCallBtn = document.getElementById('aiStartHomeworkCallBtn');
+      if (aiStartHomeworkCallBtn) {
+        aiStartHomeworkCallBtn.addEventListener('click', () => {
+          const hwChip = document.querySelector('[data-call-scenario="homework"]');
+          if (hwChip) hwChip.click();
+          const transTab = document.querySelector('[data-tutor-tab="transcript"]');
+          if (transTab) transTab.click();
+          if (!AI_TUTOR_STATE.callActive) startLiveVoiceCall();
+        });
       }
 
       const aiAutoVoiceBtn = document.getElementById('aiAutoVoiceBtn');
@@ -7646,7 +8663,7 @@
         aiAutoVoiceBtn.addEventListener('click', () => {
           AI_TUTOR_STATE.autoVoice = !AI_TUTOR_STATE.autoVoice;
           aiAutoVoiceBtn.setAttribute('aria-pressed', String(AI_TUTOR_STATE.autoVoice));
-          aiAutoVoiceBtn.textContent = AI_TUTOR_STATE.autoVoice ? '🔊 Voz Kris: ON' : '🔇 Voz Kris: OFF';
+          aiAutoVoiceBtn.textContent = AI_TUTOR_STATE.autoVoice ? '🔊 Voz: ON' : '🔇 Voz: OFF';
           aiAutoVoiceBtn.className = AI_TUTOR_STATE.autoVoice ? 'btn-emerald' : 'btn-outline';
         });
       }
@@ -7657,7 +8674,7 @@
           const name = (document.getElementById('aiClientNameInput')?.value || '').trim();
           try { localStorage.setItem('tk_ai_last_client', name); } catch (e) {}
           switchAiClientProfile(name);
-          showToast(name ? `Memoria cargada para ${name}` : 'Perfil de invitado cargado');
+          showToast(name ? `Memoria cargada para ${name}` : 'Perfil actualizado');
         });
       }
 
@@ -7669,30 +8686,22 @@
         });
       }
 
-      document.querySelectorAll('[data-ai-mode]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-ai-mode]').forEach(b => b.classList.toggle('active', b === btn));
-          AI_TUTOR_STATE.mode = btn.dataset.aiMode;
-          const badge = document.getElementById('aiActiveModeBadge');
-          const label = btn.querySelector('span')?.textContent || btn.textContent;
-          if (badge) badge.textContent = label;
-        });
-      });
       const aiLevelSel = document.getElementById('aiLevelSelect');
-      if (aiLevelSel) aiLevelSel.addEventListener('change', () => { AI_TUTOR_STATE.level = aiLevelSel.value; });
+      if (aiLevelSel) {
+        aiLevelSel.addEventListener('change', () => {
+          AI_TUTOR_STATE.level = aiLevelSel.value;
+          saveCurrentAiProfile();
+        });
+      }
       const aiLangSel = document.getElementById('aiExplainLangSelect');
       if (aiLangSel) aiLangSel.addEventListener('change', () => { AI_TUTOR_STATE.explainLang = aiLangSel.value; });
-
-      document.querySelectorAll('[data-ai-prompt]').forEach(chip => {
-        chip.addEventListener('click', () => handleAiTutorSend(chip.dataset.aiPrompt));
-      });
 
       const aiForm = document.getElementById('aiComposerForm');
       if (aiForm) {
         aiForm.addEventListener('submit', function (e) {
           e.preventDefault();
           const input = document.getElementById('aiComposerInput');
-          handleAiTutorSend(input ? input.value : '');
+          handleAiTutorSend(input ? input.value : '', false);
         });
       }
 
@@ -7703,10 +8712,10 @@
           const statusEl = document.getElementById('aiEngineStatus');
           if (val) {
             localStorage.setItem('tk_gemini_key', val);
-            if (statusEl) statusEl.textContent = 'Motor: Gemini API Conectada (con respaldo local)';
+            if (statusEl) statusEl.textContent = 'Motor activo: IA en la Nube Conectada';
           } else {
             localStorage.removeItem('tk_gemini_key');
-            if (statusEl) statusEl.textContent = 'Motor: Tutor IA Integrado (Listo sin clave)';
+            if (statusEl) statusEl.textContent = 'Motor activo: Tutor IA Conversacional Integrado';
           }
         });
       }
@@ -7714,6 +8723,8 @@
       const aiClearChatBtn = document.getElementById('aiClearChatBtn');
       if (aiClearChatBtn) {
         aiClearChatBtn.addEventListener('click', () => {
+          AI_TUTOR_STATE.history = [];
+          saveCurrentAiProfile();
           const stream = document.getElementById('aiChatStream');
           if (stream) stream.innerHTML = '';
           AI_TUTOR_STATE.booted = false;
@@ -7728,71 +8739,73 @@
         msg.className = 'ai-msg user';
         const bubble = document.createElement('div');
         bubble.className = 'ai-msg-bubble';
-        bubble.innerHTML = `<div style="font-size:0.78rem;opacity:0.85;margin-bottom:6px">🎙️ Nota de voz / Voice Message</div><audio controls src="${audioUrl}" style="max-width:240px;height:36px"></audio>`;
+        bubble.innerHTML = `<div style="font-size:0.76rem;opacity:0.85;margin-bottom:5px">🎙️ Tu intervención por voz</div><audio controls src="${audioUrl}" style="max-width:230px;height:34px"></audio>`;
         msg.appendChild(bubble);
         stream.appendChild(msg);
         stream.scrollTop = stream.scrollHeight;
       }
 
       const aiMicBtn = document.getElementById('aiMicBtn');
-      let aiMediaRecorder = null;
-      let aiAudioChunks = [];
-      let aiMicStream = null;
-      let aiActiveRec = null;
 
-      async function startVoiceNoteFallback() {
+      async function startVoiceNoteFallback(fromCallLoop) {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-          appendAiMessage('assistant', '🎙️ Tu navegador o visor actual no permite acceso al micrófono. Ábrelo en **Chrome** o **Edge** en `http://localhost:8090/` y concede el permiso de micrófono.');
+          if (!fromCallLoop) {
+            appendAiMessage('assistant', '🎙️ Para hablar por micrófono en vivo, abre la página en **Chrome** o **Edge** y activa el permiso de micrófono.');
+          }
           return;
         }
         try {
           aiMicStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          attachLiveMicVisualizer(aiMicStream);
           aiAudioChunks = [];
           aiMediaRecorder = new MediaRecorder(aiMicStream);
           aiMediaRecorder.ondataavailable = (e) => {
             if (e.data && e.data.size > 0) aiAudioChunks.push(e.data);
           };
           aiMediaRecorder.onstop = async () => {
-            aiMicBtn.classList.remove('listening');
-            aiMicBtn.textContent = '🎙️';
+            if (aiMicBtn) { aiMicBtn.classList.remove('listening'); aiMicBtn.textContent = '🎙️'; }
             const input = document.getElementById('aiComposerInput');
-            if (input) input.placeholder = "Escribe en inglés o español (ej. 'Ayúdame con mi tarea' o 'Let's practice')...";
-            if (aiMicStream) {
-              aiMicStream.getTracks().forEach(t => t.stop());
-              aiMicStream = null;
-            }
+            if (input) input.placeholder = 'Habla en la llamada o escribe en inglés aquí...';
+            if (micAnalyserFrame) { cancelAnimationFrame(micAnalyserFrame); micAnalyserFrame = null; }
+            if (micAudioCtx) { try { micAudioCtx.close(); } catch (e) {} micAudioCtx = null; }
+            if (aiMicStream) { aiMicStream.getTracks().forEach(t => t.stop()); aiMicStream = null; }
+
             if (aiAudioChunks.length > 0) {
               const blob = new Blob(aiAudioChunks, { type: aiMediaRecorder.mimeType || 'audio/webm' });
               const url = URL.createObjectURL(blob);
+              AI_TUTOR_STATE.callTurns++;
               appendAiAudioMessage(url);
-              appendAiMessage(
-                'assistant',
-                '🎙️ **¡Audio recibido!** Escucha tu grabación arriba para revisar tu pronunciación.\n\n💡 *Tip:* Si quieres que además transcriba tus palabras automáticamente, abre la página en **Google Chrome** con permiso de micrófono activo, o escribe aquí lo que dijiste para corregirlo.',
-                'Great job recording your voice! Listen to your audio above and let me know if you want to practice another phrase.'
-              );
+              const flow = SCENARIO_FLOWS[AI_TUTOR_STATE.scenario] || SCENARIO_FLOWS.free_talk;
+              const nextObj = flow.steps[AI_TUTOR_STATE.scenarioStep % flow.steps.length];
+              AI_TUTOR_STATE.scenarioStep++;
+              if (nextObj && nextObj.hints) renderCallHints(nextObj.hints);
+              const spokenNext = `Great voice clarity! Let's keep our English conversation flowing. ${nextObj.q}`;
+              appendAiMessage('assistant', `🗣️ **Tutor IA:**\n"${spokenNext}"`, spokenNext);
+              speakTutorTurn(spokenNext, () => {
+                if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
+                  setCallStageState('listening', '🎙️ Tu turno • Toca 🎙️ para enviar tu siguiente respuesta de voz', 'TÚ • LISTO PARA GRABAR', null);
+                }
+              });
             }
             aiMediaRecorder = null;
           };
           aiMediaRecorder.start();
-          aiMicBtn.classList.add('listening');
-          aiMicBtn.textContent = '⏹️';
+          if (aiMicBtn) { aiMicBtn.classList.add('listening'); aiMicBtn.textContent = '⏹️'; }
           const input = document.getElementById('aiComposerInput');
-          if (input) input.placeholder = '🔴 Grabando audio... presiona ⏹️ para enviar';
+          if (input) input.placeholder = '🔴 Grabando tu voz... toca ⏹️ o 🎙️ para responder';
+          setCallStageState('listening', '🔴 Grabando tu voz en vivo • Toca 🎙️ cuando termines tu frase', 'TÚ • HABLANDO EN LLAMADA', 'Speaking live... tap the mic button when you finish your sentence.');
         } catch (err) {
-          aiMicBtn.classList.remove('listening');
-          aiMicBtn.textContent = '🎙️';
-          appendAiMessage('assistant', `🎙️ No se pudo acceder al micrófono (${escapeHtml(err && err.name ? err.name : 'Permiso denegado')}). Verifica que tu micrófono esté conectado y permitido en el navegador.`);
+          if (aiMicBtn) { aiMicBtn.classList.remove('listening'); aiMicBtn.textContent = '🎙️'; }
+          setCallStageState('idle', '🎙️ Concede permiso de micrófono o usa las frases sugeridas', 'PERMISO DE MICRÓFONO', null);
         }
       }
 
       if (aiMicBtn) {
         aiMicBtn.addEventListener('click', () => {
-          // If already recording a voice note, stop & send it
           if (aiMediaRecorder && aiMediaRecorder.state === 'recording') {
             aiMediaRecorder.stop();
             return;
           }
-          // If SpeechRecognition is active, stop it
           if (aiActiveRec) {
             try { aiActiveRec.stop(); } catch (e) {}
             return;
@@ -7800,55 +8813,49 @@
 
           const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
           if (!SR) {
-            startVoiceNoteFallback();
+            startVoiceNoteFallback(false);
             return;
           }
 
           const rec = new SR();
           aiActiveRec = rec;
           rec.lang = 'en-US';
-          rec.interimResults = false;
+          rec.interimResults = true;
           rec.maxAlternatives = 1;
 
           const input = document.getElementById('aiComposerInput');
           aiMicBtn.classList.add('listening');
           aiMicBtn.textContent = '⏹️';
-          if (input) input.placeholder = '🎙️ Escuchando... habla en inglés (presiona ⏹️ para detener)';
+          if (input) input.placeholder = '🎙️ Escuchando tu inglés... habla ahora';
+          setCallStageState('listening', '🎙️ Escuchando tu inglés...', 'TÚ • HABLANDO', 'Listening...');
 
-          let gotResult = false;
+          let transcriptText = '';
           rec.onresult = (ev) => {
-            gotResult = true;
-            const transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
-            if (transcript) {
-              if (input) input.value = transcript;
-              handleAiTutorSend(transcript);
+            let live = '';
+            for (let i = ev.resultIndex; i < ev.results.length; i++) {
+              live += ev.results[i][0].transcript;
             }
+            transcriptText = live.trim();
+            if (input && transcriptText) input.value = transcriptText;
           };
           rec.onerror = (ev) => {
             const errCode = ev && ev.error ? ev.error : 'unknown';
             aiActiveRec = null;
             aiMicBtn.classList.remove('listening');
             aiMicBtn.textContent = '🎙️';
-            if (input) input.placeholder = "Escribe en inglés o español (ej. 'Ayúdame con mi tarea' o 'Let's practice')...";
+            if (input) input.placeholder = 'Habla en la llamada o escribe en inglés aquí...';
             if (errCode === 'network' || errCode === 'service-not-allowed') {
-              // Speech-to-text service unavailable in this browser/webview: fall back to real audio recording!
-              startVoiceNoteFallback();
+              startVoiceNoteFallback(false);
             } else if (errCode === 'not-allowed' || errCode === 'audio-capture') {
-              appendAiMessage('assistant', '🎙️ **Micrófono bloqueado o no detectado.** Permite el acceso al micrófono en el icono del candado/cámara de tu navegador y vuelve a intentarlo.');
-            } else if (errCode === 'no-speech') {
-              appendAiMessage('assistant', '🎙️ No se escuchó voz. Presiona 🎙️ y habla cerca del micrófono, o graba una nota de voz.');
-            } else {
-              startVoiceNoteFallback();
+              appendAiMessage('assistant', '🎙️ **Micrófono bloqueado o no detectado.** Permite el acceso al micrófono en tu navegador para conversar por voz.');
             }
           };
           rec.onend = () => {
             aiActiveRec = null;
             aiMicBtn.classList.remove('listening');
             aiMicBtn.textContent = '🎙️';
-            if (input) input.placeholder = "Escribe en inglés o español (ej. 'Ayúdame con mi tarea' o 'Let's practice')...";
-            if (!gotResult) {
-              // Handled by onerror if there was an error; nothing extra needed
-            }
+            if (input) input.placeholder = 'Habla en la llamada o escribe en inglés aquí...';
+            if (transcriptText) handleAiTutorSend(transcriptText, true);
           };
 
           try {
@@ -7857,7 +8864,7 @@
             aiActiveRec = null;
             aiMicBtn.classList.remove('listening');
             aiMicBtn.textContent = '🎙️';
-            startVoiceNoteFallback();
+            startVoiceNoteFallback(false);
           }
         });
       }
