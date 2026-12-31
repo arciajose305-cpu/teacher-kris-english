@@ -9164,6 +9164,7 @@
       let vadIntervalTimer = null;
       let speechWatchdogTimer = null;
       let quietTurnStreak = 0;
+      let browserSttUnavailable = false;
 
       const CLOUD_VOICE_API = 'https://teacher-kris-voice.teacher-kris-ai.workers.dev';
       const tutorAudioPlayer = new Audio();
@@ -9955,12 +9956,77 @@
           let peakRms = 0.015;
           let calibSamples = [];
           let lastSpeechTime = Date.now();
+          let handledBySr = false;
           const turnStartTime = Date.now();
 
           setCallStageState('listening');
 
+          // Hybrid zero-neuron native SpeechRecognition (Chrome/Edge/Safari/mobile) alongside MediaRecorder + VAD
+          const SrCtor = !browserSttUnavailable ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
+          if (SrCtor) {
+            try {
+              const rec = new SrCtor();
+              rec.lang = 'es-US';
+              rec.continuous = false;
+              rec.interimResults = true;
+              aiActiveRec = rec;
+              let latestInterim = '';
+              rec.onresult = (evt) => {
+                if (!AI_TUTOR_STATE.callActive || AI_TUTOR_STATE.callMuted || handledBySr) return;
+                let finalText = '';
+                let interimText = '';
+                for (let i = evt.resultIndex; i < evt.results.length; i++) {
+                  const t = evt.results[i][0] ? evt.results[i][0].transcript : '';
+                  if (evt.results[i].isFinal) finalText += ' ' + t;
+                  else interimText += ' ' + t;
+                }
+                const combined = (finalText || interimText).trim();
+                if (combined) {
+                  latestInterim = combined;
+                  userHasSpoken = true;
+                  lastSpeechTime = Date.now();
+                }
+                if (finalText.trim().length > 0) {
+                  handledBySr = true;
+                  stopActiveListeningAndMic();
+                  handleAiTutorSend(finalText.trim(), true);
+                } else if (latestInterim) {
+                  if (srAutoSendTimer) clearTimeout(srAutoSendTimer);
+                  srAutoSendTimer = setTimeout(() => {
+                    if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted && !handledBySr && latestInterim.trim()) {
+                      handledBySr = true;
+                      const chosen = latestInterim.trim();
+                      stopActiveListeningAndMic();
+                      handleAiTutorSend(chosen, true);
+                    }
+                  }, 1150);
+                }
+              };
+              rec.onerror = (evt) => {
+                const code = evt && evt.error ? String(evt.error) : '';
+                if (code === 'network' || code === 'service-not-allowed' || code === 'not-allowed') {
+                  browserSttUnavailable = true;
+                }
+                if (aiActiveRec === rec) aiActiveRec = null;
+              };
+              rec.onend = () => {
+                if (aiActiveRec === rec) aiActiveRec = null;
+              };
+              rec.start();
+            } catch (srErr) {
+              browserSttUnavailable = true;
+            }
+          }
+
           mr.onstop = async () => {
+            if (handledBySr) return;
             if (vadIntervalTimer) { clearInterval(vadIntervalTimer); vadIntervalTimer = null; }
+            if (srAutoSendTimer) { clearTimeout(srAutoSendTimer); srAutoSendTimer = null; }
+            if (aiActiveRec) {
+              const r = aiActiveRec;
+              aiActiveRec = null;
+              try { r.onend = null; r.onerror = null; r.onresult = null; r.stop(); } catch (e) {}
+            }
             const capturedChunks = aiAudioChunks.slice();
             aiAudioChunks = [];
             const mime = mr.mimeType || 'audio/webm';
@@ -9989,6 +10055,7 @@
                   level: AI_TUTOR_STATE.level,
                   clientName: AI_TUTOR_STATE.clientName,
                   clientGoal: AI_TUTOR_STATE.clientGoal,
+                  currentTargetEnglish: AI_TUTOR_STATE.currentTargetEnglish || '',
                   history: recentHist
                 })
               });
@@ -10004,19 +10071,19 @@
                 }
               }
 
-              quietTurnStreak++;
-              if (quietTurnStreak >= 2 && voiceFrames >= 10) {
+              if (userHasSpoken && voiceFrames >= 3) {
                 quietTurnStreak = 0;
-                const helpEs = '¡Hola! Te escucho un poquito bajito, ¿puedes acercarte un poco al micrófono y decirme la frase en inglés que ves en pantalla?';
-                playDualNeuralTurn({ spanishCoach: helpEs }, () => {
-                  if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
-                });
+                handleAiTutorSend(AI_TUTOR_STATE.currentTargetEnglish || 'Hi! I am ready to practice English.', true);
                 return;
               }
               if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
                 listenForCallerTurn();
               }
             } catch (err) {
+              if (AI_TUTOR_STATE.callActive && userHasSpoken && voiceFrames >= 3) {
+                handleAiTutorSend(AI_TUTOR_STATE.currentTargetEnglish || 'Hi! I am ready to practice English.', true);
+                return;
+              }
               if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
                 listenForCallerTurn();
               }
@@ -10044,7 +10111,7 @@
               noiseFloor = Math.min(0.024, Math.max(0.0025, avg * 1.45));
             }
 
-            const startThreshold = Math.max(0.0068, noiseFloor * 1.7 + 0.003);
+            const startThreshold = Math.max(0.0052, noiseFloor * 1.55 + 0.0022);
             const activeThreshold = userHasSpoken
               ? Math.max(startThreshold * 0.85, Math.min(0.032, peakRms * 0.28))
               : startThreshold;
@@ -10054,10 +10121,10 @@
               voiceFrames++;
               if (rms > peakRms) peakRms = rms;
               lastSpeechTime = now;
-              if (voiceFrames >= 3 && !userHasSpoken) {
+              if (voiceFrames >= 2 && !userHasSpoken) {
                 userHasSpoken = true;
               }
-            } else if (userHasSpoken && (now - lastSpeechTime >= 900)) {
+            } else if (userHasSpoken && (now - lastSpeechTime >= 850)) {
               clearInterval(vadIntervalTimer);
               vadIntervalTimer = null;
               try { aiMediaRecorder.stop(); } catch (e) {}
@@ -10985,7 +11052,7 @@
           });
           if (res.ok) {
             const data = await res.json();
-            if (data && data.ok && (data.englishPractice || data.spanishCoach)) {
+            if (data && data.ok && (data.targetEnglishToSay || data.tutorSpanishVoice || data.englishPractice || data.spanishCoach)) {
               renderCloudTutorTurn(clean, data, fromVoiceCall);
               return;
             }
