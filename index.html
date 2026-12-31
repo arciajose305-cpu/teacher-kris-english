@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Teacher Kris English — Interactive Academy, Level Tests &amp; Live Agenda</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%2316a34a%22/><path d=%22M9 17l5 5 9-11%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223.5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/></svg>">
-  <meta name="description" content="Learn English with Teacher Kris. Take an official English-only CEFR level test, receive a detailed report by email, and schedule personalized courses or tutoring." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230b192c'/%3E%3Cstop offset='60%25' stop-color='%23166ea0'/%3E%3Cstop offset='100%25' stop-color='%23138262'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='44' height='44' rx='13' fill='url(%23g)' stroke='%23f5b942' stroke-width='2.2'/%3E%3Cpath d='M12 31c4.5-2 8.2-2 12 0 3.8-2 7.5-2 12 0V19c-4.5-2-8.2-2-12 0-3.8-2-7.5-2-12 0v12z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M24 19v12' stroke='%23f5b942' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M17 14c2.4-2.5 4.8-2.5 7 0 2.2-2.5 4.6-2.5 7 0' fill='none' stroke='%235eead4' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M36 9.5l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z' fill='%23fde047'/%3E%3C/svg%3E">
+  <meta name="description" content="Learn English with Teacher Kris. Take an official English-only CEFR level test, practice fluently with Tutor IA, receive a detailed report by email, and schedule personalized courses or tutoring." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* ============================================================
        EXECUTIVE & EDITORIAL COLOR SYSTEM
@@ -53,16 +53,16 @@
       --wa-dark: #0a5249;
 
       /* Refined Layered Ambient Surfaces */
-      --bg-page: radial-gradient(circle at 86% 6%, rgba(196, 228, 248, 0.72) 0%, transparent 44%),
-                 radial-gradient(circle at 12% 90%, rgba(202, 240, 226, 0.65) 0%, transparent 46%),
-                 radial-gradient(circle at 50% 38%, rgba(254, 243, 214, 0.38) 0%, transparent 56%),
-                 linear-gradient(180deg, #f8fafd 0%, #eef3f8 100%);
+      --bg-page: radial-gradient(circle at 88% 4%, rgba(186, 224, 248, 0.78) 0%, transparent 42%),
+                 radial-gradient(circle at 8% 88%, rgba(190, 238, 220, 0.68) 0%, transparent 46%),
+                 radial-gradient(circle at 52% 36%, rgba(254, 242, 212, 0.42) 0%, transparent 56%),
+                 linear-gradient(180deg, #f9fbfd 0%, #edf2f8 100%);
       --surface: #ffffff;
       --surface-soft: #f6f9fc;
       --surface-tint: #ecf1f6;
       --ink-strong: #0e1a2b;
-      --ink-body: #35475c;
-      --ink-muted: #627488;
+      --ink-body: #33465c;
+      --ink-muted: #5b6f85;
       --line-soft: rgba(15, 29, 48, 0.085);
       --line-med: rgba(15, 29, 48, 0.16);
 
@@ -73,8 +73,9 @@
       --shadow-card: 0 14px 38px rgba(12, 24, 42, 0.065), 0 2px 8px rgba(12, 24, 42, 0.03);
       --shadow-lift: 0 24px 52px rgba(12, 24, 42, 0.12), 0 6px 16px rgba(12, 24, 42, 0.045);
 
-      --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
-      --font-serif: 'Cormorant Garamond', 'Fraunces', Georgia, serif;
+      --font-display: 'Outfit', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-kids: 'Fredoka', 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
       --font-sans: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
       --text-scale: 1;
@@ -91,10 +92,11 @@
       margin: 0;
       padding: 0;
       font-family: var(--font-sans);
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       background: var(--bg-page);
       background-attachment: fixed;
       color: var(--ink-strong);
-      line-height: 1.68;
+      line-height: 1.66;
       min-height: 100vh;
       width: 100%;
       overflow-x: clip;
@@ -102,17 +104,19 @@
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      transition: background 0.45s ease;
     }
 
     h1, h2, h3, h4 {
       margin: 0;
       font-family: var(--font-display);
       color: var(--ink-strong);
-      letter-spacing: -0.028em;
-      line-height: 1.2;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
       font-weight: 800;
+      text-wrap: balance;
     }
-    p { margin: 0; color: var(--ink-body); }
+    p { margin: 0; color: var(--ink-body); text-wrap: pretty; }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
     img { max-width: 100%; display: block; }
@@ -1245,22 +1249,22 @@
       right: 260px;
       bottom: 20px;
       z-index: 250;
-      max-width: 720px;
-      background: rgba(22, 36, 54, 0.96);
+      max-width: 650px;
+      background: rgba(15, 29, 48, 0.96);
       backdrop-filter: blur(12px);
       color: #f1f5f9;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      padding: 15px 20px;
+      border-radius: 16px;
+      padding: 12px 16px;
       box-shadow: 0 20px 48px rgba(10, 20, 34, 0.34);
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
     .cookie-banner.show { display: flex; flex-wrap: wrap; animation: softFade 0.25s ease; }
-    .cookie-copy { flex: 1 1 280px; font-size: 0.82rem; line-height: 1.5; color: #dbe5f0; }
-    .cookie-copy strong { color: #ffffff; display: block; font-size: 0.9rem; margin-bottom: 3px; }
+    .cookie-copy { flex: 1 1 250px; font-size: 0.79rem; line-height: 1.42; color: #dbe5f0; }
+    .cookie-copy strong { color: #ffffff; display: block; font-size: 0.85rem; margin-bottom: 2px; }
     .cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; align-items: center; }
     .cookie-btn-accept {
       background: var(--emerald); color: #ffffff; border: none; border-radius: 10px;
@@ -1943,7 +1947,6 @@
     }
 
     /* ============================================================
-    /* ============================================================
        TUTOR IA — LIVE PHONE / VOICE CALL STUDIO (#view-aitutor)
        (WITH KIDS EDITION & EXECUTIVE ADULT/CORPORATE EDITION)
        ============================================================ */
@@ -2599,9 +2602,667 @@
       .ai-chat-main { min-height: 520px; }
       .ai-chat-stream { max-height: 360px; }
     }
+
+    /* ============================================================
+       BESPOKE SVG LOGO & WORDMARK
+       ============================================================ */
+    .tk-brand-mark {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(19, 130, 98, 0.28));
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .brand-logo:hover .tk-brand-mark {
+      transform: scale(1.06) rotate(-2deg);
+    }
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.05;
+      text-align: left;
+    }
+    .brand-wordmark strong {
+      font-family: var(--font-display);
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+    }
+    .brand-wordmark small {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94e2c9;
+      margin-top: 2px;
+    }
+
+    /* ============================================================
+       TOP VIEW TRANSITION BAR & IMMERSIVE TUTOR IA THEME
+       ============================================================ */
+    .view-transition-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0;
+      opacity: 0;
+      z-index: 999;
+      pointer-events: none;
+      background: linear-gradient(90deg, #138262 0%, #38bdf8 55%, #f5b942 100%);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+    }
+    .view-transition-bar.is-running {
+      animation: tkTopSweep 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes tkTopSweep {
+      0% { width: 0; opacity: 1; }
+      65% { width: 88%; opacity: 1; }
+      100% { width: 100%; opacity: 0; }
+    }
+    .view-panel.active > * {
+      animation: tkStaggerRise 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .view-panel.active > *:nth-child(2) { animation-delay: 0.05s; }
+    .view-panel.active > *:nth-child(3) { animation-delay: 0.10s; }
+    .view-panel.active > *:nth-child(4) { animation-delay: 0.14s; }
+    .view-panel.active > *:nth-child(5) { animation-delay: 0.18s; }
+    @keyframes tkStaggerRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    body.theme-aitutor {
+      background:
+        radial-gradient(circle at 15% 18%, rgba(19, 130, 98, 0.18) 0%, transparent 46%),
+        radial-gradient(circle at 86% 12%, rgba(22, 110, 160, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 75% 88%, rgba(223, 145, 28, 0.10) 0%, transparent 46%),
+        linear-gradient(180deg, #0b1627 0%, #0f1f36 45%, #e9f0f7 45.2%, #eef4f9 100%);
+      background-attachment: fixed;
+    }
+    body.theme-aitutor .navbar {
+      background: rgba(8, 17, 31, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(94, 234, 212, 0.18);
+    }
+    body.theme-aitutor .advisor-ribbon {
+      background: linear-gradient(90deg, rgba(12, 26, 46, 0.96) 0%, rgba(15, 42, 62, 0.96) 58%, rgba(14, 52, 50, 0.96) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    body.theme-aitutor .advisor-badge { color: #5eead4; }
+    body.theme-aitutor .advisor-text { color: #e2e8f0; }
+
+    /* ============================================================
+       RESPONSIVE NAVBAR FIX (1280px EN & ES SINGLE ROW)
+       ============================================================ */
+    .btn-admin-nav { white-space: nowrap; }
+    @media (max-width: 1340px) {
+      .navbar-inner { gap: 8px; padding: 0 14px; }
+      .nav-btn { padding: 7px 8px; font-size: 0.78rem; }
+      .nav-actions { gap: 6px; }
+      .lang-pill-btn { padding: 4px 8px; font-size: 0.72rem; }
+      .a11y-btn { padding: 4px 6px; font-size: 0.7rem; }
+      .btn-admin-nav { padding: 5px 9px; font-size: 0.76rem; }
+      .brand-wordmark strong { font-size: 1.04rem; }
+    }
+    @media (max-width: 1080px) {
+      .a11y-group { display: none; }
+    }
+
+    /* ============================================================
+       DIDACTIC KEYWORD BRIDGES (BETWEEN HOME SECTIONS)
+       ============================================================ */
+    .didactic-bridge {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(15, 29, 48, 0.08);
+      border-radius: 22px;
+      padding: 18px 22px;
+      margin: 22px 0;
+      box-shadow: 0 10px 28px rgba(12, 24, 42, 0.045);
+    }
+    .didactic-bridge-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .didactic-bridge-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ocean);
+    }
+    .didactic-bridge-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .kw-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .kw-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 1px solid #d5e2ee;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f9fd 100%);
+      color: var(--ink-strong);
+      font-size: 0.84rem;
+      text-align: left;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .kw-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald);
+      box-shadow: 0 8px 18px rgba(19, 130, 98, 0.12);
+    }
+    .kw-chip strong {
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      color: var(--navy);
+      display: block;
+      line-height: 1.15;
+    }
+    .kw-chip small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .kw-chip-audio {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--emerald-light);
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      flex-shrink: 0;
+    }
+
+    .didactic-path-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      position: relative;
+    }
+    .didactic-step-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
+      border: 1.5px solid #dbe5f0;
+      border-radius: 16px;
+      padding: 14px 15px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .didactic-step-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ocean);
+      box-shadow: 0 12px 24px rgba(22, 110, 160, 0.11);
+    }
+    .didactic-step-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: 0.06em;
+    }
+    .didactic-step-card strong {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      color: var(--navy);
+    }
+    .didactic-step-card span {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.38;
+    }
+    .phrase-bridge-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .phrase-capsule {
+      background: linear-gradient(145deg, #0f1d30 0%, #153452 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      border-radius: 14px;
+      padding: 11px 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .phrase-capsule:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 29, 48, 0.22);
+      border-color: #5eead4;
+    }
+    .phrase-capsule strong {
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+    .phrase-capsule small {
+      font-size: 0.71rem;
+      color: #99f6e4;
+      font-weight: 600;
+    }
+    @media (max-width: 1040px) {
+      .didactic-path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .phrase-bridge-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .didactic-path-grid, .phrase-bridge-row { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       KIDS EDITION UPGRADES (FREDOKA + MILESTONES + FLASHCARDS)
+       ============================================================ */
+    #view-kids h2, #view-kids h3, #view-kids h4, #view-kids .kids-star-pill, #view-kids .kids-flash-en {
+      font-family: var(--font-kids);
+      letter-spacing: -0.01em;
+    }
+    .kids-milestone-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #f0f9ff 100%);
+      border: 2px solid #fde047;
+      border-radius: 20px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.12);
+    }
+    .kids-milestone-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      color: #78350f;
+      font-size: 0.92rem;
+    }
+    .kids-milestone-track {
+      height: 14px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .kids-milestone-fill {
+      height: 100%;
+      width: 6%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b 0%, #10b981 55%, #0284c7 100%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kids-milestone-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    .kids-milestone-labels .reached { color: #059669; }
+
+    .kids-flashcards-box {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-top: 5px solid #ec4899;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 32px rgba(236, 72, 153, 0.10);
+    }
+    .kids-fc-cats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .kids-fc-cat {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+    .kids-fc-cat.active {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(236, 72, 153, 0.25);
+    }
+    .kids-fc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kids-flash-card {
+      background: linear-gradient(180deg, #fffdf7 0%, #f0f9ff 100%);
+      border: 2px solid #fde68a;
+      border-radius: 20px;
+      padding: 16px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+    }
+    .kids-flash-card:hover {
+      transform: translateY(-3px);
+      border-color: #38bdf8;
+      box-shadow: 0 12px 22px rgba(2, 132, 199, 0.14);
+    }
+    .kids-flash-card.flipped {
+      background: linear-gradient(180deg, #ecfdf5 0%, #fef9c3 100%);
+      border-color: #10b981;
+    }
+    .kids-flash-emoji { font-size: 2.3rem; line-height: 1.1; }
+    .kids-flash-en { font-size: 1.2rem; font-weight: 700; color: #0f1d30; }
+    .kids-flash-phon { font-family: var(--font-mono); font-size: 0.72rem; color: #7c3aed; }
+    .kids-flash-es { font-size: 0.82rem; font-weight: 700; color: #047857; }
+    .kids-flash-ex { font-size: 0.76rem; color: #475569; font-style: italic; }
+    .kids-fc-audio-row { display: flex; justify-content: center; gap: 6px; margin-top: 4px; }
+    .kids-fc-audio-btn {
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      color: #0f1d30;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .kids-fc-audio-btn:hover { background: #e0f2fe; border-color: #0284c7; }
+    @media (max-width: 820px) { .kids-fc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .kids-fc-grid { grid-template-columns: 1fr; } }
+
+    /* ============================================================
+       ADULT & CORPORATE UPGRADES (SPOTLIGHT + ROI ESTIMATOR)
+       ============================================================ */
+    button.exec-industry-pill {
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    button.exec-industry-pill:hover {
+      border-color: #0f3d5e;
+      background: #e8f1f8;
+      color: #0f1d30;
+    }
+    button.exec-industry-pill.active {
+      background: #0f1d30;
+      color: #fde68a;
+      border-color: #0f1d30;
+      box-shadow: 0 6px 14px rgba(15, 29, 48, 0.18);
+    }
+    .exec-industry-spotlight {
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #0f3d5e;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin: -10px 0 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: 20px;
+      align-items: center;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    }
+    .exec-spot-phrases {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .exec-spot-phrase {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #d5dfe9;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.83rem;
+      color: #0f1d30;
+      font-weight: 600;
+    }
+    .exec-team-estimator {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #d97706;
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    }
+    .exec-est-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 20px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    .exec-est-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .exec-est-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .exec-est-btn.active {
+      background: #0f1d30;
+      border-color: #0f1d30;
+      color: #fcd34d;
+    }
+    .exec-est-summary {
+      background: linear-gradient(135deg, #0f1d30 0%, #153452 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1px solid rgba(252, 211, 77, 0.3);
+    }
+    .exec-est-summary h4 { color: #fcd34d; font-size: 1.05rem; margin-bottom: 6px; }
+    .exec-est-summary p { color: #cbd5e1; font-size: 0.83rem; margin-bottom: 10px; }
+    @media (max-width: 900px) {
+      .exec-industry-spotlight, .exec-est-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       LEARNA AI–STYLE TUTOR IA UPGRADES
+       ============================================================ */
+    .call-persona-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      z-index: 2;
+    }
+    .call-persona-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      transition: all 0.16s ease;
+    }
+    .call-persona-pill:hover { background: rgba(255, 255, 255, 0.16); }
+    .call-persona-pill.active {
+      background: rgba(245, 185, 66, 0.22);
+      border-color: #f5b942;
+      color: #fef08a;
+    }
+    .call-scenario-goal {
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      font-size: 0.75rem;
+      color: #99f6e4;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      z-index: 2;
+    }
+    .learna-stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: linear-gradient(90deg, #f8fafc 0%, #eff6ff 100%);
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
+    .learna-stat-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .learna-stat-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .learna-stat-chip.streak { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+    .learna-stat-chip.accuracy { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .learna-notebook-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #0f1d30;
+      color: #ffffff;
+      border: none;
+      font-size: 0.73rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .learna-notebook-btn:hover { background: #166ea0; }
+
+    .learna-diff-card {
+      margin-top: 6px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #1e293b;
+      max-width: 100%;
+    }
+    .learna-diff-card.clean {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+      padding: 5px 10px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .learna-diff-said { color: #b91c1c; text-decoration: line-through; }
+    .learna-diff-better { color: #047857; font-weight: 800; }
+    .learna-diff-why { color: #78350f; margin-top: 3px; font-size: 0.74rem; }
+    .ai-translate-box {
+      margin-top: 6px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: #eef6ff;
+      border: 1px solid #bfdbfe;
+      font-size: 0.79rem;
+      color: #1e3a8a;
+      line-height: 1.45;
+    }
+    .call-hint-wrap {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .call-hint-wrap .call-hint-pill {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 6px 10px;
+    }
+    .call-hint-audio {
+      border: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #7dd3fc;
+      padding: 0 9px;
+      font-size: 0.76rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+    .call-hint-audio:hover { background: rgba(56, 189, 248, 0.25); color: #ffffff; }
+    .mistake-entry-card {
+      background: #f8fafc;
+      border: 1px solid #dbe4ef;
+      border-left: 4px solid #f59e0b;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      line-height: 1.48;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .view-transition-bar.is-running { animation: none; }
+      .view-panel.active > * { animation: none; }
+    }
   </style>
 </head>
 <body>
+  <div class="view-transition-bar" id="viewTransitionBar" aria-hidden="true"></div>
 
   <noscript>
     <div class="noscript-alert">
@@ -2614,11 +3275,29 @@
        ============================================================ -->
   <header class="navbar">
     <div class="navbar-inner">
-      <button type="button" class="brand-logo" data-go-view="home">
-        <span class="brand-check" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      <button type="button" class="brand-logo" data-go-view="home" aria-label="Teacher Kris English Academy — Home">
+        <svg class="tk-brand-mark" viewBox="0 0 48 48" role="img" aria-label="Teacher Kris English Academy logo">
+          <defs>
+            <linearGradient id="tkLogoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0b192c"/>
+              <stop offset="58%" stop-color="#166ea0"/>
+              <stop offset="100%" stop-color="#138262"/>
+            </linearGradient>
+            <linearGradient id="tkLogoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="100%" stop-color="#e59a1e"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#tkLogoBg)" stroke="url(#tkLogoGold)" stroke-width="2.1"/>
+          <path d="M12.5 31.5c4.2-1.8 7.8-1.8 11.5 0 3.7-1.8 7.3-1.8 11.5 0V19.2c-4.2-1.8-7.8-1.8-11.5 0-3.7-1.8-7.3-1.8-11.5 0v12.3z" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M24 19.2v12.3" stroke="url(#tkLogoGold)" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M16.5 14.2c2.5-2.6 5-2.6 7.5 0 2.5-2.6 5-2.6 7.5 0" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M35.8 9.2l1.2 2.9 2.9 1.2-2.9 1.2-1.2 2.9-1.2-2.9-2.9-1.2 2.9-1.2z" fill="url(#tkLogoGold)"/>
+        </svg>
+        <span class="brand-wordmark">
+          <strong>Teacher Kris</strong>
+          <small data-i18n="brandSub">English Academy</small>
         </span>
-        <span>Teacher Kris</span>
       </button>
 
       <ul class="nav-links" id="navLinks">
@@ -2716,6 +3395,35 @@
           </div>
         </div>
 
+        <div class="didactic-bridge" id="didacticBridge1" aria-label="Key fluency concepts">
+          <div class="didactic-bridge-head">
+            <span class="didactic-bridge-eyebrow" data-i18n="br1Tag">✨ Key Fluency Concepts</span>
+            <span class="didactic-bridge-hint" data-i18n="brAudioHint">Tap any phrase to hear pronunciation 🔊</span>
+          </div>
+          <div class="kw-chip-row">
+            <button type="button" class="kw-chip" data-speak-phrase="Fluency means speaking smoothly and naturally without long pauses.">
+              <span class="kw-chip-audio" aria-hidden="true">🔊</span>
+              <span><strong>Fluency</strong><small data-i18n="kw1Gloss">Speak naturally &amp; smoothly</small></span>
+            </button>
+            <button type="button" class="kw-chip" data-speak-phrase="Active listening helps you understand real conversations.">
+              <span class="kw-chip-audio" aria-hidden="true">🔊</span>
+              <span><strong>Active Listening</strong><small data-i18n="kw2Gloss">Train your ear for real speech</small></span>
+            </button>
+            <button type="button" class="kw-chip" data-speak-phrase="Phrasal verbs like look forward to make your English sound native.">
+              <span class="kw-chip-audio" aria-hidden="true">🔊</span>
+              <span><strong>Phrasal Verbs</strong><small data-i18n="kw3Gloss">Everyday native expressions</small></span>
+            </button>
+            <button type="button" class="kw-chip" data-speak-phrase="Clear pronunciation builds confidence in every meeting.">
+              <span class="kw-chip-audio" aria-hidden="true">🔊</span>
+              <span><strong>Pronunciation</strong><small data-i18n="kw4Gloss">Rhythm, stress &amp; clarity</small></span>
+            </button>
+            <button type="button" class="kw-chip" data-speak-phrase="The CEFR standard measures English from A0 starter to C1 advanced.">
+              <span class="kw-chip-audio" aria-hidden="true">🔊</span>
+              <span><strong>CEFR Standard</strong><small data-i18n="kw5Gloss">Global scale A0 to C1</small></span>
+            </button>
+          </div>
+        </div>
+
         <div class="track-cards-header">
           <h2 data-i18n="trackTitle">Choose Your Edition: Kids or Adults &amp; Corporate</h2>
           <p data-i18n="trackSub">Each edition transforms the page theme, colors, interactive games, and English-only tests for its audience.</p>
@@ -2739,6 +3447,35 @@
             </div>
             <span class="track-cta" data-i18n="adultCardCta">Enter Adult &amp; Corporate →</span>
           </button>
+        </div>
+
+        <div class="didactic-bridge" id="didacticBridge2" aria-label="4-step learning methodology">
+          <div class="didactic-bridge-head">
+            <span class="didactic-bridge-eyebrow" data-i18n="br2Tag">🧭 4-Step Didactic Path</span>
+            <span class="didactic-bridge-hint" data-i18n="br2Hint">Tap any step to jump straight in →</span>
+          </div>
+          <div class="didactic-path-grid">
+            <button type="button" class="didactic-step-card" data-go-view="section1">
+              <span class="didactic-step-num">01 • DIAGNOSE</span>
+              <strong data-i18n="br2S1T">CEFR Level Test</strong>
+              <span data-i18n="br2S1D">Measure your real A0–C1 level in English.</span>
+            </button>
+            <button type="button" class="didactic-step-card" data-go-view="aitutor">
+              <span class="didactic-step-num">02 • SPEAK FLUIDLY</span>
+              <strong data-i18n="br2S2T">Tutor IA Voice Call</strong>
+              <span data-i18n="br2S2D">Practice hands-free with instant corrections.</span>
+            </button>
+            <button type="button" class="didactic-step-card" data-go-view="section4">
+              <span class="didactic-step-num">03 • TRAIN 6 SKILLS</span>
+              <strong data-i18n="br2S3T">Practice Hub</strong>
+              <span data-i18n="br2S3D">Strengthen listening, grammar &amp; vocabulary.</span>
+            </button>
+            <button type="button" class="didactic-step-card" data-go-view="section2">
+              <span class="didactic-step-num">04 • LIVE 1-ON-1 CLASS</span>
+              <strong data-i18n="br2S4T">Live Agenda</strong>
+              <span data-i18n="br2S4D">Reserve your personalized class with Teacher Kris.</span>
+            </button>
+          </div>
         </div>
 
         <div class="home-grid-header">
@@ -2802,6 +3539,35 @@
               <span class="section-card-cta" data-i18n="s4Cta">Open Practice Hub →</span>
             </div>
           </button>
+        </div>
+
+        <div class="didactic-bridge" id="didacticBridge3" aria-label="Essential real-life phrases">
+          <div class="didactic-bridge-head">
+            <span class="didactic-bridge-eyebrow" data-i18n="br3Tag">💬 Essential Real-Life Phrases</span>
+            <span class="didactic-bridge-hint" data-i18n="brAudioHint">Tap any phrase to hear pronunciation 🔊</span>
+          </div>
+          <div class="phrase-bridge-row" id="bridgePhrasesRow">
+            <button type="button" class="phrase-capsule" data-speak-phrase="Could you repeat that slowly, please?">
+              <strong>“Could you repeat that slowly?”</strong>
+              <small data-i18n="ph1Gloss">¿Puedes repetirlo despacio?</small>
+            </button>
+            <button type="button" class="phrase-capsule" data-speak-phrase="I would like to schedule a meeting for tomorrow.">
+              <strong>“I’d like to schedule a meeting.”</strong>
+              <small data-i18n="ph2Gloss">Quisiera agendar una reunión.</small>
+            </button>
+            <button type="button" class="phrase-capsule" data-speak-phrase="Let me think for a second.">
+              <strong>“Let me think for a second.”</strong>
+              <small data-i18n="ph3Gloss">Déjame pensar un segundo.</small>
+            </button>
+            <button type="button" class="phrase-capsule" data-speak-phrase="That makes complete sense!">
+              <strong>“That makes complete sense!”</strong>
+              <small data-i18n="ph4Gloss">¡Tiene todo el sentido!</small>
+            </button>
+            <button type="button" class="phrase-capsule" data-speak-phrase="Thank you for your patience and guidance.">
+              <strong>“Thank you for your patience.”</strong>
+              <small data-i18n="ph5Gloss">Gracias por tu paciencia.</small>
+            </button>
+          </div>
         </div>
 
         <div class="visa-home-strip">
@@ -3394,6 +4160,38 @@
           </div>
         </div>
 
+        <div class="kids-milestone-box" id="kidsMilestoneBox">
+          <div class="kids-milestone-top">
+            <span id="kidsMilestoneBadge">🥉 Explorer Level • 0 ★</span>
+            <span id="kidsMilestoneNext" style="color:#0284c7">10 ★ to unlock Rising Star!</span>
+          </div>
+          <div class="kids-milestone-track">
+            <div class="kids-milestone-fill" id="kidsMilestoneFill"></div>
+          </div>
+          <div class="kids-milestone-labels">
+            <span id="kidsMs1" class="reached">🌱 Explorer (0★)</span>
+            <span id="kidsMs2">⭐ Rising Star (10★)</span>
+            <span id="kidsMs3">🏆 Champion (25★)</span>
+          </div>
+        </div>
+
+        <div class="kids-flashcards-box notranslate" id="kidsFlashcardsBox" translate="no" lang="en">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+            <div>
+              <span style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#db2777" data-i18n="kidsFcTag">🔊 TALKING FLASHCARDS &amp; PHONICS</span>
+              <h3 style="font-size:1.3rem;margin:2px 0 0;color:#0f1d30" data-i18n="kidsFcTitle">Tap, Listen &amp; Say It Out Loud!</h3>
+            </div>
+            <button type="button" class="btn-amber" style="border-radius:999px;padding:8px 15px;font-size:0.83rem" id="kidsMoreCardsBtn">🎲 More Cards (+1 ★)</button>
+          </div>
+          <div class="kids-fc-cats" id="kidsFcCats">
+            <button type="button" class="kids-fc-cat active" data-fc-cat="phonics">🔤 Phonics A–Z</button>
+            <button type="button" class="kids-fc-cat" data-fc-cat="animals">🐾 Animals</button>
+            <button type="button" class="kids-fc-cat" data-fc-cat="colors_numbers">🎨 Colors &amp; Numbers</button>
+            <button type="button" class="kids-fc-cat" data-fc-cat="phrases">✨ Magic Phrases</button>
+          </div>
+          <div class="kids-fc-grid" id="kidsFcGrid"></div>
+        </div>
+
         <div class="view-heading-center" style="margin-bottom:16px">
           <h3 style="font-size:1.35rem;color:#7c3aed" data-i18n="kidsGamesTitle">🎮 Didactic Kids Practice Games (English Only)</h3>
           <p style="color:#475569;font-size:0.92rem" data-i18n="kidsGamesSub">Pick a colorful topic below to play! Every round gives you fresh questions.</p>
@@ -3555,13 +4353,23 @@
         <div class="exec-industries-strip">
           <span class="exec-industries-label" data-i18n="execIndustriesLabel">Industry-Specific Tracks</span>
           <div class="exec-industry-pills">
-            <span class="exec-industry-pill" data-i18n="execInd1">Finance &amp; Banking</span>
-            <span class="exec-industry-pill" data-i18n="execInd2">Logistics &amp; Maritime</span>
-            <span class="exec-industry-pill" data-i18n="execInd3">Technology &amp; SaaS</span>
-            <span class="exec-industry-pill" data-i18n="execInd4">Legal &amp; Compliance</span>
-            <span class="exec-industry-pill" data-i18n="execInd5">Hospitality &amp; Aviation</span>
-            <span class="exec-industry-pill" data-i18n="execInd6">Multinational Teams</span>
+            <button type="button" class="exec-industry-pill active" data-exec-industry="finance" data-i18n="execInd1">Finance &amp; Banking</button>
+            <button type="button" class="exec-industry-pill" data-exec-industry="logistics" data-i18n="execInd2">Logistics &amp; Maritime</button>
+            <button type="button" class="exec-industry-pill" data-exec-industry="tech" data-i18n="execInd3">Technology &amp; SaaS</button>
+            <button type="button" class="exec-industry-pill" data-exec-industry="legal" data-i18n="execInd4">Legal &amp; Compliance</button>
+            <button type="button" class="exec-industry-pill" data-exec-industry="hospitality" data-i18n="execInd5">Hospitality &amp; Aviation</button>
+            <button type="button" class="exec-industry-pill" data-exec-industry="multinational" data-i18n="execInd6">Multinational Teams</button>
           </div>
+        </div>
+
+        <div class="exec-industry-spotlight" id="execIndustrySpotlight">
+          <div>
+            <span class="exec-program-tag" id="execSpotTag">Finance &amp; Banking</span>
+            <h4 id="execSpotTitle" style="font-size:1.14rem;margin:4px 0 6px;color:#0f1d30">Board-Ready Financial Communication</h4>
+            <p id="execSpotDesc" style="font-size:0.86rem;color:#475569;margin-bottom:14px">Lead quarterly earnings briefings, risk assessments, and investor Q&amp;A with clear executive precision.</p>
+            <button type="button" class="btn-ocean" style="padding:9px 16px;font-size:0.83rem" id="execSpotPracticeBtn" data-i18n="execSpotCta">Practice Sector in Tutor IA →</button>
+          </div>
+          <div class="exec-spot-phrases" id="execSpotPhrases"></div>
         </div>
 
         <div class="exec-section-head">
@@ -3690,6 +4498,45 @@
           <div id="adultDrillScore" style="display:none;margin-top:14px;padding:13px 16px;border-radius:10px;background:#f1f5f9;border:1px solid #94a3b8;font-weight:700;color:#0f172a"></div>
         </div>
 
+        <div class="exec-team-estimator" id="execTeamEstimator">
+          <div class="exec-section-head" style="margin-bottom:6px">
+            <div>
+              <span class="exec-program-tag" data-i18n="estTag">B2B Planning Tool</span>
+              <h3 data-i18n="estTitle">Corporate Team Training &amp; ROI Estimator</h3>
+              <p data-i18n="estSub">Preview the ideal cohort plan, weekly cadence, and HR reporting deliverables for your company.</p>
+            </div>
+          </div>
+          <div class="exec-est-grid">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div>
+                <div style="font-size:0.78rem;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:0.06em" data-i18n="estSizeLbl">Team Size</div>
+                <div class="exec-est-pills" id="estSizePills">
+                  <button type="button" class="exec-est-btn active" data-est-size="1-5">1–5</button>
+                  <button type="button" class="exec-est-btn" data-est-size="6-15">6–15</button>
+                  <button type="button" class="exec-est-btn" data-est-size="16-40">16–40+</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:0.78rem;font-weight:800;color:#334155;text-transform:uppercase;letter-spacing:0.06em" data-i18n="estCadenceLbl">Weekly Cadence</div>
+                <div class="exec-est-pills" id="estCadencePills">
+                  <button type="button" class="exec-est-btn active" data-est-hrs="2">2 hrs / week</button>
+                  <button type="button" class="exec-est-btn" data-est-hrs="4">4 hrs / week</button>
+                </div>
+              </div>
+            </div>
+            <div class="exec-est-summary" id="estSummaryBox">
+              <h4 id="estSummaryTitle">Executive Pod (1–5 Professionals)</h4>
+              <p id="estSummaryDesc">Recommended: 1 small cohort or 1-on-1 tracks • 2 hrs/week live coaching + Tutor IA daily voice practice.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:0.76rem;font-weight:700;color:#99f6e4" id="estSummaryMetrics">
+                <span>⏱ CEFR +1 Band: ~16–20 wks</span>
+                <span>•</span>
+                <span>📊 Monthly HR Report</span>
+              </div>
+              <button type="button" class="btn-amber" style="padding:9px 16px;font-size:0.84rem" id="estQuoteBtn" data-i18n="estQuoteCta">Request Tailored Quote →</button>
+            </div>
+          </div>
+        </div>
+
         <div class="exec-cta-banner">
           <div>
             <h3 data-i18n="execCtaBannerTitle">Ready to Elevate Your Team’s Global Communication?</h3>
@@ -3702,7 +4549,6 @@
         </div>
       </section>
 
-      <!-- ============================================================
       <!-- ============================================================
            TUTOR IA — LIVE VOICE CALL & ENGLISH PRACTICE STUDIO
            ============================================================ -->
@@ -3750,6 +4596,15 @@
               </div>
 
               <div class="call-scenario-bar" id="callScenarioBar" style="margin-top:12px"></div>
+              <div class="call-scenario-goal" id="callScenarioGoal">
+                <span>🎯</span>
+                <span id="callScenarioGoalText">Goal: Speak naturally about your day, work, or interests.</span>
+              </div>
+              <div class="call-persona-picker" id="callPersonaPicker" role="group" aria-label="Tutor persona and accent">
+                <button type="button" class="call-persona-pill active" data-tutor-persona="emma">🇺🇸 Emma (US)</button>
+                <button type="button" class="call-persona-pill" data-tutor-persona="oliver">🇬🇧 Oliver (UK)</button>
+                <button type="button" class="call-persona-pill" data-tutor-persona="sofia">🌎 Sofía (Bilingual)</button>
+              </div>
             </div>
 
             <div class="call-persona-center">
@@ -3807,6 +4662,16 @@
 
             <!-- TAB 1: LIVE TRANSCRIPT & FLUENCY FEEDBACK (NO SQUARE MIC BOX!) -->
             <div class="tutor-tab-pane active" id="tutorPaneTranscript">
+              <div class="learna-stats-strip" id="learnaStatsStrip">
+                <div class="learna-stat-pills">
+                  <span class="learna-stat-chip streak" id="learnaStreakPill">🔥 Racha: 0</span>
+                  <span class="learna-stat-chip accuracy" id="learnaAccuracyPill">🎯 Precisión: —</span>
+                </div>
+                <button type="button" class="learna-notebook-btn" id="openMistakesNotebookBtn">
+                  <span>📓</span>
+                  <span id="learnaNotebookBtnText">Mis Correcciones (0)</span>
+                </button>
+              </div>
               <div class="call-summary-card" id="callSummaryCard"></div>
               <div class="live-correction-banner" id="callLiveCorrectionBox"></div>
               <div class="ai-chat-stream" id="aiChatStream"></div>
@@ -3872,7 +4737,7 @@
                 <details class="tutor-setting-card" style="cursor:pointer">
                   <summary style="font-size:0.76rem;font-weight:800;color:#475569">⚙️ Conexión de Motor IA en la Nube (Opcional)</summary>
                   <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
-                    <input id="aiGeminiKeyInput" type="password" class="tutor-setting-input" placeholder="Clave API opcional..." autocomplete="off" />
+                    <input id="aiEngineKeyInput" type="password" class="tutor-setting-input" placeholder="Clave API opcional..." autocomplete="off" />
                     <button type="button" class="btn-emerald" style="padding:7px 12px;font-size:0.78rem" id="aiSaveKeyBtn">Guardar Clave</button>
                     <small id="aiEngineStatus" style="font-size:0.73rem;color:#64748b">Motor activo: Tutor IA Conversacional Integrado</small>
                   </div>
@@ -3889,10 +4754,25 @@
   <footer class="site-footer">
     <div class="footer-compact">
       <div style="display:flex;align-items:center;gap:10px;font-weight:800">
-        <span class="brand-check" style="width:26px;height:26px">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-        </span>
-        <span>Teacher Kris English</span>
+        <svg class="tk-brand-mark" style="width:32px;height:32px" viewBox="0 0 48 48" role="img" aria-label="Teacher Kris English Academy logo">
+          <defs>
+            <linearGradient id="tkLogoBgFt" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0b192c"/>
+              <stop offset="58%" stop-color="#166ea0"/>
+              <stop offset="100%" stop-color="#138262"/>
+            </linearGradient>
+            <linearGradient id="tkLogoGoldFt" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="100%" stop-color="#e59a1e"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#tkLogoBgFt)" stroke="url(#tkLogoGoldFt)" stroke-width="2.1"/>
+          <path d="M12.5 31.5c4.2-1.8 7.8-1.8 11.5 0 3.7-1.8 7.3-1.8 11.5 0V19.2c-4.2-1.8-7.8-1.8-11.5 0-3.7-1.8-7.3-1.8-11.5 0v12.3z" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linejoin="round"/>
+          <path d="M24 19.2v12.3" stroke="url(#tkLogoGoldFt)" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M16.5 14.2c2.5-2.6 5-2.6 7.5 0 2.5-2.6 5-2.6 7.5 0" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M35.8 9.2l1.2 2.9 2.9 1.2-2.9 1.2-1.2 2.9-1.2-2.9-2.9-1.2 2.9-1.2z" fill="url(#tkLogoGoldFt)"/>
+        </svg>
+        <span style="font-family:var(--font-display)">Teacher Kris English</span>
         <span style="font-size:0.78rem;color:#94a3b8;font-weight:500">krisbelle1984@gmail.com • +507 6039-7563</span>
       </div>
       <div class="footer-nav">
@@ -3997,6 +4877,23 @@
         <div id="adminLoginError" style="display:none;color:var(--crimson);font-size:0.83rem;font-weight:800;margin-bottom:10px"></div>
         <button type="submit" class="btn-emerald" style="width:100%">Iniciar Sesión</button>
       </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="tutorMistakesModal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mistakesModalTitle" style="max-width:600px;width:94vw;max-height:86vh;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #e2e8f0">
+        <div>
+          <h3 id="mistakesModalTitle" style="margin:0;font-size:1.18rem;color:#0f1d30" data-i18n="nbTitle">📓 Mistakes Notebook</h3>
+          <p style="margin:2px 0 0;font-size:0.8rem;color:#64748b" data-i18n="nbSub">Every correction saved during your live voice &amp; chat sessions.</p>
+        </div>
+        <button type="button" class="btn-outline" style="padding:5px 11px;font-size:0.85rem" data-close-modal="tutorMistakesModal" aria-label="Close">×</button>
+      </div>
+      <div id="mistakesModalBody" style="flex:1;overflow-y:auto;padding-right:4px;min-height:120px"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #e2e8f0">
+        <button type="button" class="btn-outline" style="padding:7px 13px;font-size:0.8rem;color:#b91c1c;border-color:#fca5a5" id="clearMistakesNotebookBtn" data-i18n="nbClear">Clear Notebook</button>
+        <button type="button" class="btn-emerald" style="padding:8px 16px;font-size:0.84rem" data-close-modal="tutorMistakesModal" data-i18n="nbDone">Done</button>
+      </div>
     </div>
   </div>
 
@@ -4272,7 +5169,16 @@
         { date: '2026-12-23', time: '03:00 PM', serviceTypes: 'Courses & Private Tutoring', status: 'Available', spots: 1, notes: 'Afternoon Tutoring' },
         { date: '2026-12-28', time: '09:00 AM', serviceTypes: 'Courses & Private Tutoring', status: 'Available', spots: 1, notes: 'New Week Open' },
         { date: '2026-12-29', time: '05:30 PM', serviceTypes: 'Courses & Private Tutoring', status: 'Available', spots: 1, notes: 'Evening Open' },
-        { date: '2026-12-30', time: '10:00 AM', serviceTypes: 'Courses & Private Tutoring', status: 'Available', spots: 1, notes: 'Morning Open' }
+        { date: '2026-12-30', time: '10:00 AM', serviceTypes: 'Courses & Private Tutoring', status: 'Available', spots: 1, notes: 'Morning Open' },
+        { date: '2026-12-30', time: '04:30 PM', serviceTypes: 'Courses & Private Tutoring', status: 'Available', spots: 1, notes: 'Kids & Adults Afternoon' },
+        { date: '2026-12-31', time: '10:00 AM', serviceTypes: 'Corporate & Adults', status: 'Available', spots: 1, notes: 'Morning Executive Session' },
+        { date: '2027-01-03', time: '09:30 AM', serviceTypes: 'Courses & Private Tutoring', status: 'Available', spots: 2, notes: 'New Year Kickoff' },
+        { date: '2027-01-05', time: '05:00 PM', serviceTypes: 'Courses & Private Tutoring', status: 'Available', spots: 1, notes: 'Afternoon Slot' },
+        { date: '2027-01-06', time: '06:30 PM', serviceTypes: 'Corporate & Adults', status: 'Available', spots: 1, notes: 'Evening Business English' },
+        { date: '2027-01-08', time: '09:00 AM', serviceTypes: 'Courses & Private Tutoring', status: 'Available', spots: 1, notes: 'Online or In-Person' },
+        { date: '2027-01-10', time: '11:00 AM', serviceTypes: 'Courses & Private Tutoring', status: 'Available', spots: 2, notes: 'Weekend Session' },
+        { date: '2027-01-12', time: '04:00 PM', serviceTypes: 'Courses & Private Tutoring', status: 'Available', spots: 1, notes: 'Ideal for Kids & Teens' },
+        { date: '2027-01-14', time: '08:30 AM', serviceTypes: 'Corporate & Adults', status: 'Available', spots: 1, notes: 'Morning Executive Slot' }
       ];
 
       const DEFAULT_ADMIN_USERS = [
@@ -4334,6 +5240,15 @@
               Object.assign({}, DEFAULT_ADMIN_USERS[1], savedKris ? { pass: savedKris.pass || DEFAULT_ADMIN_USERS[1].pass } : {}),
               ...customTeachers
             ];
+            if (Array.isArray(merged.schedule)) {
+              const seenSlots = new Set(merged.schedule.map(s => `${s.date}|${s.time}`));
+              defaultSchedule.forEach(s => {
+                if (s.date >= '2026-12-30' && !seenSlots.has(`${s.date}|${s.time}`)) {
+                  merged.schedule.push(Object.assign({}, s));
+                  seenSlots.add(`${s.date}|${s.time}`);
+                }
+              });
+            }
             return merged;
           }
         } catch (e) {}
@@ -4353,13 +5268,24 @@
       let chatLang = appState.uiLang || 'en';
       let chatChannel = 'ai';
       const channelMessages = { ai: [], teacher: [], corp: [] };
-      let calYear = 2026, calMonth = 11; // Dec 2026 (0-indexed)
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const openSlotsSorted = (Array.isArray(appState.schedule) ? appState.schedule : [])
+        .filter(s => s && s.status === 'Available' && Number(s.spots || 1) > 0)
+        .sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.time || '').localeCompare(b.time || ''));
+      const firstUpcomingSlot = openSlotsSorted.find(s => s.date >= todayIso) || openSlotsSorted[0] || { date: '2026-12-30', time: '10:00 AM' };
+      const _initDateParts = String(firstUpcomingSlot.date || '2026-12-30').split('-').map(Number);
+      let calYear = _initDateParts[0] || 2026, calMonth = ((_initDateParts[1] || 12) - 1);
       let selectedService = 'Private Tutoring (1-on-1)';
-      let selectedCalDate = '2026-12-17';
-      let selectedCalTime = '09:00 AM';
+      let selectedCalDate = firstUpcomingSlot.date || '2026-12-30';
+      let selectedCalTime = firstUpcomingSlot.time || '10:00 AM';
 
       function escapeHtml(str) {
-        return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
       let toastTimer = null;
@@ -4606,6 +5532,43 @@
             adult: 'Welcome to the Adult & Corporate Edition. Practice executive English or launch your official CEFR evaluation.',
             aitutor: 'Start a live English voice call with your AI Tutor! Speak naturally and receive real-time spoken responses and fluency coaching.'
           },
+          brandSub: 'English Academy',
+          br1Tag: '✨ Key Fluency Concepts',
+          brAudioHint: 'Tap any phrase to hear pronunciation 🔊',
+          kw1Gloss: 'Speak naturally & smoothly',
+          kw2Gloss: 'Train your ear for real speech',
+          kw3Gloss: 'Everyday native expressions',
+          kw4Gloss: 'Rhythm, stress & clarity',
+          kw5Gloss: 'Global scale A0 to C1',
+          br2Tag: '🧭 4-Step Didactic Path',
+          br2Hint: 'Tap any step to jump straight in →',
+          br2S1T: 'CEFR Level Test',
+          br2S1D: 'Measure your real A0–C1 level in English.',
+          br2S2T: 'Tutor IA Voice Call',
+          br2S2D: 'Practice hands-free with instant corrections.',
+          br2S3T: 'Practice Hub',
+          br2S3D: 'Strengthen listening, grammar & vocabulary.',
+          br2S4T: 'Live Agenda',
+          br2S4D: 'Reserve your personalized class with Teacher Kris.',
+          br3Tag: '💬 Essential Real-Life Phrases',
+          ph1Gloss: '¿Puedes repetirlo despacio?',
+          ph2Gloss: 'Quisiera agendar una reunión.',
+          ph3Gloss: 'Déjame pensar un segundo.',
+          ph4Gloss: '¡Tiene todo el sentido!',
+          ph5Gloss: 'Gracias por tu paciencia.',
+          kidsFcTag: '🔊 TALKING FLASHCARDS & PHONICS',
+          kidsFcTitle: 'Tap, Listen & Say It Out Loud!',
+          execSpotCta: 'Practice Sector in Tutor IA →',
+          estTag: 'B2B Planning Tool',
+          estTitle: 'Corporate Team Training & ROI Estimator',
+          estSub: 'Preview the ideal cohort plan, weekly cadence, and HR reporting deliverables for your company.',
+          estSizeLbl: 'Team Size',
+          estCadenceLbl: 'Weekly Cadence',
+          estQuoteCta: 'Request Tailored Quote →',
+          nbTitle: '📓 Mistakes Notebook',
+          nbSub: 'Every correction saved during your live voice & chat sessions.',
+          nbClear: 'Clear Notebook',
+          nbDone: 'Done',
           advisorCta: {
             home: { text: 'Start Level Test →', view: 'section1' },
             section1: { text: 'Go to Class Agenda →', view: 'section2' },
@@ -4847,6 +5810,43 @@
             adult: 'Bienvenido a la Versión Adultos y Empresarial. Practica inglés ejecutivo o inicia tu evaluación oficial CEFR.',
             aitutor: 'Inicia una llamada de voz en vivo con tu Tutor IA para practicar inglés conversacional y recibir correcciones al instante.'
           },
+          brandSub: 'Academia de Inglés',
+          br1Tag: '✨ Palabras Clave de Fluidez',
+          brAudioHint: 'Toca cualquier frase para escuchar pronunciación 🔊',
+          kw1Gloss: 'Habla natural y sin pausas largas',
+          kw2Gloss: 'Entrena tu oído con audio real',
+          kw3Gloss: 'Expresiones cotidianas nativas',
+          kw4Gloss: 'Ritmo, acentuación y claridad',
+          kw5Gloss: 'Escala internacional A0 a C1',
+          br2Tag: '🧭 Ruta Didáctica en 4 Pasos',
+          br2Hint: 'Toca cualquier paso para ir directo →',
+          br2S1T: 'Test de Nivel CEFR',
+          br2S1D: 'Mide tu nivel real A0–C1 en inglés.',
+          br2S2T: 'Llamada con Tutor IA',
+          br2S2D: 'Habla manos libres con corrección al instante.',
+          br2S3T: 'Centro de Práctica',
+          br2S3D: 'Refuerza oído, gramática y vocabulario.',
+          br2S4T: 'Agenda en Vivo',
+          br2S4D: 'Reserva tu clase 1 a 1 con Teacher Kris.',
+          br3Tag: '💬 Frases Clave del Día a Día',
+          ph1Gloss: '¿Puedes repetirlo despacio?',
+          ph2Gloss: 'Quisiera agendar una reunión.',
+          ph3Gloss: 'Déjame pensar un segundo.',
+          ph4Gloss: '¡Tiene todo el sentido!',
+          ph5Gloss: 'Gracias por tu paciencia.',
+          kidsFcTag: '🔊 TARJETAS HABLADAS Y FONÉTICA',
+          kidsFcTitle: '¡Toca, Escucha y Repite en Voz Alta!',
+          execSpotCta: 'Practicar Sector en Tutor IA →',
+          estTag: 'Herramienta B2B',
+          estTitle: 'Estimador de Capacitación y ROI Corporativo',
+          estSub: 'Visualiza el formato ideal de cohorte, ritmo semanal y entregables para RR. HH.',
+          estSizeLbl: 'Tamaño del Equipo',
+          estCadenceLbl: 'Intensidad Semanal',
+          estQuoteCta: 'Solicitar Cotización a Medida →',
+          nbTitle: '📓 Cuaderno de Correcciones',
+          nbSub: 'Cada mejora registrada durante tus sesiones de voz y chat.',
+          nbClear: 'Limpiar Cuaderno',
+          nbDone: 'Listo',
           advisorCta: {
             home: { text: 'Hacer Test Gratis →', view: 'section1' },
             section1: { text: 'Ir a la Agenda →', view: 'section2' },
@@ -4883,6 +5883,11 @@
 
         updateAdvisorRibbon();
         renderCalendar();
+        if (typeof updateKidsStarPill === 'function') updateKidsStarPill();
+        if (typeof renderExecIndustrySpotlight === 'function') renderExecIndustrySpotlight();
+        if (typeof renderExecEstimator === 'function') renderExecEstimator();
+        if (typeof updateLearnaStatsStrip === 'function') updateLearnaStatsStrip();
+        if (typeof updateScenarioGoalBanner === 'function') updateScenarioGoalBanner();
       }
 
       function updateAdvisorRibbon(customMsg) {
@@ -4914,6 +5919,13 @@
         currentView = viewId;
         document.body.classList.toggle('theme-kids', viewId === 'kids');
         document.body.classList.toggle('theme-adult', viewId === 'adult');
+        document.body.classList.toggle('theme-aitutor', viewId === 'aitutor');
+        const tBar = document.getElementById('viewTransitionBar');
+        if (tBar) {
+          tBar.classList.remove('is-running');
+          void tBar.offsetWidth;
+          tBar.classList.add('is-running');
+        }
         document.querySelectorAll('.view-panel').forEach(v => v.classList.remove('active'));
         const target = document.getElementById('view-' + viewId);
         if (target) target.classList.add('active');
@@ -4929,6 +5941,16 @@
       }
 
       document.addEventListener('click', function (e) {
+        const phraseBtn = e.target.closest('[data-speak-phrase]');
+        if (phraseBtn) {
+          const phrase = phraseBtn.dataset.speakPhrase || '';
+          if (phrase && typeof speakText === 'function') {
+            speakText(phrase, 0.96, 'en-US');
+            showToast('🔊 ' + (phrase.length > 52 ? phrase.slice(0, 52) + '…' : phrase));
+          }
+          return;
+        }
+
         const viewBtn = e.target.closest('[data-go-view]');
         if (viewBtn) { goToView(viewBtn.dataset.goView); return; }
 
@@ -7333,8 +8355,131 @@
       let kidsViewBooted = false;
 
       function updateKidsStarPill() {
+        const stars = Number(appState.kidsStars || 0);
+        const es = appState.uiLang === 'es';
         const el = document.getElementById('kidsStarCounter');
-        if (el) el.textContent = `⭐ ${appState.kidsStars || 0} Stars Earned`;
+        if (el) el.textContent = es ? `⭐ ${stars} Estrellas Ganadas` : `⭐ ${stars} Stars Earned`;
+        const badge = document.getElementById('kidsMilestoneBadge');
+        const next = document.getElementById('kidsMilestoneNext');
+        const fill = document.getElementById('kidsMilestoneFill');
+        const ms2 = document.getElementById('kidsMs2');
+        const ms3 = document.getElementById('kidsMs3');
+        if (badge) {
+          if (stars >= 25) badge.textContent = es ? `🏆 Campeón/a Kids • ${stars} ★` : `🏆 Champion Level • ${stars} ★`;
+          else if (stars >= 10) badge.textContent = es ? `⭐ Estrella en Ascenso • ${stars} ★` : `⭐ Rising Star • ${stars} ★`;
+          else badge.textContent = es ? `🥉 Explorador/a Kids • ${stars} ★` : `🥉 Explorer Level • ${stars} ★`;
+        }
+        if (next) {
+          if (stars >= 25) next.textContent = es ? '¡Nivel máximo desbloqueado! 🎉' : 'Max milestone unlocked! 🎉';
+          else if (stars >= 10) next.textContent = es ? `¡Te faltan ${25 - stars} ★ para Campeón!` : `${25 - stars} ★ to unlock Champion!`;
+          else next.textContent = es ? `¡Te faltan ${10 - stars} ★ para Estrella en Ascenso!` : `${10 - stars} ★ to unlock Rising Star!`;
+        }
+        if (fill) fill.style.width = Math.min(100, Math.max(6, Math.round((stars / 25) * 100))) + '%';
+        if (ms2) ms2.classList.toggle('reached', stars >= 10);
+        if (ms3) ms3.classList.toggle('reached', stars >= 25);
+      }
+
+      const KIDS_FLASHCARD_DECKS = {
+        phonics: [
+          { emoji: '🍎', en: 'A — Apple', phon: '/ˈæp.əl/', es: 'Manzana', ex: 'A is for a crisp red apple!' },
+          { emoji: '🦋', en: 'B — Butterfly', phon: '/ˈbʌt.ər.flaɪ/', es: 'Mariposa', ex: 'B is for a colorful butterfly!' },
+          { emoji: '🐱', en: 'C — Cat', phon: '/kæt/', es: 'Gato', ex: 'C is for a cute sleepy cat!' },
+          { emoji: '🐬', en: 'D — Dolphin', phon: '/ˈdɑːl.fɪn/', es: 'Delfín', ex: 'D is for a happy dolphin!' },
+          { emoji: '🐘', en: 'E — Elephant', phon: '/ˈel.ɪ.fənt/', es: 'Elefante', ex: 'E is for a giant elephant!' },
+          { emoji: '🐸', en: 'F — Frog', phon: '/frɑːɡ/', es: 'Rana', ex: 'F is for a jumping green frog!' },
+          { emoji: '🦒', en: 'G — Giraffe', phon: '/dʒəˈræf/', es: 'Jirafa', ex: 'G is for a tall giraffe!' },
+          { emoji: '🌈', en: 'R — Rainbow', phon: '/ˈreɪn.boʊ/', es: 'Arcoíris', ex: 'R is for a bright rainbow!' },
+          { emoji: '☀️', en: 'S — Sun', phon: '/sʌn/', es: 'Sol', ex: 'S is for the warm yellow sun!' }
+        ],
+        animals: [
+          { emoji: '🦁', en: 'Lion', phon: '/ˈlaɪ.ən/', es: 'León', ex: 'The lion is brave and golden!' },
+          { emoji: '🐶', en: 'Puppy', phon: '/ˈpʌp.i/', es: 'Cachorro', ex: 'My puppy loves to run and play!' },
+          { emoji: '🐢', en: 'Turtle', phon: '/ˈtɝː.təl/', es: 'Tortuga', ex: 'The little turtle swims slowly!' },
+          { emoji: '🦜', en: 'Parrot', phon: '/ˈper.ət/', es: 'Loro', ex: 'The green parrot says hello!' },
+          { emoji: '🐰', en: 'Rabbit', phon: '/ˈræb.ɪt/', es: 'Conejo', ex: 'The bunny hops in the garden!' },
+          { emoji: '🐼', en: 'Panda', phon: '/ˈpæn.də/', es: 'Panda', ex: 'The panda eats green bamboo!' },
+          { emoji: '🐒', en: 'Monkey', phon: '/ˈmʌŋ.ki/', es: 'Mono', ex: 'The monkey climbs the tall tree!' },
+          { emoji: '🐳', en: 'Whale', phon: '/weɪl/', es: 'Ballena', ex: 'The blue whale is super big!' }
+        ],
+        colors_numbers: [
+          { emoji: '🔴', en: 'Red', phon: '/red/', es: 'Rojo', ex: 'Strawberries and fire trucks are red!' },
+          { emoji: '🔵', en: 'Blue', phon: '/bluː/', es: 'Azul', ex: 'Look up at the bright blue sky!' },
+          { emoji: '🟡', en: 'Yellow', phon: '/ˈjel.oʊ/', es: 'Amarillo', ex: 'Bananas and stars are yellow!' },
+          { emoji: '🟢', en: 'Green', phon: '/ɡriːn/', es: 'Verde', ex: 'Trees and leaves are green!' },
+          { emoji: '1️⃣', en: 'One', phon: '/wʌn/', es: 'Uno', ex: 'I have one happy smile!' },
+          { emoji: '5️⃣', en: 'Five', phon: '/faɪv/', es: 'Cinco', ex: 'High five! Five fingers on my hand!' },
+          { emoji: '🔟', en: 'Ten', phon: '/ten/', es: 'Diez', ex: 'Let us count to ten together!' },
+          { emoji: '🟣', en: 'Purple', phon: '/ˈpɝː.pəl/', es: 'Morado', ex: 'Grapes can be sweet and purple!' }
+        ],
+        phrases: [
+          { emoji: '👋', en: 'Good morning!', phon: '/ɡʊd ˈmɔːr.nɪŋ/', es: '¡Buenos días!', ex: 'Good morning! Are you ready to play?' },
+          { emoji: '🙏', en: 'Thank you!', phon: '/θæŋk juː/', es: '¡Gracias!', ex: 'Thank you for helping me today!' },
+          { emoji: '😊', en: 'How are you?', phon: '/haʊ ɑːr juː/', es: '¿Cómo estás?', ex: 'Hi friend! How are you today?' },
+          { emoji: '🌟', en: 'Great job!', phon: '/ɡreɪt dʒɑːb/', es: '¡Excelente trabajo!', ex: 'You did a great job reading!' },
+          { emoji: '🤝', en: 'Nice to meet you!', phon: '/naɪs tə miːt juː/', es: '¡Mucho gusto!', ex: 'Hello! It is nice to meet you!' },
+          { emoji: '🙋', en: 'Can you help me?', phon: '/kæn juː help miː/', es: '¿Me puedes ayudar?', ex: 'Please, can you help me spell this?' },
+          { emoji: '🚀', en: 'Let us play!', phon: '/let əs pleɪ/', es: '¡Vamos a jugar!', ex: 'Hooray! Let us play in English!' },
+          { emoji: '❤️', en: 'I love English!', phon: '/aɪ lʌv ˈɪŋ.ɡlɪʃ/', es: '¡Amo el inglés!', ex: 'Learning is fun—I love English!' }
+        ]
+      };
+      let activeKidsFcCat = 'phonics';
+
+      function renderKidsFlashcards(catKey, reshuffle) {
+        activeKidsFcCat = KIDS_FLASHCARD_DECKS[catKey] ? catKey : 'phonics';
+        const grid = document.getElementById('kidsFcGrid');
+        if (!grid) return;
+        const deck = KIDS_FLASHCARD_DECKS[activeKidsFcCat];
+        const items = reshuffle ? shuffleArray(deck.slice()).slice(0, 6) : deck.slice(0, 6);
+        grid.innerHTML = items.map((item, idx) => `
+          <div class="kids-flash-card" data-fc-idx="${idx}" role="button" tabindex="0">
+            <div class="kids-flash-emoji">${item.emoji}</div>
+            <div class="kids-flash-en">${escapeHtml(item.en)}</div>
+            <div class="kids-flash-phon">${escapeHtml(item.phon)}</div>
+            <div class="kids-flash-es">ES: ${escapeHtml(item.es)}</div>
+            <div class="kids-flash-ex">“${escapeHtml(item.ex)}”</div>
+            <div class="kids-fc-audio-row">
+              <button type="button" class="kids-fc-audio-btn" data-fc-say="${idx}" data-fc-rate="0.92">🔊 Say</button>
+              <button type="button" class="kids-fc-audio-btn" data-fc-say="${idx}" data-fc-rate="0.72">🐢 Slow</button>
+            </div>
+          </div>`).join('');
+
+        grid.querySelectorAll('.kids-flash-card').forEach(card => {
+          const item = items[Number(card.dataset.fcIdx)];
+          const play = (rate) => {
+            if (typeof speakText === 'function') speakText(`${item.en}. ${item.ex}`, rate || 0.92, 'en-US', null, 1.18);
+            card.classList.toggle('flipped');
+          };
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('[data-fc-say]')) return;
+            play(0.92);
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(0.92); }
+          });
+        });
+        grid.querySelectorAll('[data-fc-say]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const item = items[Number(btn.dataset.fcSay)];
+            const rate = Number(btn.dataset.fcRate || 0.92);
+            if (typeof speakText === 'function') speakText(`${item.en}. ${item.ex}`, rate, 'en-US', null, 1.18);
+          });
+        });
+        document.querySelectorAll('[data-fc-cat]').forEach(b => b.classList.toggle('active', b.dataset.fcCat === activeKidsFcCat));
+      }
+
+      document.querySelectorAll('[data-fc-cat]').forEach(btn => {
+        btn.addEventListener('click', () => renderKidsFlashcards(btn.dataset.fcCat, false));
+      });
+      const kidsMoreCardsBtn = document.getElementById('kidsMoreCardsBtn');
+      if (kidsMoreCardsBtn) {
+        kidsMoreCardsBtn.addEventListener('click', () => {
+          renderKidsFlashcards(activeKidsFcCat, true);
+          appState.kidsStars = (appState.kidsStars || 0) + 1;
+          saveState();
+          updateKidsStarPill();
+          showToast(appState.uiLang === 'es' ? '⭐ ¡Ganaste +1 estrella por practicar tarjetas!' : '⭐ +1 Star earned for practicing flashcards!');
+        });
       }
 
       function loadKidsGame(key) {
@@ -7413,9 +8558,9 @@
           const card = document.querySelector(`[data-kgq="${item.id}"]`);
           const pick = kidsGamePicks[item.id];
           card.querySelectorAll('.choice-card').forEach((c, idx) => {
-            c.classList.remove('correct', 'wrong');
-            if (idx === item.ok) c.classList.add('correct');
-            else if (pick === idx && pick !== item.ok) c.classList.add('wrong');
+            c.classList.remove('correct-choice', 'wrong-choice');
+            if (idx === item.ok) c.classList.add('correct-choice');
+            else if (pick === idx && pick !== item.ok) c.classList.add('wrong-choice');
           });
           const exp = card.querySelector('.kg-exp');
           exp.style.display = 'block';
@@ -7607,6 +8752,7 @@
 
       function initKidsView() {
         updateKidsStarPill();
+        if (typeof renderKidsFlashcards === 'function') renderKidsFlashcards(activeKidsFcCat);
         if (!kidsViewBooted) {
           kidsViewBooted = true;
           loadKidsGame('animals_colors');
@@ -7741,9 +8887,9 @@
           const card = document.querySelector(`[data-adq="${item.id}"]`);
           const pick = adultDrillPicks[item.id];
           card.querySelectorAll('.choice-card').forEach((c, idx) => {
-            c.classList.remove('correct', 'wrong');
-            if (idx === item.ok) c.classList.add('correct');
-            else if (pick === idx && pick !== item.ok) c.classList.add('wrong');
+            c.classList.remove('correct-choice', 'wrong-choice');
+            if (idx === item.ok) c.classList.add('correct-choice');
+            else if (pick === idx && pick !== item.ok) c.classList.add('wrong-choice');
           });
           const exp = card.querySelector('.ad-exp');
           exp.style.display = 'block';
@@ -7755,15 +8901,191 @@
         bar.textContent = `Executive Score: ${score} / ${activeAdultDrillSet.length}. Click "New Questions" for another set or start your full CEFR Placement Test.`;
       });
 
+      const EXEC_INDUSTRY_DATA = {
+        finance: {
+          tagEn: 'Finance & Banking', tagEs: 'Banca y Finanzas',
+          titleEn: 'Board-Ready Financial Communication', titleEs: 'Comunicación Financiera para Juntas',
+          descEn: 'Lead quarterly earnings briefings, risk assessments, and investor Q&A with clear executive precision.',
+          descEs: 'Lidera reportes trimestrales, análisis de riesgo y preguntas de inversionistas con precisión ejecutiva.',
+          phrases: [
+            'Operating margins expanded by two hundred basis points year over year.',
+            'We have hedged our exposure to mitigate short-term currency volatility.',
+            'Let us walk through the variance between our Q3 forecast and actual results.'
+          ],
+          tutorOpener: 'Welcome to our Finance executive briefing! Imagine you are presenting Q3 results to the board. What key metric would you highlight first?'
+        },
+        logistics: {
+          tagEn: 'Logistics & Maritime', tagEs: 'Logística y Marítimo',
+          titleEn: 'Supply Chain & Port Operations Fluency', titleEs: 'Fluidez en Cadena de Suministro y Operaciones',
+          descEn: 'Coordinate customs clearance, freight schedules, vessel turnarounds, and supplier SLAs without delay.',
+          descEs: 'Coordina aduanas, cronogramas de carga, operaciones portuarias y SLAs con proveedores sin demoras.',
+          phrases: [
+            'The vessel is scheduled to berth at 06:00 pending customs clearance.',
+            'We are rerouting the shipment to avoid a supply chain bottleneck.',
+            'Could you confirm the revised ETA and bill of lading reference number?'
+          ],
+          tutorOpener: 'Great to connect! Imagine an overseas supplier calls about a delayed shipment. How would you clarify the revised ETA and next steps in English?'
+        },
+        tech: {
+          tagEn: 'Technology & SaaS', tagEs: 'Tecnología y SaaS',
+          titleEn: 'Product Demos, Standups & Client Onboarding', titleEs: 'Demos, Standups y Onboarding de Clientes',
+          descEn: 'Explain technical roadmaps, resolve incidents calmly, and run crisp cross-border Agile ceremonies.',
+          descEs: 'Explica hojas de ruta técnicas, gestiona incidentes y lidera ceremonias ágiles con equipos globales.',
+          phrases: [
+            'Our engineering team deployed a patch to resolve the latency spike.',
+            'This release streamlines onboarding and reduces setup time by forty percent.',
+            'Let us align on acceptance criteria before we kick off the next sprint.'
+          ],
+          tutorOpener: 'Awesome! Imagine you are running a SaaS product demo for an international client. How would you summarize the main value of your solution in two sentences?'
+        },
+        legal: {
+          tagEn: 'Legal & Compliance', tagEs: 'Legal y Cumplimiento',
+          titleEn: 'Diplomatic Contracts & Regulatory Briefings', titleEs: 'Contratos y Reportes de Cumplimiento',
+          descEn: 'Discuss clauses, NDAs, due diligence findings, and compliance risks with authoritative clarity.',
+          descEs: 'Revisa cláusulas, NDAs, debida diligencia y riesgos regulatorios con claridad y tacto diplomático.',
+          phrases: [
+            'Please verify the renewal clause under Section 4 prior to execution.',
+            'We recommend adding an indemnity cap to balance liability exposure.',
+            'All supporting KYC documentation has been submitted for compliance review.'
+          ],
+          tutorOpener: 'Good afternoon! Imagine we are reviewing a vendor NDA before signing. Which clause or obligation would you want to clarify first in English?'
+        },
+        hospitality: {
+          tagEn: 'Hospitality & Aviation', tagEs: 'Hotelería y Aviación',
+          titleEn: 'Guest Experience & High-Stakes Service', titleEs: 'Experiencia del Huésped y Servicio Internacional',
+          descEn: 'Deliver warm five-star service, handle itinerary disruptions gracefully, and lead multinational crews.',
+          descEs: 'Brinda atención cinco estrellas, resuelve cambios de itinerario con empatía y lidera equipos globales.',
+          phrases: [
+            'I sincerely apologize for the delay—let me arrange priority rebooking right away.',
+            'Would you prefer an aisle seat or a window seat on the connecting flight?',
+            'Thank you for staying with us; please let me know how we can make your visit seamless.'
+          ],
+          tutorOpener: 'Welcome! Imagine a VIP guest arrives late and their room is not quite ready. How would you apologize warmly and offer a great solution?'
+        },
+        multinational: {
+          tagEn: 'Multinational Teams', tagEs: 'Equipos Multinacionales',
+          titleEn: 'Cross-Border Collaboration & Leadership', titleEs: 'Colaboración y Liderazgo Internacional',
+          descEn: 'Facilitate inclusive global meetings, manage stakeholders politely, and align teams across time zones.',
+          descEs: 'Facilita reuniones globales, alinea directivos y coordina proyectos a través de distintas zonas horarias.',
+          phrases: [
+            'Just to ensure everyone is aligned, I will circulate the action items after this call.',
+            'May I add a brief perspective before we finalize the timeline?',
+            'Let us schedule a brief sync on Thursday to review regional feedback.'
+          ],
+          tutorOpener: 'Glad to have you on the call! Imagine you are leading a cross-border team meeting with colleagues in the U.S. and Europe. How would you open the meeting?'
+        }
+      };
+
+      let activeExecIndustry = 'finance';
+      let activeEstSize = '1-5';
+      let activeEstHrs = '2';
+
+      function renderExecIndustrySpotlight() {
+        const d = EXEC_INDUSTRY_DATA[activeExecIndustry] || EXEC_INDUSTRY_DATA.finance;
+        const es = appState.uiLang === 'es';
+        const tag = document.getElementById('execSpotTag');
+        const title = document.getElementById('execSpotTitle');
+        const desc = document.getElementById('execSpotDesc');
+        const list = document.getElementById('execSpotPhrases');
+        if (tag) tag.textContent = es ? d.tagEs : d.tagEn;
+        if (title) title.textContent = es ? d.titleEs : d.titleEn;
+        if (desc) desc.textContent = es ? d.descEs : d.descEn;
+        if (list) {
+          list.innerHTML = d.phrases.map((p, idx) => `
+            <div class="exec-spot-phrase">
+              <span>“${escapeHtml(p)}”</span>
+              <button type="button" class="ai-mini-btn" style="flex-shrink:0" data-exec-speak="${idx}">🔊 ${es ? 'Oír' : 'Hear'}</button>
+            </div>`).join('');
+          list.querySelectorAll('[data-exec-speak]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const phrase = d.phrases[Number(btn.dataset.execSpeak)];
+              if (phrase) speakText(phrase, 0.95, 'en-US');
+            });
+          });
+        }
+        document.querySelectorAll('[data-exec-industry]').forEach(b => {
+          b.classList.toggle('active', b.dataset.execIndustry === activeExecIndustry);
+        });
+      }
+
+      document.querySelectorAll('[data-exec-industry]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeExecIndustry = btn.dataset.execIndustry || 'finance';
+          renderExecIndustrySpotlight();
+        });
+      });
+
+      const execSpotPracticeBtn = document.getElementById('execSpotPracticeBtn');
+      if (execSpotPracticeBtn) {
+        execSpotPracticeBtn.addEventListener('click', () => {
+          const d = EXEC_INDUSTRY_DATA[activeExecIndustry] || EXEC_INDUSTRY_DATA.finance;
+          goToView('aitutor');
+          if (typeof setTutorEdition === 'function') setTutorEdition('adult', false);
+          AI_TUTOR_STATE.scenario = 'business_meeting';
+          AI_TUTOR_STATE.clientGoal = `Corporate & Executive (${d.tagEn})`;
+          const goalSel = document.getElementById('aiClientGoalSelect');
+          if (goalSel) goalSel.value = 'Corporate & Executive';
+          if (typeof renderEditionScenarios === 'function') renderEditionScenarios();
+          if (typeof renderCallHints === 'function') renderCallHints(d.phrases);
+          const cap = document.getElementById('callCaptionText');
+          if (cap) cap.textContent = '"' + d.tutorOpener + '"';
+          showToast(`💼 Tutor IA ready for ${d.tagEn}`);
+        });
+      }
+
+      function renderExecEstimator() {
+        const es = appState.uiLang === 'es';
+        const titleEl = document.getElementById('estSummaryTitle');
+        const descEl = document.getElementById('estSummaryDesc');
+        const metEl = document.getElementById('estSummaryMetrics');
+        const cfg = {
+          '1-5': { en: 'Executive Pod (1–5 Professionals)', es: 'Pod Ejecutivo (1–5 Profesionales)', cohorts: es ? '1 grupo pequeño o sesiones 1 a 1' : '1 small cohort or 1-on-1 tracks', reports: es ? 'Reporte Mensual RR. HH.' : 'Monthly HR Report' },
+          '6-15': { en: 'Department Cohort (6–15 Team Members)', es: 'Cohorte Departamental (6–15 Personas)', cohorts: es ? '2 grupos separados por nivel CEFR' : '2 CEFR-grouped cohorts', reports: es ? 'Asistencia + Avance CEFR RR. HH.' : 'HR Attendance + CEFR Tracking' },
+          '16-40': { en: 'Enterprise Academy (16–40+ Staff)', es: 'Academia Empresarial (16–40+ Colaboradores)', cohorts: es ? '3–5 cohortes por área y nivel CEFR' : '3–5 cohorts by department & CEFR', reports: es ? 'Tablero Trimestral ROI y Diagnóstico' : 'Quarterly ROI & Placement Dashboard' }
+        }[activeEstSize] || { en: 'Executive Pod (1–5)', es: 'Pod Ejecutivo (1–5)', cohorts: '1 cohort', reports: 'Monthly HR Report' };
+        const wks = activeEstHrs === '4' ? '~10–12' : '~16–20';
+        if (titleEl) titleEl.textContent = es ? cfg.es : cfg.en;
+        if (descEl) descEl.textContent = es
+          ? `Recomendado: ${cfg.cohorts} • ${activeEstHrs} hrs/semana en vivo + práctica diaria en Tutor IA.`
+          : `Recommended: ${cfg.cohorts} • ${activeEstHrs} hrs/week live coaching + Tutor IA daily voice practice.`;
+        if (metEl) {
+          metEl.innerHTML = `<span>⏱ CEFR +1 Band: ${wks} ${es ? 'sem.' : 'wks'}</span><span>•</span><span>📊 ${escapeHtml(cfg.reports)}</span>`;
+        }
+        document.querySelectorAll('[data-est-size]').forEach(b => b.classList.toggle('active', b.dataset.estSize === activeEstSize));
+        document.querySelectorAll('[data-est-hrs]').forEach(b => b.classList.toggle('active', b.dataset.estHrs === activeEstHrs));
+      }
+
+      document.querySelectorAll('[data-est-size]').forEach(btn => {
+        btn.addEventListener('click', () => { activeEstSize = btn.dataset.estSize; renderExecEstimator(); });
+      });
+      document.querySelectorAll('[data-est-hrs]').forEach(btn => {
+        btn.addEventListener('click', () => { activeEstHrs = btn.dataset.estHrs; renderExecEstimator(); });
+      });
+      const estQuoteBtn = document.getElementById('estQuoteBtn');
+      if (estQuoteBtn) {
+        estQuoteBtn.addEventListener('click', () => {
+          openCorporateWhatsApp();
+          const waInput = document.getElementById('waInput');
+          if (waInput) {
+            waInput.value = appState.uiLang === 'es'
+              ? `Hola Teacher Kris, solicito propuesta corporativa para ${activeEstSize} colaboradores (${activeEstHrs} hrs/semana).`
+              : `Hello Teacher Kris, I would like a corporate proposal for ${activeEstSize} team members (${activeEstHrs} hrs/week).`;
+          }
+        });
+      }
+
       function launchCorporateTest() {
         const ageSel = document.getElementById('testAgeGroup');
-        if (ageSel) ageSel.value = 'Corporate / Business Team';
+        if (ageSel) ageSel.value = 'Business & Corporate Team';
         goToView('section1');
       }
       function openCorporateWhatsApp() {
-        const widget = document.getElementById('waWidget');
+        if (typeof toggleWaWidget === 'function') toggleWaWidget(true);
+        else {
+          const widget = document.getElementById('waWidget');
+          if (widget) widget.classList.add('open');
+        }
         const corpTab = document.querySelector('.wa-channel-tab[data-ch="corp"]');
-        if (widget) widget.classList.add('open');
         if (corpTab) corpTab.click();
       }
       document.getElementById('adultLaunchTestBtn').addEventListener('click', launchCorporateTest);
@@ -7778,6 +9100,8 @@
       });
 
       function initAdultView() {
+        renderExecIndustrySpotlight();
+        renderExecEstimator();
         if (!adultViewBooted) {
           adultViewBooted = true;
           loadAdultDrill('business_emails');
@@ -7791,6 +9115,7 @@
       const AI_TUTOR_STATE = {
         edition: 'adult', // 'adult' | 'kids'
         scenario: 'free_talk',
+        persona: 'emma',
         level: 'B1-B2',
         explainLang: 'bilingual',
         autoVoice: true,
@@ -7802,6 +9127,10 @@
         callTurns: 0,
         callCorrections: 0,
         kidsCallStars: 0,
+        streak: 0,
+        cleanTurns: 0,
+        totalEvaluatedTurns: 0,
+        mistakesLog: [],
         lastSpokenReply: 'Hi there! Tap Start Voice Call once, speak naturally, and I will answer you right as soon as you pause!',
         lastQuestionContext: 'how_is_day',
         lastTargetPhrase: '',
@@ -7955,11 +9284,35 @@
         } catch (e) {}
       }
 
+      const TUTOR_PERSONAS = {
+        emma: { label: 'Emma (US)', lang: 'en-US', rateMul: 1.0, pitch: 1.12, roleAdult: 'Voz Americana Natural • Conversación Manos Libres en Tiempo Real', roleKids: 'Teacher Emma • Súper Alegre y Didáctica ★' },
+        oliver: { label: 'Oliver (UK)', lang: 'en-GB', rateMul: 0.97, pitch: 0.98, roleAdult: 'British Clear Coaching • Pronunciación Clara y Ejecutiva', roleKids: 'Teacher Oliver • Fun Stories & Clear UK English ★' },
+        sofia: { label: 'Sofía (Bilingual)', lang: 'en-US', rateMul: 0.94, pitch: 1.15, roleAdult: 'Coach Bilingüe Didáctica • Guía EN/ES Paso a Paso', roleKids: 'Teacher Sofía • Bilingüe, Alegre y Cariñosa ★' }
+      };
+
+      function getActiveTutorPersona() {
+        return TUTOR_PERSONAS[AI_TUTOR_STATE.persona] || TUTOR_PERSONAS.emma;
+      }
+
+      function syncTutorPersonaUI() {
+        const p = getActiveTutorPersona();
+        const isKids = AI_TUTOR_STATE.edition === 'kids';
+        document.querySelectorAll('[data-tutor-persona]').forEach(b => {
+          b.classList.toggle('active', b.dataset.tutorPersona === (AI_TUTOR_STATE.persona || 'emma'));
+        });
+        const nameEl = document.getElementById('callPersonaName');
+        const roleEl = document.getElementById('callPersonaRole');
+        if (nameEl) nameEl.textContent = isKids ? `🌟 Tutor IA Kids — ${p.label}` : `💼 Tutor IA — ${p.label}`;
+        if (roleEl) roleEl.textContent = isKids ? p.roleKids : p.roleAdult;
+      }
+
       const EDITION_SCENARIOS = {
         adult: [
           {
             id: 'free_talk',
             label: '🗣️ Conversación Fluida',
+            goalEn: 'Goal: Speak naturally about your day, work, or interests.',
+            goalEs: 'Objetivo: conversa con naturalidad sobre tu día, trabajo o intereses.',
             opener: (name) => `Hi${name ? ' ' + name : ''}! I'm so happy to practice English with you today! How is your day going, and what have you been up to?`,
             context: 'how_is_day',
             hints: [
@@ -7969,8 +9322,23 @@
             ]
           },
           {
+            id: 'cafe_restaurant',
+            label: '☕ Café y Restaurante',
+            goalEn: 'Goal: Order politely, customize your meal, and ask for the bill.',
+            goalEs: 'Objetivo: ordena con cortesía, pide cambios y solicita la cuenta.',
+            opener: (name) => `Good afternoon${name ? ', ' + name : ''}! Welcome to Harbor Bistro! Can I get you started with coffee, water, or something from our lunch menu today?`,
+            context: 'cafe_order',
+            hints: [
+              'Hi! Could I have an iced latte and a chicken sandwich, please?',
+              'What do you recommend for someone who likes light, healthy food?',
+              'Could we get the check when you have a moment, please?'
+            ]
+          },
+          {
             id: 'job_interview',
             label: '💼 Entrevista Laboral',
+            goalEn: 'Goal: Present your experience, strengths, and career goals clearly.',
+            goalEs: 'Objetivo: presenta tu experiencia, fortalezas y metas con seguridad.',
             opener: (name) => `Welcome${name ? ', ' + name : ''}! Let's rock your English job interview together! First question: tell me a little bit about your current job or what kind of work you do!`,
             context: 'interview_role',
             hints: [
@@ -7982,6 +9350,8 @@
           {
             id: 'business_meeting',
             label: '📊 Reunión y Negociación',
+            goalEn: 'Goal: Share project status, negotiate timelines, and align stakeholders.',
+            goalEs: 'Objetivo: reporta avances, negocia plazos y alinea al equipo.',
             opener: (name) => `Great to have you on the call${name ? ', ' + name : ''}! Imagine we are starting a team meeting right now. What project or priority are you focusing on this week?`,
             context: 'meeting_priority',
             hints: [
@@ -7991,8 +9361,36 @@
             ]
           },
           {
+            id: 'visa_interview',
+            label: '🛂 Entrevista Consular',
+            goalEn: 'Goal: Give concise, calm answers about your travel purpose and ties.',
+            goalEs: 'Objetivo: responde de forma clara y segura sobre tu viaje y trabajo.',
+            opener: (name) => `Good morning${name ? ', ' + name : ''}. Let's practice a calm consular interview simulation. What is the purpose of your trip to the United States?`,
+            context: 'visa_purpose',
+            hints: [
+              'I am traveling for tourism to visit Miami with my family for ten days.',
+              'I work full-time in Panama and I am attending a five-day conference.',
+              'I will stay at a hotel downtown and return home on Sunday.'
+            ]
+          },
+          {
+            id: 'doctor_visit',
+            label: '🩺 Consulta Médica',
+            goalEn: 'Goal: Describe symptoms clearly and ask about treatment or next steps.',
+            goalEs: 'Objetivo: describe síntomas claramente y pregunta por indicaciones.',
+            opener: (name) => `Hello${name ? ', ' + name : ''}. Please have a seat. What brings you into the clinic today, and how long have you been feeling this way?`,
+            context: 'doctor_symptoms',
+            hints: [
+              'I have had a mild headache and a sore throat since yesterday morning.',
+              'Should I take this medicine after meals, and how many times a day?',
+              'Do I need to schedule a follow-up appointment next week?'
+            ]
+          },
+          {
             id: 'travel',
             label: '✈️ Viajes y Aeropuerto',
+            goalEn: 'Goal: Check in smoothly, ask about boarding gates, and handle hotel requests.',
+            goalEs: 'Objetivo: haz check-in, pregunta por puertas de embarque y hotel.',
             opener: (name) => `Ooh, travel English is so fun${name ? ', ' + name : ''}! Imagine you just arrived at the airport check-in counter. Where are you flying to today, and is your trip for business or vacation?`,
             context: 'travel_destination',
             hints: [
@@ -8004,6 +9402,8 @@
           {
             id: 'homework',
             label: '📚 Tareas y Gramática',
+            goalEn: 'Goal: Master tricky grammar points by speaking real examples out loud.',
+            goalEs: 'Objetivo: domina gramática clave creando ejemplos reales en voz alta.',
             opener: (name) => {
               const hws = appState.studentHomeworks || [];
               if (hws.length > 0) {
@@ -8023,6 +9423,8 @@
           {
             id: 'kids_animals',
             label: '🦁 Animals & Colors',
+            goalEn: 'Goal: Name favorite animals, colors, and earn shiny stars!',
+            goalEs: 'Objetivo: ¡nombra animales y colores en inglés para ganar estrellas!',
             opener: (name) => `Hello${name ? ' ' + name : ''}! Yay, I am so happy to talk with you! Let's play in English! Tell me: what is your favorite animal, and what color is it?`,
             context: 'kids_fav_animal',
             hints: [
@@ -8034,6 +9436,8 @@
           {
             id: 'kids_food',
             label: '🍕 Yummy Food',
+            goalEn: 'Goal: Say what yummy foods and drinks you love.',
+            goalEs: 'Objetivo: di tus comidas y bebidas favoritas en inglés.',
             opener: (name) => `Yummy time${name ? ', ' + name : ''}! Let's talk about delicious food in English! What food do you love eating the most—pizza, ice cream, apples, or chicken?`,
             context: 'kids_fav_food',
             hints: [
@@ -8045,6 +9449,8 @@
           {
             id: 'kids_family',
             label: '👨‍👩‍👧 Family & School',
+            goalEn: 'Goal: Talk about your family, friends, and fun school classes.',
+            goalEs: 'Objetivo: cuenta sobre tu familia, amigos y clases favoritas.',
             opener: (name) => `Hi superstar${name ? ' ' + name : ''}! Let's talk about your family and school! Who do you live with at home, and what do you like doing at school?`,
             context: 'kids_family_school',
             hints: [
@@ -8054,8 +9460,23 @@
             ]
           },
           {
+            id: 'kids_space',
+            label: '🚀 Space & Dinosaurs',
+            goalEn: 'Goal: Imagine exploring planets, rockets, and friendly dinosaurs!',
+            goalEs: 'Objetivo: ¡explora planetas, cohetes y dinosaurios hablando inglés!',
+            opener: (name) => `Blast off${name ? ', ' + name : ''}! We are flying in a shiny rocket ship today! Would you rather visit Mars, see a bright star, or meet a friendly green dinosaur?`,
+            context: 'kids_space_adventure',
+            hints: [
+              'I want to fly my rocket ship to the Moon and see the stars!',
+              'I want to meet a big friendly green dinosaur!',
+              'My favorite planet is blue Earth because of the ocean!'
+            ]
+          },
+          {
             id: 'kids_stories',
             label: '🦸 Superheroes & Fun',
+            goalEn: 'Goal: Invent fun superhero powers in full English sentences.',
+            goalEs: 'Objetivo: inventa superpoderes diciendo frases completas en inglés.',
             opener: (name) => `Woohoo${name ? ', ' + name : ''}! Imagine you are an awesome superhero today! Would you rather fly in the sky, run super fast, or talk to animals?`,
             context: 'kids_superpower',
             hints: [
@@ -8067,6 +9488,8 @@
           {
             id: 'kids_homework',
             label: '📚 Kids Homework',
+            goalEn: 'Goal: Practice repeating clear sentences with happy energy!',
+            goalEs: 'Objetivo: practica repitiendo frases claras con alegría.',
             opener: (name) => `You are doing amazing${name ? ', ' + name : ''}! Let's practice a fun English sentence together! Can you say out loud: "I am happy and ready to learn English"?`,
             context: 'repeat_drill',
             hints: [
@@ -8121,6 +9544,14 @@
         return list.find(s => s.id === AI_TUTOR_STATE.scenario) || list[0];
       }
 
+      function updateScenarioGoalBanner() {
+        const el = document.getElementById('callScenarioGoalText');
+        if (!el) return;
+        const cfg = getCurrentScenarioConfig();
+        const es = appState.uiLang === 'es';
+        el.textContent = (es ? (cfg.goalEs || cfg.goalEn) : (cfg.goalEn || cfg.goalEs)) || (es ? 'Objetivo: conversa con naturalidad en inglés.' : 'Goal: speak naturally in English.');
+      }
+
       function renderEditionScenarios() {
         const bar = document.getElementById('callScenarioBar');
         if (!bar) return;
@@ -8131,6 +9562,7 @@
         bar.innerHTML = list.map(s =>
           `<button type="button" class="call-scenario-chip ${s.id === AI_TUTOR_STATE.scenario ? 'active' : ''}" data-call-scenario="${s.id}">${escapeHtml(s.label)}</button>`
         ).join('');
+        updateScenarioGoalBanner();
 
         bar.querySelectorAll('[data-call-scenario]').forEach(chip => {
           chip.addEventListener('click', () => {
@@ -8140,10 +9572,11 @@
             AI_TUTOR_STATE.lastQuestionContext = cfg.context || 'general';
             AI_TUTOR_STATE.lastTargetPhrase = cfg.context === 'repeat_drill' ? 'I am happy and ready to learn English' : '';
             renderCallHints(cfg.hints);
+            updateScenarioGoalBanner();
             const opener = cfg.opener(AI_TUTOR_STATE.clientName);
             if (AI_TUTOR_STATE.callActive) {
               stopActiveListeningAndMic();
-              appendAiMessage('assistant', `🔄 **${cfg.label}:**\n"${opener}"`, opener, false, { spanishCoach: '', englishPractice: opener });
+              appendAiMessage('assistant', `🔄 **${cfg.label}:**\n"${opener}"`, opener, false, { spanishCoach: cfg.goalEs || '', englishPractice: opener });
               playDualNeuralTurn({ spanishCoach: '', englishPractice: opener }, () => {
                 if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
               });
@@ -8175,13 +9608,8 @@
         const stage = document.getElementById('tutorCallStage');
         if (stage) stage.dataset.tutorEdition = AI_TUTOR_STATE.edition;
 
-        const nameEl = document.getElementById('callPersonaName');
-        const roleEl = document.getElementById('callPersonaRole');
         const badgeEl = document.getElementById('callLevelBadge');
-        if (nameEl) nameEl.textContent = isKids ? '🌟 Tutor IA — Mundo Kids' : '💼 Tutor IA — Adultos y Empresas';
-        if (roleEl) roleEl.textContent = isKids
-          ? 'Teacher Alegre y Súper Didáctica • Responde al Instante sin Botones ★'
-          : 'Coach Femenina Alegre y Didáctica • Conversación Manos Libres en Tiempo Real';
+        syncTutorPersonaUI();
         if (badgeEl) badgeEl.textContent = isKids ? `⭐ ${AI_TUTOR_STATE.kidsCallStars} Stars • Pre-A1–A2` : `CEFR ${AI_TUTOR_STATE.level}`;
 
         const list = EDITION_SCENARIOS[AI_TUTOR_STATE.edition];
@@ -8191,11 +9619,12 @@
         const cfg = getCurrentScenarioConfig();
         AI_TUTOR_STATE.lastQuestionContext = cfg.context;
         renderCallHints(cfg.hints);
+        updateScenarioGoalBanner();
         const opener = cfg.opener(AI_TUTOR_STATE.clientName);
 
         if (AI_TUTOR_STATE.callActive) {
           stopActiveListeningAndMic();
-          appendAiMessage('assistant', `${isKids ? '🌟' : '💼'} **Modo ${isKids ? 'Kids' : 'Adultos y Empresas'} Activado:**\n"${opener}"`, opener, false, { spanishCoach: '', englishPractice: opener });
+          appendAiMessage('assistant', `${isKids ? '🌟' : '💼'} **Modo ${isKids ? 'Kids' : 'Adultos y Empresas'} Activado:**\n"${opener}"`, opener, false, { spanishCoach: cfg.goalEs || '', englishPractice: opener });
           playDualNeuralTurn({ spanishCoach: '', englishPractice: opener }, () => {
             if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
           });
@@ -8216,9 +9645,14 @@
           name: AI_TUTOR_STATE.clientName,
           goal: AI_TUTOR_STATE.clientGoal,
           level: AI_TUTOR_STATE.level,
+          persona: AI_TUTOR_STATE.persona || 'emma',
           facts: AI_TUTOR_STATE.facts,
           weaknesses: AI_TUTOR_STATE.weaknesses.slice(-8),
           history: AI_TUTOR_STATE.history.slice(-20),
+          mistakesLog: (AI_TUTOR_STATE.mistakesLog || []).slice(0, 50),
+          streak: AI_TUTOR_STATE.streak || 0,
+          cleanTurns: AI_TUTOR_STATE.cleanTurns || 0,
+          totalEvaluatedTurns: AI_TUTOR_STATE.totalEvaluatedTurns || 0,
           updatedAt: new Date().toISOString()
         };
         try { localStorage.setItem('tk_ai_profiles', JSON.stringify(profiles)); } catch (e) {}
@@ -8257,11 +9691,21 @@
         const wrap = document.getElementById('callHintsList');
         if (!wrap || !Array.isArray(hintsArr) || !hintsArr.length) return;
         wrap.innerHTML = hintsArr.slice(0, 3).map(h =>
-          `<button type="button" class="call-hint-pill" data-call-say="${escapeHtml(h)}">"${escapeHtml(h)}"</button>`
+          `<div class="call-hint-wrap">
+            <button type="button" class="call-hint-pill" data-call-say="${escapeHtml(h)}">"${escapeHtml(h)}"</button>
+            <button type="button" class="call-hint-audio" data-call-preview="${escapeHtml(h)}" aria-label="Preview audio">🔊</button>
+          </div>`
         ).join('');
         wrap.querySelectorAll('[data-call-say]').forEach(btn => {
           btn.addEventListener('click', () => {
             handleAiTutorSend(btn.dataset.callSay, true);
+          });
+        });
+        wrap.querySelectorAll('[data-call-preview]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const p = getActiveTutorPersona();
+            speakText(btn.dataset.callPreview, 0.92 * p.rateMul, p.lang, null, p.pitch);
           });
         });
       }
@@ -8328,7 +9772,8 @@
           return;
         }
 
-        const speedRate = opts.customRate || (AI_TUTOR_STATE.slowSpeech ? 0.86 : 1.03);
+        const persona = getActiveTutorPersona();
+        const speedRate = opts.customRate || ((AI_TUTOR_STATE.slowSpeech ? 0.85 : 1.02) * persona.rateMul);
 
         if (!esB64 && !enB64) {
           setCallStageState('connecting', '✨ Preparando voz alegre del Tutor IA...', 'TUTOR IA', '"' + (englishPractice || spanishCoach) + '"');
@@ -8375,7 +9820,7 @@
           if (enB64) {
             setCallStageState(
               'speaking',
-              '🇺🇸 Tutor IA hablándote en inglés...',
+              `🎙️ ${persona.label} hablándote en inglés...`,
               'TUTOR IA • ENGLISH VOICE',
               '"' + englishPractice + '"'
             );
@@ -8386,9 +9831,9 @@
 
         // Offline fallback only if cloud neural voice is unreachable
         const cleanSpeech = (englishPractice || spanishCoach).replace(/\*\*/g, '').trim();
-        setCallStageState('speaking', '🔊 Tutor IA hablándote...', 'TUTOR IA', '"' + cleanSpeech + '"');
+        setCallStageState('speaking', `🔊 ${persona.label} hablándote...`, 'TUTOR IA', '"' + cleanSpeech + '"');
         const isKids = AI_TUTOR_STATE.edition === 'kids';
-        speakText(cleanSpeech, AI_TUTOR_STATE.slowSpeech ? 0.82 : 0.98, 'en-US', finishOnce, isKids ? 1.2 : 1.15);
+        speakText(cleanSpeech, (AI_TUTOR_STATE.slowSpeech ? 0.82 : 0.96) * persona.rateMul, persona.lang, finishOnce, isKids ? 1.2 : persona.pitch);
       }
 
       // Instant Hands-Free Cloud Whisper VAD Loop (Understands Spanish, English & Spanglish with ZERO delay!)
@@ -8677,9 +10122,14 @@
         if (prof) {
           AI_TUTOR_STATE.clientGoal = prof.goal || 'Conversational Fluency';
           AI_TUTOR_STATE.level = prof.level || 'B1-B2';
+          AI_TUTOR_STATE.persona = prof.persona || 'emma';
           AI_TUTOR_STATE.facts = prof.facts || {};
           AI_TUTOR_STATE.weaknesses = Array.isArray(prof.weaknesses) ? prof.weaknesses : [];
           AI_TUTOR_STATE.history = Array.isArray(prof.history) ? prof.history : [];
+          AI_TUTOR_STATE.mistakesLog = Array.isArray(prof.mistakesLog) ? prof.mistakesLog : [];
+          AI_TUTOR_STATE.streak = Number(prof.streak || 0);
+          AI_TUTOR_STATE.cleanTurns = Number(prof.cleanTurns || 0);
+          AI_TUTOR_STATE.totalEvaluatedTurns = Number(prof.totalEvaluatedTurns || 0);
           const lvlSel = document.getElementById('aiLevelSelect');
           const goalSel = document.getElementById('aiClientGoalSelect');
           if (lvlSel) lvlSel.value = AI_TUTOR_STATE.level;
@@ -8688,21 +10138,101 @@
           AI_TUTOR_STATE.facts = {};
           AI_TUTOR_STATE.weaknesses = [];
           AI_TUTOR_STATE.history = [];
+          AI_TUTOR_STATE.mistakesLog = [];
+          AI_TUTOR_STATE.streak = 0;
+          AI_TUTOR_STATE.cleanTurns = 0;
+          AI_TUTOR_STATE.totalEvaluatedTurns = 0;
         }
         const stream = document.getElementById('aiChatStream');
         if (stream) stream.innerHTML = '';
         if (AI_TUTOR_STATE.history.length > 0) {
-          AI_TUTOR_STATE.history.forEach(item => appendAiMessage(item.role, item.text, item.speak, true));
+          AI_TUTOR_STATE.history.forEach(item => appendAiMessage(item.role, item.text, item.speak, true, item.voicePayload || null, item.diffObj || null));
         } else {
           const helloName = AI_TUTOR_STATE.clientName ? `, **${AI_TUTOR_STATE.clientName}**` : '';
           appendAiMessage(
             'assistant',
-            `📞 **¡Hola${helloName}! Soy tu Tutor IA con Voz Alegre y Didáctica.**\n\nElige arriba **💼 Adultos y Empresarial** o **🌟 Versión Kids**, presiona **«Iniciar Llamada»** una sola vez y habla con total naturalidad:\n• **Sin presionar botones al terminar de hablar:** te respondo al instante apenas haces una pausa\n• **Sigo el hilo exacto de lo que me cuentes** para practicar tu inglés de verdad.`,
+            `📞 **¡Hola${helloName}! Soy tu Tutor IA con Voz Alegre y Didáctica.**\n\nElige arriba **💼 Adultos y Empresarial** o **🌟 Versión Kids**, presiona **«Iniciar Llamada»** una sola vez y habla con total naturalidad:\n• **Sin presionar botones al terminar de hablar:** te respondo al instante apenas haces una pausa\n• **Sigo el hilo exacto de lo que me cuentes** con correcciones estilo Learna y cuaderno de progreso.`,
             `Hi${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! Tap Start Voice Call once, speak naturally, and I will follow everything you say!`,
-            true
+            true,
+            { spanishCoach: '¡Hola! Toca Iniciar Llamada una vez, habla con naturalidad en inglés o español, y recibirás guía didáctica y correcciones instantáneas.', englishPractice: `Hi${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! Tap Start Voice Call once, speak naturally, and I will follow everything you say!` }
           );
         }
         updateAiMemoryBadge();
+        updateLearnaStatsStrip();
+        syncTutorPersonaUI();
+      }
+
+      function updateLearnaStatsStrip() {
+        const es = appState.uiLang === 'es';
+        const streakEl = document.getElementById('learnaStreakPill');
+        const accEl = document.getElementById('learnaAccuracyPill');
+        const nbBtnTxt = document.getElementById('learnaNotebookBtnText');
+        const total = AI_TUTOR_STATE.totalEvaluatedTurns || 0;
+        const pct = total > 0 ? Math.round(((AI_TUTOR_STATE.cleanTurns || 0) / total) * 100) : null;
+        if (streakEl) streakEl.textContent = `🔥 ${es ? 'Racha' : 'Streak'}: ${AI_TUTOR_STATE.streak || 0}`;
+        if (accEl) accEl.textContent = `🎯 ${es ? 'Precisión' : 'Accuracy'}: ${pct !== null ? pct + '%' : '—'}`;
+        if (nbBtnTxt) nbBtnTxt.textContent = `${es ? 'Mis Correcciones' : 'Mistakes'} (${(AI_TUTOR_STATE.mistakesLog || []).length})`;
+      }
+
+      function recordLearnerTurnEvaluation(rawText, corrObj) {
+        const clean = String(rawText || '').trim();
+        const words = clean.split(/\s+/).filter(Boolean);
+        if (words.length < 2) return null;
+        AI_TUTOR_STATE.totalEvaluatedTurns = (AI_TUTOR_STATE.totalEvaluatedTurns || 0) + 1;
+        const hasIssue = corrObj && Array.isArray(corrObj.notes) && corrObj.notes.length > 0 && corrObj.improved && corrObj.improved.toLowerCase() !== clean.toLowerCase();
+        if (hasIssue) {
+          AI_TUTOR_STATE.streak = 0;
+          const entry = {
+            said: clean,
+            natural: corrObj.improved,
+            why: corrObj.notes[0],
+            scenario: getCurrentScenarioConfig().label || 'Conversation',
+            ts: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          };
+          if (!Array.isArray(AI_TUTOR_STATE.mistakesLog)) AI_TUTOR_STATE.mistakesLog = [];
+          AI_TUTOR_STATE.mistakesLog.unshift(entry);
+          if (AI_TUTOR_STATE.mistakesLog.length > 50) AI_TUTOR_STATE.mistakesLog.length = 50;
+          updateLearnaStatsStrip();
+          return { clean: false, said: entry.said, natural: entry.natural, why: entry.why };
+        }
+        AI_TUTOR_STATE.cleanTurns = (AI_TUTOR_STATE.cleanTurns || 0) + 1;
+        AI_TUTOR_STATE.streak = (AI_TUTOR_STATE.streak || 0) + 1;
+        updateLearnaStatsStrip();
+        return { clean: true };
+      }
+
+      function renderMistakesNotebook() {
+        const body = document.getElementById('mistakesModalBody');
+        if (!body) return;
+        const es = appState.uiLang === 'es';
+        const list = Array.isArray(AI_TUTOR_STATE.mistakesLog) ? AI_TUTOR_STATE.mistakesLog : [];
+        if (!list.length) {
+          body.innerHTML = `<div style="text-align:center;padding:28px 18px;color:#475569">
+            <div style="font-size:2.2rem;margin-bottom:8px">🌟</div>
+            <strong style="display:block;color:#0f1d30;margin-bottom:4px">${es ? '¡Sin correcciones pendientes!' : 'No mistakes logged yet!'}</strong>
+            <span style="font-size:0.84rem">${es ? 'Habla o escribe en inglés con Tutor IA. Cada tip didáctico aparecerá aquí con audio.' : 'Speak or type in English with Tutor IA. Every didactic tip will be saved here with audio.'}</span>
+          </div>`;
+          return;
+        }
+        body.innerHTML = list.map((item, idx) => `
+          <div class="mistake-entry-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+              <span style="font-size:0.72rem;font-weight:800;color:#64748b">${escapeHtml(item.scenario || 'Tutor IA')} • ${escapeHtml(item.ts || '')}</span>
+              <button type="button" class="ai-mini-btn" data-nb-speak="${idx}">🔊 ${es ? 'Escuchar' : 'Listen'}</button>
+            </div>
+            <div><span class="learna-diff-said">✕ ${escapeHtml(item.said)}</span></div>
+            <div style="margin-top:2px"><span class="learna-diff-better">✓ ${escapeHtml(item.natural)}</span></div>
+            <div class="learna-diff-why">💡 ${escapeHtml(item.why)}</div>
+          </div>`).join('');
+        body.querySelectorAll('[data-nb-speak]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = list[Number(btn.dataset.nbSpeak)];
+            if (it && it.natural) {
+              const p = getActiveTutorPersona();
+              speakText(it.natural, 0.92 * p.rateMul, p.lang, null, p.pitch);
+            }
+          });
+        });
       }
 
       function formatAiHtml(text) {
@@ -8723,9 +10253,10 @@
         }
       }
 
-      function appendAiMessage(role, text, speakableText, skipHistory, voicePayload) {
+      function appendAiMessage(role, text, speakableText, skipHistory, voicePayload, diffObj) {
         const stream = document.getElementById('aiChatStream');
         if (!stream) return;
+        const es = appState.uiLang === 'es';
         const msg = document.createElement('div');
         msg.className = `ai-msg ${role}`;
         const bubble = document.createElement('div');
@@ -8733,7 +10264,29 @@
         bubble.innerHTML = formatAiHtml(text);
         msg.appendChild(bubble);
 
-        const speechSource = speakableText || text.replace(/\*\*/g, '').replace(/[✓💡🎯📚💬📝✨📊🎙️🧠📞🗣️💼✈️🌟🦁🍕👨‍👩‍👧🦸⭐🔄🇪🇸🇺🇸]/g, '');
+        if (role === 'user' && diffObj) {
+          const dCard = document.createElement('div');
+          if (diffObj.clean) {
+            dCard.className = 'learna-diff-card clean';
+            dCard.textContent = '✓ Natural English!';
+          } else {
+            dCard.className = 'learna-diff-card';
+            dCard.innerHTML = `<div><span class="learna-diff-said">✕ ${escapeHtml(diffObj.said)}</span></div>
+              <div><span class="learna-diff-better">✓ ${escapeHtml(diffObj.natural)}</span></div>
+              <div class="learna-diff-why">💡 ${escapeHtml(diffObj.why)}</div>
+              <div style="margin-top:4px"><button type="button" class="ai-mini-btn" data-diff-speak="1">🔊 ${es ? 'Escuchar natural' : 'Hear natural'}</button></div>`;
+            const spkBtn = dCard.querySelector('[data-diff-speak]');
+            if (spkBtn) {
+              spkBtn.addEventListener('click', () => {
+                const p = getActiveTutorPersona();
+                speakText(diffObj.natural, 0.92 * p.rateMul, p.lang, null, p.pitch);
+              });
+            }
+          }
+          msg.appendChild(dCard);
+        }
+
+        const speechSource = speakableText || text.replace(/\*\*/g, '').replace(/[✓💡🎯📚💬📝✨📊🎙️🧠📞🗣️💼✈️🌟🦁🍕👨‍👩‍👧🦸⭐🔄🇪🇸🇺🇸☕🩺🛂🚀]/g, '');
 
         if (role === 'assistant') {
           const actions = document.createElement('div');
@@ -8743,24 +10296,62 @@
           const playBtn = document.createElement('button');
           playBtn.type = 'button';
           playBtn.className = 'ai-mini-btn';
-          playBtn.textContent = '🔊 Escuchar (1×)';
+          playBtn.textContent = '🔊 1×';
           playBtn.addEventListener('click', () => {
             unlockTutorAudioPlayer();
-            playDualNeuralTurn({ ...vObj, forcePlay: true, customRate: 1.03 });
+            const p = getActiveTutorPersona();
+            playDualNeuralTurn({ ...vObj, forcePlay: true, customRate: 1.02 * p.rateMul });
           });
 
           const slowBtn = document.createElement('button');
           slowBtn.type = 'button';
           slowBtn.className = 'ai-mini-btn';
-          slowBtn.textContent = '🐢 Didáctico (0.85×)';
+          slowBtn.textContent = '🐢 0.85×';
           slowBtn.addEventListener('click', () => {
             unlockTutorAudioPlayer();
-            playDualNeuralTurn({ ...vObj, forcePlay: true, customRate: 0.85 });
+            playDualNeuralTurn({ ...vObj, forcePlay: true, customRate: 0.84 });
+          });
+
+          const transBtn = document.createElement('button');
+          transBtn.type = 'button';
+          transBtn.className = 'ai-mini-btn';
+          transBtn.textContent = es ? '🌐 Traducir' : '🌐 Translate ES';
+          const transBox = document.createElement('div');
+          transBox.className = 'ai-translate-box';
+          transBox.style.display = 'none';
+          transBtn.addEventListener('click', () => {
+            if (transBox.style.display === 'block') {
+              transBox.style.display = 'none';
+              transBtn.textContent = es ? '🌐 Traducir' : '🌐 Translate ES';
+              return;
+            }
+            const gloss = (vObj.spanishCoach && vObj.spanishCoach.trim())
+              ? vObj.spanishCoach.trim()
+              : 'Guía rápida: escucha la frase en inglés, repite en voz alta imitando el ritmo y responde con una oración completa sobre ti.';
+            transBox.innerHTML = `<strong>🇪🇸 Guía en Español:</strong> ${escapeHtml(gloss)}`;
+            transBox.style.display = 'block';
+            transBtn.textContent = es ? '🌐 Ocultar ES' : '🌐 Hide ES';
+          });
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'ai-mini-btn';
+          copyBtn.textContent = '📋 Copy';
+          copyBtn.addEventListener('click', () => {
+            const plain = speechSource.trim();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(plain).then(() => showToast(es ? 'Frase copiada' : 'Phrase copied')).catch(() => showToast(plain.slice(0, 40)));
+            } else {
+              showToast(es ? 'Listo para copiar' : 'Ready to copy');
+            }
           });
 
           actions.appendChild(playBtn);
           actions.appendChild(slowBtn);
+          actions.appendChild(transBtn);
+          actions.appendChild(copyBtn);
           msg.appendChild(actions);
+          msg.appendChild(transBox);
         }
 
         stream.appendChild(msg);
@@ -8770,14 +10361,16 @@
           const plainText = voicePayload
             ? ((voicePayload.spanishCoach ? voicePayload.spanishCoach + ' ' : '') + (voicePayload.englishPractice || '')).trim()
             : text.replace(/\*\*/g, '');
-          AI_TUTOR_STATE.history.push({ role, text, plainText, speak: speechSource });
+          AI_TUTOR_STATE.history.push({ role, text, plainText, speak: speechSource, voicePayload: voicePayload || null, diffObj: diffObj || null });
           saveCurrentAiProfile();
         }
       }
 
       // Expanded 35+ Didactic Grammar & Natural Phrasing Detector
       function detectEnglishCorrections(rawInput) {
-        let improved = rawInput.replace(/^correct( this sentence)?:\s*/i, '').trim();
+        let improved = String(rawInput || '')
+          .replace(/^(correct( this sentence)?|explain|make this more professional|translate)\s*:\s*/i, '')
+          .trim();
         const notes = [];
         const rules = [
           { re: /\b(yesterday) i go\b/gi, rep: (_, y) => y + ' I went', note: 'usa "went" en pasado con yesterday', tag: 'Past Simple' },
@@ -8791,6 +10384,11 @@
               return 'I have already ' + (map[v.toLowerCase()] || v);
             }, note: 'con "already" usamos Present Perfect (have + participio)', tag: 'Present Perfect' },
           { re: /\bi have (\d+) years( old)?\b/gi, rep: 'I am $1 years old', note: 'en inglés la edad usa "I am", nunca "I have"', tag: 'Age with To Be' },
+          { re: /\bi have hunger\b/gi, rep: 'I am hungry', note: 'en inglés decimos "I am hungry", nunca "I have hunger"', tag: 'States with To Be' },
+          { re: /\binformations\b/gi, rep: 'information', note: '"information" es incontable (sin "-s")', tag: 'Uncountable Nouns' },
+          { re: /\bi lost the bus\b/gi, rep: 'I missed the bus', note: 'para transporte perdido usa "missed the bus"', tag: 'Collocations' },
+          { re: /\bmake a party\b/gi, rep: 'throw a party', note: 'en inglés natural decimos "throw a party" o "have a party"', tag: 'Collocations' },
+          { re: /\bassist to (a|the|my)?\s*meeting\b/gi, rep: (_, art) => 'attend ' + (art ? art + ' ' : '') + 'meeting', note: 'asistir a una reunión es "attend a meeting"', tag: 'False Friends' },
           { re: /\bi am agree\b/gi, rep: 'I agree', note: '"agree" es un verbo directo, sin "am"', tag: 'I Agree' },
           { re: /\bare you agree\b/gi, rep: 'Do you agree', note: 'pregunta con "Do you agree?"', tag: 'Do You Agree' },
           { re: /\b(he|she|it) don't\b/gi, rep: "$1 doesn't", note: "usa doesn't con he, she, it", tag: '3rd Person' },
@@ -9208,7 +10806,7 @@
       }
 
       async function askCloudOrLocalTutor(userMsg) {
-        const apiKey = (localStorage.getItem('tk_gemini_key') || '').trim();
+        const apiKey = (localStorage.getItem('tk_ai_engine_key') || localStorage.getItem('tk_gemini_key') || '').trim();
         if (apiKey) {
           try {
             const corr = detectEnglishCorrections(userMsg);
@@ -9223,7 +10821,7 @@
             }));
             const sysPrompt = isKids
               ? `You are a cheerful, warm, super didactic female Kids English Teacher on a live voice call with a child (ages 6-12, Pre-A1 to A2). ALWAYS follow the exact topic the child just talked about! Keep responses short (2 simple upbeat sentences), praise them enthusiastically, gently model correct English if they made a slip, and ask ONE fun follow-up question directly connected to what they just said. ${memWho}`
-              : `You are a cheerful, upbeat, warm, and highly didactic female English Speaking Coach on a LIVE PHONE CALL with an adult/corporate learner (${cfg.label}, CEFR ${AI_TUTOR_STATE.level}). CRITICAL RULE: Always follow the exact sequence and topic of what the caller just said—never change the subject randomly! Gently recast any grammar slip didactically in 1 short sentence, respond directly to their point or question, and end with ONE natural follow-up question about what they just told you (max 3 spoken sentences total). ${memWho}Goal: ${AI_TUTOR_STATE.clientGoal}.`;
+              : `You are a cheerful, upbeat, warm, and highly didactic English Speaking Coach (${getActiveTutorPersona().label}) on a LIVE PHONE CALL with an adult/corporate learner (${cfg.label}, CEFR ${AI_TUTOR_STATE.level}). CRITICAL RULE: Always follow the exact sequence and topic of what the caller just said—never change the subject randomly! Gently recast any grammar slip didactically in 1 short sentence, respond directly to their point or question, and end with ONE natural follow-up question about what they just told you (max 3 spoken sentences total). ${memWho}Goal: ${AI_TUTOR_STATE.clientGoal}.`;
             const contents = recentHist.concat([{ role: 'user', parts: [{ text: userMsg }] }]);
             const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
               method: 'POST',
@@ -9236,7 +10834,7 @@
             if (res.ok) {
               const data = await res.json();
               const out = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-              if (out) return { text: out, speak: out };
+              if (out) return { text: out, speak: out, corr };
             }
           } catch (err) {}
         }
@@ -9251,10 +10849,15 @@
           updateAiMemoryBadge();
         }
 
-        appendAiMessage('user', userTranscript);
-
         const localCorr = detectEnglishCorrections(userTranscript);
         const cloudCorr = cloudData.correction && cloudData.correction.natural ? cloudData.correction : null;
+        const evalPayload = cloudCorr
+          ? { improved: cloudCorr.natural, notes: [cloudCorr.why || 'Forma natural en inglés'] }
+          : localCorr;
+        const userDiffObj = recordLearnerTurnEvaluation(cloudCorr ? (cloudCorr.said || userTranscript) : userTranscript, evalPayload);
+
+        appendAiMessage('user', userTranscript, userTranscript, false, null, userDiffObj);
+
         if (cloudCorr) {
           showLiveCorrectionBanner(cloudCorr.said || userTranscript, cloudCorr.natural, [cloudCorr.why || 'Forma natural en inglés']);
         } else {
@@ -9329,9 +10932,14 @@
 
         // Offline Fallback
         AI_TUTOR_STATE.callTurns++;
-        appendAiMessage('user', clean);
+        const localCorr = detectEnglishCorrections(clean);
+        const userDiffObj = recordLearnerTurnEvaluation(clean, localCorr);
+        appendAiMessage('user', clean, clean, false, null, userDiffObj);
         const reply = await askCloudOrLocalTutor(clean);
-        appendAiMessage('assistant', reply.text, reply.speak, false, { spanishCoach: '', englishPractice: reply.speak });
+        const coachTip = localCorr.notes.length
+          ? `Tip rápido: mejor decir "${localCorr.improved}" (${localCorr.notes[0]}).`
+          : '¡Excelente continuidad! Escucha la pregunta en inglés y responde con una oración completa.';
+        appendAiMessage('assistant', reply.text, reply.speak, false, { spanishCoach: coachTip, englishPractice: reply.speak });
         if (AI_TUTOR_STATE.callActive || fromVoiceCall || AI_TUTOR_STATE.autoVoice) {
           playDualNeuralTurn({ spanishCoach: '', englishPractice: reply.speak }, () => {
             if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
@@ -9345,8 +10953,8 @@
         refreshAiHomeworkPill();
         if (!AI_TUTOR_STATE.booted) {
           AI_TUTOR_STATE.booted = true;
-          const savedKey = localStorage.getItem('tk_gemini_key') || '';
-          const keyInput = document.getElementById('aiGeminiKeyInput');
+          const savedKey = localStorage.getItem('tk_ai_engine_key') || localStorage.getItem('tk_gemini_key') || '';
+          const keyInput = document.getElementById('aiEngineKeyInput');
           const statusEl = document.getElementById('aiEngineStatus');
           if (keyInput && savedKey) {
             keyInput.value = savedKey;
@@ -9357,7 +10965,46 @@
           if (nameInput && lastName) nameInput.value = lastName;
           setTutorEdition(AI_TUTOR_STATE.edition || 'adult', false);
           switchAiClientProfile(lastName);
+          syncTutorPersonaUI();
+          updateLearnaStatsStrip();
+          updateScenarioGoalBanner();
+        } else {
+          syncTutorPersonaUI();
+          updateLearnaStatsStrip();
+          updateScenarioGoalBanner();
         }
+      }
+
+      document.querySelectorAll('[data-tutor-persona]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AI_TUTOR_STATE.persona = btn.dataset.tutorPersona || 'emma';
+          syncTutorPersonaUI();
+          saveCurrentAiProfile();
+          const p = getActiveTutorPersona();
+          showToast(`🎙️ Tutor: ${p.label}`);
+        });
+      });
+
+      const openMistakesNbBtn = document.getElementById('openMistakesNotebookBtn');
+      if (openMistakesNbBtn) {
+        openMistakesNbBtn.addEventListener('click', () => {
+          renderMistakesNotebook();
+          const modal = document.getElementById('tutorMistakesModal');
+          if (modal) modal.classList.add('open');
+        });
+      }
+      const clearMistakesNbBtn = document.getElementById('clearMistakesNotebookBtn');
+      if (clearMistakesNbBtn) {
+        clearMistakesNbBtn.addEventListener('click', () => {
+          AI_TUTOR_STATE.mistakesLog = [];
+          AI_TUTOR_STATE.cleanTurns = 0;
+          AI_TUTOR_STATE.totalEvaluatedTurns = 0;
+          AI_TUTOR_STATE.streak = 0;
+          saveCurrentAiProfile();
+          updateLearnaStatsStrip();
+          renderMistakesNotebook();
+          showToast(appState.uiLang === 'es' ? 'Cuaderno de correcciones limpiado' : 'Mistakes notebook cleared');
+        });
       }
 
       // Edition Switcher Buttons (Inside Tutor IA + Direct Launchers from Kids & Corporate views!)
@@ -9514,12 +11161,13 @@
       const aiSaveKeyBtn = document.getElementById('aiSaveKeyBtn');
       if (aiSaveKeyBtn) {
         aiSaveKeyBtn.addEventListener('click', () => {
-          const val = (document.getElementById('aiGeminiKeyInput')?.value || '').trim();
+          const val = (document.getElementById('aiEngineKeyInput')?.value || '').trim();
           const statusEl = document.getElementById('aiEngineStatus');
           if (val) {
-            localStorage.setItem('tk_gemini_key', val);
+            localStorage.setItem('tk_ai_engine_key', val);
             if (statusEl) statusEl.textContent = 'Motor activo: IA en la Nube Conectada';
           } else {
+            localStorage.removeItem('tk_ai_engine_key');
             localStorage.removeItem('tk_gemini_key');
             if (statusEl) statusEl.textContent = 'Motor activo: Tutor IA Conversacional Integrado';
           }
@@ -9544,7 +11192,7 @@
          ============================================================ */
       let scrollRevealObserver = null;
       function refreshScrollReveal() {
-        const targets = document.querySelectorAll('.home-hero, .track-card, .section-card, .exec-program-card, .exec-cefr-card, .exec-process-step, .kids-game-card, .kids-arena-box, .kids-test-box, .panel-box, .visa-home-strip, .exec-cta-banner, .ai-tutor-shell');
+        const targets = document.querySelectorAll('.home-hero, .didactic-bridge, .track-card, .section-card, .exec-industry-spotlight, .exec-team-estimator, .exec-program-card, .exec-cefr-card, .exec-process-step, .kids-milestone-box, .kids-flashcards-box, .kids-game-card, .kids-arena-box, .kids-test-box, .panel-box, .visa-home-strip, .exec-cta-banner, .ai-tutor-shell');
         targets.forEach(el => el.classList.add('reveal-on-scroll'));
         if (!('IntersectionObserver' in window)) {
           targets.forEach(el => el.classList.add('is-visible'));
