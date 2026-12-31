@@ -9557,6 +9557,76 @@
         el.textContent = (es ? (cfg.goalEs || cfg.goalEn) : (cfg.goalEn || cfg.goalEs)) || (es ? 'Objetivo: conversa con naturalidad en inglés.' : 'Goal: speak naturally in English.');
       }
 
+      const SCENARIO_STARTERS_ES = {
+        free_talk: {
+          meaningEs: '¡Hola! Mi día va excelente y quiero practicar mi conversación en inglés.',
+          coachEs: (n) => `¡Hola${n ? ' ' + n : ''}! Qué alegría saludarte hoy. Vamos a tener una charla súper fluida: yo te guío y en pantalla te dejo escrita exactamente la respuesta que debes decir en inglés. ¡Empecemos con esta frase!`
+        },
+        cafe_restaurant: {
+          meaningEs: '¡Hola! ¿Me podrías dar un latte frío y un sándwich de pollo, por favor?',
+          coachEs: (n) => `¡Bienvenido a nuestra cafetería${n ? ', ' + n : ''}! Imagina que soy quien te atiende hoy. Pídeme tu bebida y tu almuerzo diciendo en voz alta la respuesta en inglés que tienes en pantalla.`
+        },
+        job_interview: {
+          meaningEs: 'Trabajo en atención al cliente y operaciones, gestionando solicitudes diarias de clientes.',
+          coachEs: (n) => `¡Excelente${n ? ', ' + n : ''}! Vamos a practicar tu entrevista laboral en inglés con total seguridad. Cuéntame a qué te dedicas diciendo la respuesta escrita en pantalla.`
+        },
+        business_meeting: {
+          meaningEs: 'Esta semana estoy preparando un reporte de ventas y coordinando con nuestros clientes.',
+          coachEs: (n) => `¡Qué gusto tenerte en la reunión${n ? ', ' + n : ''}! Imagina que iniciamos nuestra junta semanal. Cuéntale al equipo tu prioridad de esta semana usando la frase en inglés en pantalla.`
+        },
+        visa_interview: {
+          meaningEs: 'Viajo por turismo para visitar Miami con mi familia durante diez días.',
+          coachEs: (n) => `¡Muy bien${n ? ', ' + n : ''}! Practiquemos tu entrevista consular con calma y seguridad. Responde cuál es el motivo de tu viaje diciendo la frase en inglés escrita en pantalla.`
+        },
+        doctor_visit: {
+          meaningEs: 'Tengo un leve dolor de cabeza y dolor de garganta desde ayer por la mañana.',
+          coachEs: (n) => `¡Adelante${n ? ', ' + n : ''}! Imagina que estás en consulta médica en inglés. Explícame tus síntomas diciendo con calma la respuesta escrita en pantalla.`
+        },
+        travel: {
+          meaningEs: '¡Vuelo a Miami por unas vacaciones familiares de una semana!',
+          coachEs: (n) => `¡Qué emoción viajar${n ? ', ' + n : ''}! Imagina que llegaste al mostrador del aeropuerto. Dime hacia dónde viajas leyendo en voz alta la respuesta en inglés de tu pantalla.`
+        },
+        homework: {
+          meaningEs: 'Ayer fui a la oficina y envié un correo electrónico.',
+          coachEs: (n) => `¡Genial${n ? ', ' + n : ''}! Vamos a practicar gramática y tareas de forma súper fácil. Di en voz alta en pasado simple la oración en inglés que ves escrita en pantalla.`
+        },
+        kids_animals: {
+          meaningEs: '¡Mi animal favorito es el perro! Es de color café y blanco.',
+          coachEs: (n) => `¡Hola${n ? ' ' + n : ''}! ¡Qué alegría jugar en inglés contigo! Cuéntame cuál es tu animal favorito diciendo en voz alta la frase en inglés que ves en pantalla.`
+        },
+        kids_food: {
+          meaningEs: '¡Me encanta comer pizza de queso y helado de chocolate!',
+          coachEs: (n) => `¡Qué rico${n ? ', ' + n : ''}! Vamos a hablar de comida deliciosa en inglés. Dime qué te encanta comer leyendo la frase en inglés en pantalla.`
+        },
+        kids_family: {
+          meaningEs: '¡Vivo con mi mamá, mi papá y mi hermanito!',
+          coachEs: (n) => `¡Hola campeón${n ? ' ' + n : ''}! Hablemos de tu familia en inglés. Cuéntame con quién vives en casa diciendo la frase en inglés de la pantalla.`
+        },
+        kids_space: {
+          meaningEs: '¡Quiero volar mi cohete espacial a la Luna y ver las estrellas!',
+          coachEs: (n) => `¡Tres, dos, uno, despegue${n ? ', ' + n : ''}! Dime a dónde quieres volar en tu cohete leyendo en voz alta la frase en inglés.`
+        },
+        kids_stories: {
+          meaningEs: '¡Quiero volar alto en el cielo azul como un superhéroe!',
+          coachEs: (n) => `¡Súper${n ? ', ' + n : ''}! Imagina que hoy eres un superhéroe. Dime qué superpoder quieres tener diciendo la frase en inglés en pantalla.`
+        },
+        kids_homework: {
+          meaningEs: '¡Estoy feliz y listo para aprender inglés!',
+          coachEs: (n) => `¡Lo estás haciendo increíble${n ? ', ' + n : ''}! Repite conmigo con mucha energía la frase en inglés que te puse en pantalla.`
+        }
+      };
+
+      function getScenarioStarterPrompt(cfg) {
+        const meta = SCENARIO_STARTERS_ES[cfg && cfg.id] || SCENARIO_STARTERS_ES.free_talk;
+        const targetEn = (cfg && cfg.hints && cfg.hints[0]) || 'Hi! My day is going great, and I want to practice my English speaking.';
+        return {
+          targetEn,
+          meaningEs: meta.meaningEs,
+          coachEs: meta.coachEs(AI_TUTOR_STATE.clientName),
+          altHints: (cfg && Array.isArray(cfg.hints) && cfg.hints.length > 1) ? cfg.hints.slice(1, 3) : []
+        };
+      }
+
       function renderEditionScenarios() {
         const bar = document.getElementById('callScenarioBar');
         if (!bar) return;
@@ -9574,20 +9644,27 @@
             bar.querySelectorAll('[data-call-scenario]').forEach(c => c.classList.toggle('active', c === chip));
             AI_TUTOR_STATE.scenario = chip.dataset.callScenario;
             const cfg = getCurrentScenarioConfig();
+            const starter = getScenarioStarterPrompt(cfg);
             AI_TUTOR_STATE.lastQuestionContext = cfg.context || 'general';
             AI_TUTOR_STATE.lastTargetPhrase = cfg.context === 'repeat_drill' ? 'I am happy and ready to learn English' : '';
-            renderCallHints(cfg.hints);
+            updateWrittenEnglishPrompter(starter.targetEn, starter.meaningEs, null);
+            renderCallHints(starter.altHints);
             updateScenarioGoalBanner();
-            const opener = cfg.opener(AI_TUTOR_STATE.clientName);
             if (AI_TUTOR_STATE.callActive) {
               stopActiveListeningAndMic();
-              appendAiMessage('assistant', `🔄 **${cfg.label}:**\n"${opener}"`, opener, false, { spanishCoach: cfg.goalEs || '', englishPractice: opener });
-              playDualNeuralTurn({ spanishCoach: '', englishPractice: opener }, () => {
+              const msg = `🎙️ **Tutor IA (${cfg.label}):** ${starter.coachEs}\n\n🗣️ **Lo que debes decir en inglés:** **"${starter.targetEn}"**\n*(${starter.meaningEs})*`;
+              appendAiMessage('assistant', msg, starter.targetEn, false, {
+                spanishCoach: starter.coachEs,
+                targetEnglishToSay: starter.targetEn,
+                targetSpanishMeaning: starter.meaningEs
+              });
+              playDualNeuralTurn({
+                spanishCoach: starter.coachEs,
+                targetEnglishToSay: starter.targetEn,
+                targetSpanishMeaning: starter.meaningEs
+              }, () => {
                 if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
               });
-            } else {
-              const cap = document.getElementById('callCaptionText');
-              if (cap) cap.textContent = '"' + opener + '"';
             }
           });
         });
@@ -9622,21 +9699,29 @@
         renderEditionScenarios();
 
         const cfg = getCurrentScenarioConfig();
+        const starter = getScenarioStarterPrompt(cfg);
         AI_TUTOR_STATE.lastQuestionContext = cfg.context;
-        renderCallHints(cfg.hints);
+        updateWrittenEnglishPrompter(starter.targetEn, starter.meaningEs, null);
+        renderCallHints(starter.altHints);
         updateScenarioGoalBanner();
-        const opener = cfg.opener(AI_TUTOR_STATE.clientName);
 
         if (AI_TUTOR_STATE.callActive) {
           stopActiveListeningAndMic();
-          appendAiMessage('assistant', `${isKids ? '🌟' : '💼'} **Modo ${isKids ? 'Kids' : 'Adultos y Empresas'} Activado:**\n"${opener}"`, opener, false, { spanishCoach: cfg.goalEs || '', englishPractice: opener });
-          playDualNeuralTurn({ spanishCoach: '', englishPractice: opener }, () => {
+          const msg = `${isKids ? '🌟' : '💼'} **Tutor IA (${isKids ? 'Kids' : 'Adultos y Empresas'}):** ${starter.coachEs}\n\n🗣️ **Lo que debes decir en inglés:** **"${starter.targetEn}"**\n*(${starter.meaningEs})*`;
+          appendAiMessage('assistant', msg, starter.targetEn, false, {
+            spanishCoach: starter.coachEs,
+            targetEnglishToSay: starter.targetEn,
+            targetSpanishMeaning: starter.meaningEs
+          });
+          playDualNeuralTurn({
+            spanishCoach: starter.coachEs,
+            targetEnglishToSay: starter.targetEn,
+            targetSpanishMeaning: starter.meaningEs
+          }, () => {
             if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
           });
-        } else {
-          const cap = document.getElementById('callCaptionText');
-          if (cap) cap.textContent = '"' + opener + '"';
-          if (autoStartCall) startLiveVoiceCall();
+        } else if (autoStartCall) {
+          startLiveVoiceCall();
         }
       }
 
@@ -10022,28 +10107,20 @@
         playCallChime('connect');
 
         const cfg = getCurrentScenarioConfig();
-        const isKids = AI_TUTOR_STATE.edition === 'kids';
-        const firstEnglish = (cfg.hints && cfg.hints[0]) || 'Hi! My day is going great, and I am ready to practice my English.';
-        const firstMeaning = isKids
-          ? '¡Hola! Mi animal favorito es el perro, es café y blanco.'
-          : '¡Hola! Mi día va muy bien y quiero practicar mi conversación en inglés.';
-        const openerEs = isKids
-          ? `¡Hola${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! ¡Qué alegría jugar y practicar inglés contigo hoy! Empieza diciéndome en voz alta la respuesta en inglés que te puse escrita en pantalla.`
-          : `¡Hola${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! Qué alegría saludarte hoy. Vamos a tener una charla súper fluida: yo te guío y en pantalla te dejo escrita exactamente la respuesta que debes decir en inglés. ¡Empecemos con esta primera frase!`;
+        const starter = getScenarioStarterPrompt(cfg);
+        renderCallHints(starter.altHints);
 
-        renderCallHints((cfg.hints || []).slice(1, 3));
-
-        const displayMsg = `🎙️ **Tutor IA:** ${openerEs}\n\n🗣️ **Lo que debes decir en inglés:** **"${firstEnglish}"**`;
-        appendAiMessage('assistant', displayMsg, firstEnglish, false, {
-          spanishCoach: openerEs,
-          targetEnglishToSay: firstEnglish,
-          targetSpanishMeaning: firstMeaning
+        const displayMsg = `🎙️ **Tutor IA:** ${starter.coachEs}\n\n🗣️ **Lo que debes decir en inglés:** **"${starter.targetEn}"**\n*(${starter.meaningEs})*`;
+        appendAiMessage('assistant', displayMsg, starter.targetEn, false, {
+          spanishCoach: starter.coachEs,
+          targetEnglishToSay: starter.targetEn,
+          targetSpanishMeaning: starter.meaningEs
         });
 
         playDualNeuralTurn({
-          spanishCoach: openerEs,
-          targetEnglishToSay: firstEnglish,
-          targetSpanishMeaning: firstMeaning
+          spanishCoach: starter.coachEs,
+          targetEnglishToSay: starter.targetEn,
+          targetSpanishMeaning: starter.meaningEs
         }, () => {
           if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
             listenForCallerTurn();
