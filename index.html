@@ -2028,18 +2028,18 @@
     }
     .tutor-call-stage {
       background:
-        radial-gradient(circle at 50% 26%, rgba(19, 130, 98, 0.18) 0%, transparent 56%),
-        radial-gradient(circle at 85% 88%, rgba(22, 110, 160, 0.2) 0%, transparent 52%),
-        linear-gradient(165deg, #060b14 0%, #0b1627 52%, #0f1f36 100%);
+        radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.14) 0%, transparent 54%),
+        radial-gradient(circle at 85% 90%, rgba(37, 99, 235, 0.16) 0%, transparent 50%),
+        linear-gradient(165deg, #050912 0%, #0a1324 54%, #0e1c33 100%);
       color: #f8fafc;
-      border-radius: 26px;
-      padding: 24px 26px;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      box-shadow: 0 26px 58px rgba(6, 12, 24, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-radius: 28px;
+      padding: 26px 28px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 28px 64px rgba(4, 9, 20, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
       position: relative;
       overflow: hidden;
       transition: background 0.4s ease, border-color 0.35s ease, box-shadow 0.35s ease;
@@ -2207,61 +2207,38 @@
     }
     .call-persona-name {
       font-family: var(--font-display);
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       font-weight: 800;
       color: #ffffff;
       letter-spacing: -0.02em;
       margin: 0;
     }
     .call-persona-role {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: #94a3b8;
       font-weight: 600;
-      margin-top: 2px;
-    }
-    .call-turn-banner {
-      margin-top: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-    .tutor-call-stage[data-call-state="speaking"] .call-turn-banner {
-      background: rgba(16, 185, 129, 0.2);
-      color: #6ee7b7;
-      border-color: rgba(52, 211, 153, 0.4);
-    }
-    .tutor-call-stage[data-call-state="listening"] .call-turn-banner {
-      background: rgba(14, 165, 233, 0.22);
-      color: #7dd3fc;
-      border-color: rgba(56, 189, 248, 0.45);
+      margin-top: 3px;
     }
 
-    /* 16-Bar Acoustic Equalizer */
+    /* 16-Bar Symmetrical Studio Equalizer */
     .call-wave-bars {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      height: 32px;
-      margin-top: 10px;
+      height: 28px;
+      margin-top: 8px;
     }
     .call-wave-bar {
-      width: 4px;
-      height: 7px;
+      width: 3.5px;
+      height: 6px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.45);
+      background: rgba(148, 163, 184, 0.38);
       transition: height 0.12s ease, background 0.2s ease;
     }
     .tutor-call-stage[data-call-state="speaking"] .call-wave-bar {
       background: #34d399;
-      animation: eqBounce 0.85s ease-in-out infinite alternate;
+      animation: eqBounce 0.8s ease-in-out infinite alternate;
     }
     .tutor-call-stage[data-call-state="listening"] .call-wave-bar {
       background: #38bdf8;
@@ -2272,41 +2249,76 @@
     .call-wave-bar:nth-child(4n) { animation-delay: 0.38s !important; }
     .call-wave-bar:nth-child(5n) { animation-delay: 0.19s !important; }
     @keyframes eqBounce {
-      0% { height: 6px; opacity: 0.55; }
-      100% { height: 28px; opacity: 1; }
+      0% { height: 5px; opacity: 0.5; }
+      100% { height: 25px; opacity: 1; }
     }
 
-    /* Live Captions & Suggested Replies on Call Screen */
+    /* Executive Written English Prompter Card */
     .call-captions-card {
-      background: rgba(15, 23, 42, 0.68);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 18px;
-      padding: 14px 18px;
-      backdrop-filter: blur(10px);
-      min-height: 82px;
+      background: linear-gradient(145deg, rgba(15, 29, 50, 0.92) 0%, rgba(10, 20, 36, 0.95) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      border-left: 4px solid #10b981;
+      border-radius: 20px;
+      padding: 16px 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 6px;
+      gap: 8px;
       z-index: 2;
-      transition: opacity 0.25s ease, filter 0.25s ease;
+      transition: opacity 0.25s ease, filter 0.25s ease, border-color 0.25s ease;
     }
-    .call-captions-card.cc-hidden .call-caption-text {
+    .call-captions-card.cc-hidden .prompter-english-script,
+    .call-captions-card.cc-hidden .prompter-spanish-meaning {
       filter: blur(6px);
       user-select: none;
     }
+    .prompter-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .call-caption-speaker {
-      font-size: 0.7rem;
+      font-size: 0.71rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: #34d399;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .call-caption-text {
-      font-size: 0.96rem;
-      line-height: 1.52;
-      color: #f8fafc;
+    .prompter-listen-btn {
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      color: #a7f3d0;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+    .prompter-listen-btn:hover {
+      background: rgba(52, 211, 153, 0.26);
+      color: #ffffff;
+    }
+    .prompter-english-script {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      line-height: 1.44;
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .prompter-spanish-meaning {
+      font-size: 0.82rem;
+      line-height: 1.42;
+      color: #94a3b8;
       font-weight: 500;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
     .call-hints-strip {
       display: flex;
@@ -2480,9 +2492,9 @@
     }
     .ai-chat-stream {
       flex: 1;
-      padding: 16px 18px;
+      padding: 18px 20px;
       overflow-y: auto;
-      max-height: 450px;
+      max-height: 640px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -2527,6 +2539,7 @@
     }
     .ai-mini-btn:hover { background: #e2e8f0; }
     .ai-composer {
+      margin-top: auto;
       padding: 12px 16px;
       border-top: 1px solid #e2e8f0;
       background: #ffffff;
@@ -4568,7 +4581,7 @@
           <button type="button" class="tutor-edition-card ed-adult active" id="tutorEdAdultBtn" data-tutor-ed="adult">
             <div>
               <h3 data-i18n="tutorEdAdultTitle">💼 Tutor IA — Adultos y Empresarial</h3>
-              <p data-i18n="tutorEdAdultDesc">Conversación fluida, reuniones, entrevistas y corrección ejecutiva al instante cuando dejas de hablar.</p>
+              <p data-i18n="tutorEdAdultDesc">Conversación guiada con voz latina alegre, tus respuestas en inglés escritas en pantalla y corrección ejecutiva.</p>
             </div>
             <span class="tutor-edition-pill" data-i18n="tutorEdAdultBadge">CEFR A1–C1</span>
           </button>
@@ -4583,28 +4596,19 @@
         </div>
 
         <div class="ai-tutor-shell">
-          <!-- LEFT STAGE: REALISTIC LIVE PHONE CALL SCREEN -->
+          <!-- LEFT STAGE: EXECUTIVE LIVE VOICE CALL & ENGLISH TELEPROMPTER STUDIO -->
           <div class="tutor-call-stage" id="tutorCallStage" data-tutor-edition="adult" data-call-active="false" data-call-state="idle">
             <div>
               <div class="call-hud-top">
                 <div class="call-status-pill">
                   <span class="call-status-dot"></span>
-                  <span id="callStatusLabel">DISPONIBLE • MANOS LIBRES</span>
+                  <span id="callStatusLabel">LISTA PARA LLAMADA</span>
                   <span class="call-timer-mono" id="callTimerDisplay">00:00</span>
                 </div>
                 <span class="exec-level-tag" id="callLevelBadge">CEFR B1–B2</span>
               </div>
 
               <div class="call-scenario-bar" id="callScenarioBar" style="margin-top:12px"></div>
-              <div class="call-scenario-goal" id="callScenarioGoal">
-                <span>🎯</span>
-                <span id="callScenarioGoalText">Goal: Speak naturally about your day, work, or interests.</span>
-              </div>
-              <div class="call-persona-picker" id="callPersonaPicker" role="group" aria-label="Tutor persona and accent">
-                <button type="button" class="call-persona-pill active" data-tutor-persona="emma">🇺🇸 Emma (US)</button>
-                <button type="button" class="call-persona-pill" data-tutor-persona="oliver">🇬🇧 Oliver (UK)</button>
-                <button type="button" class="call-persona-pill" data-tutor-persona="sofia">🌎 Sofía (Bilingual)</button>
-              </div>
             </div>
 
             <div class="call-persona-center">
@@ -4615,9 +4619,8 @@
                   <img src="" data-kris-photo="true" alt="Tutor IA" />
                 </div>
               </div>
-              <h2 class="call-persona-name" id="callPersonaName">Tutor IA — Adultos y Empresas</h2>
-              <div class="call-persona-role" id="callPersonaRole">Voz Femenina Alegre y Didáctica • Respuesta Instantánea Manos Libres</div>
-              <div class="call-turn-banner" id="callTurnBanner">📞 Toca «Iniciar Llamada» y habla sin tocar ningún otro botón</div>
+              <h2 class="call-persona-name" id="callPersonaName">Teacher Kris • Tutor IA</h2>
+              <div class="call-persona-role" id="callPersonaRole">Voz Latina Alegre • Conversación Guiada en Tiempo Real</div>
 
               <div class="call-wave-bars" id="callWaveBars" aria-hidden="true">
                 <span class="call-wave-bar"></span><span class="call-wave-bar"></span><span class="call-wave-bar"></span><span class="call-wave-bar"></span>
@@ -4629,13 +4632,17 @@
 
             <div style="display:flex;flex-direction:column;gap:12px">
               <div class="call-captions-card" id="callCaptionsCard">
-                <span class="call-caption-speaker" id="callCaptionSpeaker">TUTOR IA • SUBTÍTULOS EN VIVO</span>
-                <div class="call-caption-text" id="callCaptionText">"Hi there! Tap Start Voice Call once, speak naturally, and I will answer you right as soon as you pause!"</div>
+                <div class="prompter-head-row">
+                  <span class="call-caption-speaker" id="callCaptionSpeaker">🗣️ LO QUE DEBES DECIR EN INGLÉS</span>
+                  <button type="button" class="prompter-listen-btn" id="prompterPlayEnglishBtn" title="Escuchar pronunciación en inglés">🔊 Cómo suena</button>
+                </div>
+                <div class="prompter-english-script" id="callCaptionText">"Hi! My day is going great, and I am ready to practice my English conversation."</div>
+                <div class="prompter-spanish-meaning" id="prompterMeaningText">Significado: "¡Hola! Mi día va excelente y estoy listo para practicar mi conversación en inglés."</div>
               </div>
 
               <div class="call-hints-strip">
                 <div class="call-hints-label">
-                  <span id="callHintsTitle">💡 Ideas para decir en voz alta (o toca una frase):</span>
+                  <span id="callHintsTitle">Otras respuestas en inglés que puedes decir:</span>
                 </div>
                 <div class="call-hints-list" id="callHintsList"></div>
               </div>
@@ -4646,9 +4653,9 @@
                   <span id="callMainActionText" data-i18n="aiCallStart">Iniciar Llamada</span>
                 </button>
                 <button type="button" class="call-ctrl-btn" id="callMicTurnBtn" title="Silenciar / Reactivar micrófono">🔇</button>
-                <button type="button" class="call-ctrl-btn" id="callRepeatBtn" title="Repetir última explicación">🔁</button>
-                <button type="button" class="call-ctrl-btn" id="callSpeedBtn" title="Velocidad de voz (1.0× / 0.8×)">1×</button>
-                <button type="button" class="call-ctrl-btn active-toggle" id="callCaptionsBtn" title="Mostrar u ocultar subtítulos en inglés">CC</button>
+                <button type="button" class="call-ctrl-btn" id="callRepeatBtn" title="Repetir voz del Tutor IA">🔁</button>
+                <button type="button" class="call-ctrl-btn" id="callSpeedBtn" title="Velocidad de voz (1.0× / 0.85×)">1×</button>
+                <button type="button" class="call-ctrl-btn active-toggle" id="callCaptionsBtn" title="Mostrar u ocultar texto en inglés">CC</button>
               </div>
             </div>
           </div>
@@ -5443,7 +5450,7 @@
           adultAiCallCta: '📞 Executive AI Tutor (Live Call)',
           adultProposalCta: 'Request B2B Proposal',
           tutorEdAdultTitle: '💼 AI Tutor — Adults & Corporate Edition',
-          tutorEdAdultDesc: 'Fluent conversation, meetings, interviews & instant didactic feedback as soon as you pause speaking.',
+          tutorEdAdultDesc: 'Guided conversation with cheerful LatAm voice, written English responses on screen & executive fluency feedback.',
           tutorEdAdultBadge: 'CEFR A1–C1',
           tutorEdKidsTitle: '🌟 AI Tutor — Kids Edition (Ages 6–12)',
           tutorEdKidsDesc: 'Cheerful, super didactic female voice with animals, colors, family, stories & star rewards.',
@@ -5721,7 +5728,7 @@
           adultAiCallCta: '📞 Tutor IA Empresarial (Llamada)',
           adultProposalCta: 'Solicitar Propuesta B2B',
           tutorEdAdultTitle: '💼 Tutor IA — Adultos y Empresarial',
-          tutorEdAdultDesc: 'Conversación fluida, reuniones, entrevistas y corrección didáctica al instante cuando dejas de hablar.',
+          tutorEdAdultDesc: 'Conversación guiada con voz latina alegre, tus respuestas en inglés escritas en pantalla y corrección ejecutiva.',
           tutorEdAdultBadge: 'CEFR A1–C1',
           tutorEdKidsTitle: '🌟 Tutor IA — Versión Kids (Niños 6–12)',
           tutorEdKidsDesc: 'Voz alegre y súper didáctica, práctica hablada de animales, colores, familia y premios con estrellas.',
@@ -9295,15 +9302,13 @@
       }
 
       function syncTutorPersonaUI() {
-        const p = getActiveTutorPersona();
         const isKids = AI_TUTOR_STATE.edition === 'kids';
-        document.querySelectorAll('[data-tutor-persona]').forEach(b => {
-          b.classList.toggle('active', b.dataset.tutorPersona === (AI_TUTOR_STATE.persona || 'emma'));
-        });
         const nameEl = document.getElementById('callPersonaName');
         const roleEl = document.getElementById('callPersonaRole');
-        if (nameEl) nameEl.textContent = isKids ? `🌟 Tutor IA Kids — ${p.label}` : `💼 Tutor IA — ${p.label}`;
-        if (roleEl) roleEl.textContent = isKids ? p.roleKids : p.roleAdult;
+        if (nameEl) nameEl.textContent = isKids ? 'Teacher Kris • Tutor IA Kids' : 'Teacher Kris • Tutor IA';
+        if (roleEl) roleEl.textContent = isKids
+          ? 'Voz Latina Alegre y Didáctica • Conversación Guiada ★'
+          : 'Voz Latina Alegre • Conversación Guiada en Tiempo Real';
       }
 
       const EDITION_SCENARIOS = {
@@ -9673,27 +9678,38 @@
         }
       }
 
-      function setCallStageState(state, turnBannerText, captionSpeaker, captionText) {
+      function setCallStageState(state) {
         const stage = document.getElementById('tutorCallStage');
         if (stage) {
           stage.dataset.callState = state;
           stage.dataset.callActive = String(AI_TUTOR_STATE.callActive);
         }
-        const banner = document.getElementById('callTurnBanner');
-        if (banner && turnBannerText) banner.textContent = turnBannerText;
+      }
+
+      function updateWrittenEnglishPrompter(englishSentence, spanishMeaning, enPromptAudioB64) {
+        const cleanEn = String(englishSentence || '').replace(/^"+|"+$/g, '').trim();
+        const cleanEs = String(spanishMeaning || '').replace(/^"+|"+$/g, '').trim();
+        AI_TUTOR_STATE.currentTargetEnglish = cleanEn;
+        AI_TUTOR_STATE.currentTargetEnAudioB64 = enPromptAudioB64 || null;
+
         const spk = document.getElementById('callCaptionSpeaker');
-        if (spk && captionSpeaker) spk.textContent = captionSpeaker;
+        if (spk) spk.textContent = '🗣️ LO QUE DEBES DECIR EN INGLÉS';
         const cap = document.getElementById('callCaptionText');
-        if (cap && captionText) cap.textContent = captionText;
+        if (cap && cleanEn) cap.textContent = '"' + cleanEn + '"';
+        const meanEl = document.getElementById('prompterMeaningText');
+        if (meanEl) {
+          meanEl.style.display = cleanEs ? 'block' : 'none';
+          if (cleanEs) meanEl.textContent = 'Significado: "' + cleanEs + '"';
+        }
       }
 
       function renderCallHints(hintsArr) {
         const wrap = document.getElementById('callHintsList');
         if (!wrap || !Array.isArray(hintsArr) || !hintsArr.length) return;
-        wrap.innerHTML = hintsArr.slice(0, 3).map(h =>
+        wrap.innerHTML = hintsArr.slice(0, 2).map(h =>
           `<div class="call-hint-wrap">
             <button type="button" class="call-hint-pill" data-call-say="${escapeHtml(h)}">"${escapeHtml(h)}"</button>
-            <button type="button" class="call-hint-audio" data-call-preview="${escapeHtml(h)}" aria-label="Preview audio">🔊</button>
+            <button type="button" class="call-hint-audio" data-call-preview="${escapeHtml(h)}" aria-label="Escuchar pronunciación">🔊</button>
           </div>`
         ).join('');
         wrap.querySelectorAll('[data-call-say]').forEach(btn => {
@@ -9702,10 +9718,13 @@
           });
         });
         wrap.querySelectorAll('[data-call-preview]').forEach(btn => {
-          btn.addEventListener('click', (e) => {
+          btn.addEventListener('click', async (e) => {
             e.stopPropagation();
-            const p = getActiveTutorPersona();
-            speakText(btn.dataset.callPreview, 0.92 * p.rateMul, p.lang, null, p.pitch);
+            unlockTutorAudioPlayer();
+            const phrase = btn.dataset.callPreview;
+            const b64 = await fetchNeuralTtsBase64(phrase, 'en');
+            if (b64) playSingleMp3Base64(b64, AI_TUTOR_STATE.slowSpeech ? 0.85 : 0.98);
+            else speakText(phrase, 0.92, 'en-US');
           });
         });
       }
@@ -9748,16 +9767,27 @@
         }
       }
 
-      // Cheerful Dual-Voice Neural Audio Player (Joyful Latina Spanish + Joyful American English!)
+      // Cheerful Latin American Spanish Voice Player ("celeste") — keeps Written English Prompter visible on screen!
       async function playDualNeuralTurn(opts, onFinished) {
         if (speechWatchdogTimer) { clearTimeout(speechWatchdogTimer); speechWatchdogTimer = null; }
-        const spanishCoach = String(opts.spanishCoach || '').trim();
-        const englishPractice = String(opts.englishPractice || opts.fallbackText || '').trim();
+        const spanishCoach = String(opts.spanishCoach || opts.tutorSpanishVoice || '').trim();
+        const targetEn = String(opts.targetEnglishToSay || opts.englishPractice || opts.fallbackText || '').trim();
+        const targetMeaningEs = String(opts.targetSpanishMeaning || '').trim();
         let esB64 = opts.esAudioB64 || null;
-        let enB64 = opts.enAudioB64 || null;
+        const enPromptB64 = opts.enPromptAudioB64 || null;
 
-        AI_TUTOR_STATE.lastSpokenObj = { spanishCoach, englishPractice, esAudioB64: esB64, enAudioB64: enB64 };
-        AI_TUTOR_STATE.lastSpokenReply = (spanishCoach ? spanishCoach + ' ' : '') + englishPractice;
+        if (targetEn) {
+          updateWrittenEnglishPrompter(targetEn, targetMeaningEs, enPromptB64);
+        }
+
+        AI_TUTOR_STATE.lastSpokenObj = {
+          spanishCoach,
+          targetEnglishToSay: targetEn,
+          targetSpanishMeaning: targetMeaningEs,
+          esAudioB64: esB64,
+          enPromptAudioB64: enPromptB64
+        };
+        AI_TUTOR_STATE.lastSpokenReply = spanishCoach || targetEn;
 
         let doneCalled = false;
         const finishOnce = () => {
@@ -9772,81 +9802,39 @@
           return;
         }
 
-        const persona = getActiveTutorPersona();
-        const speedRate = opts.customRate || ((AI_TUTOR_STATE.slowSpeech ? 0.85 : 1.02) * persona.rateMul);
+        const speedRate = opts.customRate || (AI_TUTOR_STATE.slowSpeech ? 0.88 : 1.03);
 
-        if (!esB64 && !enB64) {
-          setCallStageState('connecting', '✨ Preparando voz alegre del Tutor IA...', 'TUTOR IA', '"' + (englishPractice || spanishCoach) + '"');
-          const [fetchedEs, fetchedEn] = await Promise.all([
-            spanishCoach ? fetchNeuralTtsBase64(spanishCoach, 'es') : Promise.resolve(null),
-            englishPractice ? fetchNeuralTtsBase64(englishPractice, 'en') : Promise.resolve(null)
-          ]);
-          esB64 = fetchedEs;
-          enB64 = fetchedEn;
+        if (!esB64 && spanishCoach) {
+          setCallStageState('connecting');
+          esB64 = await fetchNeuralTtsBase64(spanishCoach, 'es');
           AI_TUTOR_STATE.lastSpokenObj.esAudioB64 = esB64;
-          AI_TUTOR_STATE.lastSpokenObj.enAudioB64 = enB64;
         }
 
-        speechWatchdogTimer = setTimeout(finishOnce, 26000);
+        speechWatchdogTimer = setTimeout(finishOnce, 24000);
 
-        if (esB64 || enB64) {
+        if (esB64) {
           if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
-          if (esB64) {
-            setCallStageState(
-              'speaking',
-              '🇪🇸 Tutor IA explicándote con voz alegre...',
-              'TUTOR IA • GUÍA DIDÁCTICA BILINGÜE',
-              '"' + spanishCoach + '"'
-            );
-            playSingleMp3Base64(esB64, speedRate, () => {
-              if (!AI_TUTOR_STATE.callActive && !opts.forcePlay && !AI_TUTOR_STATE.autoVoice) {
-                finishOnce();
-                return;
-              }
-              if (enB64) {
-                setCallStageState(
-                  'speaking',
-                  '🇺🇸 Tutor IA practicando inglés contigo...',
-                  'TUTOR IA • ENGLISH PRACTICE',
-                  '"' + englishPractice + '"'
-                );
-                playSingleMp3Base64(enB64, speedRate, finishOnce);
-              } else {
-                finishOnce();
-              }
-            });
-            return;
-          }
-          if (enB64) {
-            setCallStageState(
-              'speaking',
-              `🎙️ ${persona.label} hablándote en inglés...`,
-              'TUTOR IA • ENGLISH VOICE',
-              '"' + englishPractice + '"'
-            );
-            playSingleMp3Base64(enB64, speedRate, finishOnce);
-            return;
-          }
+          setCallStageState('speaking');
+          playSingleMp3Base64(esB64, speedRate, finishOnce);
+          return;
         }
 
-        // Offline fallback only if cloud neural voice is unreachable
-        const cleanSpeech = (englishPractice || spanishCoach).replace(/\*\*/g, '').trim();
-        setCallStageState('speaking', `🔊 ${persona.label} hablándote...`, 'TUTOR IA', '"' + cleanSpeech + '"');
-        const isKids = AI_TUTOR_STATE.edition === 'kids';
-        speakText(cleanSpeech, (AI_TUTOR_STATE.slowSpeech ? 0.82 : 0.96) * persona.rateMul, persona.lang, finishOnce, isKids ? 1.2 : persona.pitch);
+        // Offline fallback only if cloud voice is unreachable
+        setCallStageState('speaking');
+        speakText(spanishCoach || targetEn, AI_TUTOR_STATE.slowSpeech ? 0.85 : 0.98, spanishCoach ? 'es-MX' : 'en-US', finishOnce, 1.12);
       }
 
-      // Instant Hands-Free Cloud Whisper VAD Loop (Understands Spanish, English & Spanglish with ZERO delay!)
+      // Clean Hands-Free Microphone Loop — zero cluttered text banners, keeps Written English Prompter steady on screen!
       async function listenForCallerTurn() {
         if (!AI_TUTOR_STATE.callActive || AI_TUTOR_STATE.callMuted) {
-          setCallStageState('idle', '🔇 Micrófono silenciado • Toca 🔇 para reactivar tu voz', 'MICRÓFONO EN PAUSA', null);
+          setCallStageState('idle');
           return;
         }
 
         stopActiveListeningAndMic();
 
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-          setCallStageState('idle', '🎙️ Permite el acceso al micrófono en tu navegador para hablar en vivo', 'PERMISO DE MICRÓFONO', null);
+          setCallStageState('idle');
           return;
         }
 
@@ -9884,12 +9872,7 @@
           let lastSpeechTime = Date.now();
           const turnStartTime = Date.now();
 
-          setCallStageState(
-            'listening',
-            '🎙️ Te escucho (Español o Inglés) • Te respondo apenas dejes de hablar',
-            'TÚ • MICRÓFONO BILINGÜE ACTIVO',
-            'Habla con naturalidad en inglés o español... te responderé al instante cuando hagas una pausa.'
-          );
+          setCallStageState('listening');
 
           mr.onstop = async () => {
             if (vadIntervalTimer) { clearInterval(vadIntervalTimer); vadIntervalTimer = null; }
@@ -9901,12 +9884,12 @@
 
             if (!AI_TUTOR_STATE.callActive || !userHasSpoken || !capturedChunks.length) {
               if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
-                setTimeout(() => listenForCallerTurn(), 160);
+                setTimeout(() => listenForCallerTurn(), 150);
               }
               return;
             }
 
-            setCallStageState('connecting', '✨ Escuché lo que dijiste • Respondiéndote...', 'PROCESANDO TU VOZ BILINGÜE...', 'Entendiendo tu mensaje...');
+            setCallStageState('connecting');
             try {
               const blob = new Blob(capturedChunks, { type: mime });
               const audioBase64 = await blobToBase64(blob);
@@ -9919,7 +9902,6 @@
                   edition: AI_TUTOR_STATE.edition,
                   scenario: AI_TUTOR_STATE.scenario,
                   level: AI_TUTOR_STATE.level,
-                  explainLang: AI_TUTOR_STATE.explainLang,
                   clientName: AI_TUTOR_STATE.clientName,
                   clientGoal: AI_TUTOR_STATE.clientGoal,
                   history: recentHist
@@ -9940,9 +9922,8 @@
               quietTurnStreak++;
               if (quietTurnStreak >= 2 && voiceFrames >= 10) {
                 quietTurnStreak = 0;
-                const helpEs = '¡Hola! Escuché tu micrófono un poquito bajito, ¿puedes acercarte un poco más y repetirme lo que me decías?';
-                const helpEn = 'Could you repeat that a little closer to your microphone? I am ready to listen!';
-                playDualNeuralTurn({ spanishCoach: helpEs, englishPractice: helpEn }, () => {
+                const helpEs = '¡Hola! Te escucho un poquito bajito, ¿puedes acercarte un poco al micrófono y decirme la frase en inglés que ves en pantalla?';
+                playDualNeuralTurn({ spanishCoach: helpEs }, () => {
                   if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) listenForCallerTurn();
                 });
                 return;
@@ -9969,7 +9950,7 @@
             analyser.getByteFrequencyData(freqData);
             bars.forEach((bar, idx) => {
               const val = freqData[idx % freqData.length] || 0;
-              bar.style.height = Math.max(6, Math.min(30, Math.round((val / 255) * 30))) + 'px';
+              bar.style.height = Math.max(5, Math.min(26, Math.round((val / 255) * 26))) + 'px';
             });
 
             if (calibSamples.length < 6) {
@@ -9990,14 +9971,8 @@
               lastSpeechTime = now;
               if (voiceFrames >= 3 && !userHasSpoken) {
                 userHasSpoken = true;
-                setCallStageState(
-                  'listening',
-                  '🎙️ ¡Te estoy escuchando! Habla con confianza en español o inglés...',
-                  'TÚ • HABLANDO EN VIVO',
-                  'Escuchando tu voz... haz una pausa breve (~1 seg) cuando termines tu frase.'
-                );
               }
-            } else if (userHasSpoken && (now - lastSpeechTime >= 920)) {
+            } else if (userHasSpoken && (now - lastSpeechTime >= 900)) {
               clearInterval(vadIntervalTimer);
               vadIntervalTimer = null;
               try { aiMediaRecorder.stop(); } catch (e) {}
@@ -10008,7 +9983,7 @@
             }
           }, 45);
         } catch (err) {
-          setCallStageState('idle', '🎙️ Permite el acceso al micrófono en el icono del candado de tu navegador', 'PERMISO DE MICRÓFONO', null);
+          setCallStageState('idle');
         }
       }
 
@@ -10033,7 +10008,7 @@
         const muteBtn = document.getElementById('callMicTurnBtn');
         if (mainBtn) mainBtn.classList.add('in-call');
         if (mainTxt) mainTxt.textContent = appState.uiLang === 'es' ? 'Finalizar Llamada' : 'End Call';
-        if (statusLbl) statusLbl.textContent = appState.uiLang === 'es' ? 'EN LLAMADA • BILINGÜE HD' : 'LIVE CALL • BILINGUAL HD';
+        if (statusLbl) statusLbl.textContent = appState.uiLang === 'es' ? 'EN LLAMADA' : 'IN CALL';
         if (timerEl) timerEl.textContent = '00:00';
         if (muteBtn) { muteBtn.classList.remove('muted'); muteBtn.textContent = '🔇'; }
 
@@ -10043,23 +10018,33 @@
           if (timerEl) timerEl.textContent = formatCallTime(AI_TUTOR_STATE.callSeconds);
         }, 1000);
 
-        setCallStageState('connecting', '📞 Conectando con Tutor IA (Voz Alegre Bilingüe)...', 'CONECTANDO...', 'Conectando llamada en vivo...');
+        setCallStageState('connecting');
         playCallChime('connect');
 
         const cfg = getCurrentScenarioConfig();
         const isKids = AI_TUTOR_STATE.edition === 'kids';
-        const openerEs = AI_TUTOR_STATE.explainLang === 'en' ? '' : (isKids
-          ? `¡Hola${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! ¡Qué alegría jugar y aprender inglés contigo hoy! Háblame en español o en inglés cuando quieras.`
-          : `¡Hola${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! Qué alegría conversar contigo hoy. Puedes hablarme en español, en inglés o mezclando ambos, y yo te enseño paso a paso.`);
-        const openerEn = cfg.opener(AI_TUTOR_STATE.clientName);
-        renderCallHints(cfg.hints);
+        const firstEnglish = (cfg.hints && cfg.hints[0]) || 'Hi! My day is going great, and I am ready to practice my English.';
+        const firstMeaning = isKids
+          ? '¡Hola! Mi animal favorito es el perro, es café y blanco.'
+          : '¡Hola! Mi día va muy bien y quiero practicar mi conversación en inglés.';
+        const openerEs = isKids
+          ? `¡Hola${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! ¡Qué alegría jugar y practicar inglés contigo hoy! Empieza diciéndome en voz alta la respuesta en inglés que te puse escrita en pantalla.`
+          : `¡Hola${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! Qué alegría saludarte hoy. Vamos a tener una charla súper fluida: yo te guío y en pantalla te dejo escrita exactamente la respuesta que debes decir en inglés. ¡Empecemos con esta primera frase!`;
 
-        const displayMsg = openerEs
-          ? `📞 **Llamada Bilingüe Iniciada (${cfg.label})**\n🇪🇸 *${openerEs}*\n🇺🇸 **"${openerEn}"**`
-          : `📞 **Live Call Started (${cfg.label})**\n"${openerEn}"`;
-        appendAiMessage('assistant', displayMsg, openerEn, false, { spanishCoach: openerEs, englishPractice: openerEn });
+        renderCallHints((cfg.hints || []).slice(1, 3));
 
-        playDualNeuralTurn({ spanishCoach: openerEs, englishPractice: openerEn }, () => {
+        const displayMsg = `🎙️ **Tutor IA:** ${openerEs}\n\n🗣️ **Lo que debes decir en inglés:** **"${firstEnglish}"**`;
+        appendAiMessage('assistant', displayMsg, firstEnglish, false, {
+          spanishCoach: openerEs,
+          targetEnglishToSay: firstEnglish,
+          targetSpanishMeaning: firstMeaning
+        });
+
+        playDualNeuralTurn({
+          spanishCoach: openerEs,
+          targetEnglishToSay: firstEnglish,
+          targetSpanishMeaning: firstMeaning
+        }, () => {
           if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
             listenForCallerTurn();
           }
@@ -10080,14 +10065,9 @@
         const statusLbl = document.getElementById('callStatusLabel');
         if (mainBtn) mainBtn.classList.remove('in-call');
         if (mainTxt) mainTxt.textContent = appState.uiLang === 'es' ? 'Iniciar Llamada' : 'Start Voice Call';
-        if (statusLbl) statusLbl.textContent = appState.uiLang === 'es' ? 'DISPONIBLE • MANOS LIBRES' : 'READY • HANDS-FREE';
+        if (statusLbl) statusLbl.textContent = appState.uiLang === 'es' ? 'LISTA PARA LLAMADA' : 'READY FOR CALL';
 
-        setCallStageState(
-          'idle',
-          '📞 Llamada finalizada • Toca «Iniciar Llamada» cuando quieras seguir conversando',
-          'TUTOR IA • RESUMEN LISTO',
-          '"Awesome practice! Check your fluency summary on the right, or call me back anytime!"'
-        );
+        setCallStageState('idle');
 
         const sumCard = document.getElementById('callSummaryCard');
         if (sumCard && !silentExit) {
@@ -10151,10 +10131,10 @@
           const helloName = AI_TUTOR_STATE.clientName ? `, **${AI_TUTOR_STATE.clientName}**` : '';
           appendAiMessage(
             'assistant',
-            `📞 **¡Hola${helloName}! Soy tu Tutor IA con Voz Alegre y Didáctica.**\n\nElige arriba **💼 Adultos y Empresarial** o **🌟 Versión Kids**, presiona **«Iniciar Llamada»** una sola vez y habla con total naturalidad:\n• **Sin presionar botones al terminar de hablar:** te respondo al instante apenas haces una pausa\n• **Sigo el hilo exacto de lo que me cuentes** con correcciones estilo Learna y cuaderno de progreso.`,
-            `Hi${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! Tap Start Voice Call once, speak naturally, and I will follow everything you say!`,
+            `🎙️ **¡Hola${helloName}! Bienvenido a tu Conversación Guiada con Tutor IA.**\n\nPresiona **«Iniciar Llamada»** para comenzar:\n• **Te hablo en español latino alegre** guiando la charla de forma fluida.\n• **En pantalla verás escrita en inglés la respuesta exacta** que debes decir en voz alta en cada turno (con su significado y botón **🔊 Cómo suena**).`,
+            'Hi! My day is going great, and I am ready to practice my English conversation.',
             true,
-            { spanishCoach: '¡Hola! Toca Iniciar Llamada una vez, habla con naturalidad en inglés o español, y recibirás guía didáctica y correcciones instantáneas.', englishPractice: `Hi${AI_TUTOR_STATE.clientName ? ' ' + AI_TUTOR_STATE.clientName : ''}! Tap Start Voice Call once, speak naturally, and I will follow everything you say!` }
+            { spanishCoach: '¡Hola! Presiona Iniciar Llamada: yo te converso en español latino alegre y te dejo escrita en pantalla la respuesta exacta que debes decir en inglés.', targetEnglishToSay: 'Hi! My day is going great, and I am ready to practice my English conversation.' }
           );
         }
         updateAiMemoryBadge();
@@ -10178,6 +10158,8 @@
         const clean = String(rawText || '').trim();
         const words = clean.split(/\s+/).filter(Boolean);
         if (words.length < 2) return null;
+        const isPureSpanish = (/[áéíóúñ¿¡]|\b(hola|trabajo|ventas|hoy|como|quiero|puedo|ayer|tengo|estoy|soy|gracias|buenos|buenas|ayuda)\b/i.test(clean)) && !/\b(the|and|my|is|are|was|were|have|had|work|today|closed|client|deal)\b/i.test(clean);
+        if (isPureSpanish && (!corrObj || !Array.isArray(corrObj.notes) || !corrObj.notes.length)) return null;
         AI_TUTOR_STATE.totalEvaluatedTurns = (AI_TUTOR_STATE.totalEvaluatedTurns || 0) + 1;
         const hasIssue = corrObj && Array.isArray(corrObj.notes) && corrObj.notes.length > 0 && corrObj.improved && corrObj.improved.toLowerCase() !== clean.toLowerCase();
         if (hasIssue) {
@@ -10868,27 +10850,30 @@
           renderCallHints(cloudData.hints);
         }
 
-        const esCoach = String(cloudData.spanishCoach || '').trim();
-        const enPrac = String(cloudData.englishPractice || '').trim();
+        const esCoach = String(cloudData.tutorSpanishVoice || cloudData.spanishCoach || '').trim();
+        const targetEn = String(cloudData.targetEnglishToSay || cloudData.englishPractice || '').trim();
+        const meaningEs = String(cloudData.targetSpanishMeaning || '').trim();
+
         const formattedText = esCoach
-          ? `🇪🇸 **Guía Didáctica:** ${esCoach}\n\n🇺🇸 **Práctica en Inglés:** **"${enPrac}"**`
-          : `🇺🇸 **Tutor IA:** "${enPrac}"`;
+          ? `🎙️ **Tutor IA:** ${esCoach}\n\n🗣️ **Lo que debes decir en inglés:** **"${targetEn}"**${meaningEs ? `\n*(${meaningEs})*` : ''}`
+          : `🗣️ **Lo que debes decir en inglés:** **"${targetEn}"**`;
 
         const voicePayload = {
           spanishCoach: esCoach,
-          englishPractice: enPrac,
+          targetEnglishToSay: targetEn,
+          targetSpanishMeaning: meaningEs,
           esAudioB64: cloudData.esAudioB64 || null,
-          enAudioB64: cloudData.enAudioB64 || null
+          enPromptAudioB64: cloudData.enPromptAudioB64 || null
         };
 
-        appendAiMessage('assistant', formattedText, enPrac, false, voicePayload);
+        appendAiMessage('assistant', formattedText, targetEn, false, voicePayload);
 
         if (AI_TUTOR_STATE.callActive || fromVoiceCall || AI_TUTOR_STATE.autoVoice) {
           playDualNeuralTurn(voicePayload, () => {
             if (AI_TUTOR_STATE.callActive && !AI_TUTOR_STATE.callMuted) {
               listenForCallerTurn();
             } else if (!AI_TUTOR_STATE.callActive) {
-              setCallStageState('idle', '📞 Toca «Iniciar Llamada» para conversar manos libres en español e inglés', 'TUTOR IA', '"' + (enPrac || esCoach) + '"');
+              setCallStageState('idle');
             }
           });
         }
@@ -10902,7 +10887,7 @@
         const input = document.getElementById('aiComposerInput');
         if (input) input.value = '';
 
-        setCallStageState('connecting', '✨ Tutor IA preparando respuesta bilingüe...', 'TÚ DIJISTE', '"' + clean + '"');
+        setCallStageState('connecting');
 
         // Primary: Cloudflare Workers AI (Llama 3.3 70B Bilingual Didactic Coach + Dual Cheerful Neural Voices!)
         try {
@@ -11063,6 +11048,24 @@
           } else {
             stopTutorAudioPlayback();
             listenForCallerTurn();
+          }
+        });
+      }
+
+      const prompterPlayEnglishBtn = document.getElementById('prompterPlayEnglishBtn');
+      if (prompterPlayEnglishBtn) {
+        prompterPlayEnglishBtn.addEventListener('click', async () => {
+          unlockTutorAudioPlayer();
+          const targetEn = AI_TUTOR_STATE.currentTargetEnglish || 'Hi! My day is going great, and I am ready to practice my English conversation.';
+          let b64 = AI_TUTOR_STATE.currentTargetEnAudioB64;
+          if (!b64) {
+            b64 = await fetchNeuralTtsBase64(targetEn, 'en');
+            AI_TUTOR_STATE.currentTargetEnAudioB64 = b64;
+          }
+          if (b64) {
+            playSingleMp3Base64(b64, AI_TUTOR_STATE.slowSpeech ? 0.84 : 0.96);
+          } else {
+            speakText(targetEn, 0.92, 'en-US');
           }
         });
       }
